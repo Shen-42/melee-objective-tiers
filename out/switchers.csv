@@ -1,27 +1,27 @@
-character,players,named_games,players_10_games,switchers,switcher_games,top1_share,top3_share,connected,identified,offline_switchers,offline_switcher_games,offline_top1_share,offline_top3_share,offline_connected,carried_over_from_online
-Fox,12096,663424,5916,3143,442954,0.011,0.027,True,True,559,51962,0.029,0.075,True,False
-Falco,11282,525145,5337,2399,302060,0.037,0.058,True,True,401,34007,0.045,0.104,True,False
-Marth,9870,376932,3810,1706,210267,0.023,0.056,True,True,298,26251,0.061,0.152,True,False
-Sheik,7110,323288,3051,1547,204374,0.033,0.071,True,True,287,29091,0.054,0.134,True,False
-Captain Falcon,7126,268796,2701,1279,142970,0.037,0.094,True,True,241,16267,0.044,0.116,True,False
-Jigglypuff,4394,195822,1524,785,130220,0.04,0.1,True,True,121,10480,0.117,0.222,True,False
-Peach,3275,177805,1438,615,98731,0.041,0.116,True,True,132,12896,0.143,0.298,True,False
-Ganondorf,2480,62783,686,416,44202,0.108,0.283,True,True,72,4159,0.13,0.277,True,False
-Luigi,2273,92357,737,343,50475,0.145,0.28,True,True,67,4197,0.163,0.381,True,False
-Dr. Mario,2135,47752,541,326,25579,0.099,0.235,True,True,59,2975,0.084,0.223,True,False
-Ice Climbers,1455,54967,526,295,39024,0.067,0.157,True,True,66,4604,0.161,0.313,True,False
-Samus,1912,88117,671,265,42691,0.107,0.237,True,True,59,5844,0.179,0.447,True,False
-Pikachu,1533,37422,401,247,26099,0.091,0.24,True,True,48,3856,0.203,0.483,True,False
-Donkey Kong,1620,20807,342,245,12923,0.121,0.181,True,True,63,3120,0.111,0.312,True,False
-Mario,1580,20641,308,236,14089,0.164,0.327,True,True,36,904,0.147,0.326,True,False
-Roy,1576,18543,308,216,9988,0.152,0.301,True,True,30,938,0.353,0.506,True,True
-Yoshi,1128,37528,379,186,20128,0.094,0.199,True,True,35,2082,0.392,0.537,True,True
-Mr. Game & Watch,1428,22950,313,178,11186,0.133,0.246,True,True,29,2013,0.327,0.578,True,True
-Link,1256,23077,284,155,12773,0.139,0.358,True,True,35,1257,0.154,0.286,True,False
-Young Link,1131,15089,224,147,8091,0.139,0.316,True,True,19,520,0.171,0.415,True,True
-Kirby,1032,14831,183,133,8194,0.438,0.575,True,False,20,437,0.121,0.314,True,True
-Zelda,784,18594,188,133,14926,0.292,0.557,True,False,29,1927,0.591,0.689,True,True
-Ness,866,14623,176,126,9838,0.367,0.507,True,False,28,943,0.292,0.595,True,True
-Bowser,1101,10810,166,111,5719,0.259,0.357,True,False,14,512,0.285,0.545,True,True
-Mewtwo,724,8475,145,94,4110,0.159,0.283,True,True,19,346,0.121,0.295,True,True
-Pichu,786,9464,114,92,4264,0.129,0.31,True,True,12,786,0.344,0.729,True,True
+character,players,named_games,players_10_games,switchers,switcher_games,top1_share,top3_share,connected,identified,offline_switchers,offline_switcher_games,offline_top1_share,offline_top3_share,offline_connected,carried_over_from_online,games_at_top64_level,players_at_top64_level,extrapolated_top64,games_at_top8_level,players_at_top8_level,extrapolated_top8,firm_rank
+Fox,12096,663424,5916,3143,442954,0.011,0.027,True,True,559,51962,0.029,0.075,True,False,56152,788,False,6973,75,False,True
+Falco,11282,525145,5337,2399,302060,0.037,0.058,True,True,401,34007,0.045,0.104,True,False,33315,552,False,2510,32,False,True
+Marth,9870,376932,3810,1706,210267,0.023,0.056,True,True,298,26251,0.061,0.152,True,False,21101,418,False,2187,40,False,True
+Sheik,7110,323288,3051,1547,204374,0.033,0.071,True,True,287,29091,0.054,0.134,True,False,26804,381,False,2415,33,False,True
+Captain Falcon,7126,268796,2701,1279,142970,0.037,0.094,True,True,241,16267,0.044,0.116,True,False,18258,277,False,2027,19,False,True
+Jigglypuff,4394,195822,1524,785,130220,0.04,0.1,True,True,121,10480,0.117,0.222,True,False,17216,168,False,3272,13,False,True
+Peach,3275,177805,1438,615,98731,0.041,0.116,True,True,132,12896,0.143,0.298,True,False,12199,194,False,962,17,False,True
+Ganondorf,2480,62783,686,416,44202,0.108,0.283,True,True,72,4159,0.13,0.277,True,False,3313,84,False,45,7,True,True
+Luigi,2273,92357,737,343,50475,0.145,0.28,True,True,67,4197,0.163,0.381,True,False,5717,76,False,126,6,True,True
+Dr. Mario,2135,47752,541,326,25579,0.099,0.235,True,True,59,2975,0.084,0.223,True,False,886,66,False,24,3,True,True
+Ice Climbers,1455,54967,526,295,39024,0.067,0.157,True,True,66,4604,0.161,0.313,True,False,4760,116,False,384,9,False,True
+Samus,1912,88117,671,265,42691,0.107,0.237,True,True,59,5844,0.179,0.447,True,False,4857,89,False,454,9,False,True
+Pikachu,1533,37422,401,247,26099,0.091,0.24,True,True,48,3856,0.203,0.483,True,False,2607,54,False,650,3,True,True
+Donkey Kong,1620,20807,342,245,12923,0.121,0.181,True,True,63,3120,0.111,0.312,True,False,1611,52,False,13,4,True,True
+Mario,1580,20641,308,236,14089,0.164,0.327,True,True,36,904,0.147,0.326,True,False,359,43,False,11,3,True,True
+Roy,1576,18543,308,216,9988,0.152,0.301,True,True,30,938,0.353,0.506,True,True,1034,29,False,69,2,True,True
+Yoshi,1128,37528,379,186,20128,0.094,0.199,True,True,35,2082,0.392,0.537,True,True,1854,42,False,504,3,True,True
+Mr. Game & Watch,1428,22950,313,178,11186,0.133,0.246,True,True,29,2013,0.327,0.578,True,True,282,32,False,3,1,True,True
+Link,1256,23077,284,155,12773,0.139,0.358,True,True,35,1257,0.154,0.286,True,False,1106,33,False,21,1,True,True
+Young Link,1131,15089,224,147,8091,0.139,0.316,True,True,19,520,0.171,0.415,True,True,608,28,False,20,2,True,True
+Kirby,1032,14831,183,133,8194,0.438,0.575,True,False,20,437,0.121,0.314,True,True,161,25,True,0,0,True,False
+Zelda,784,18594,188,133,14926,0.292,0.557,True,False,29,1927,0.591,0.689,True,True,143,25,True,4,1,True,False
+Ness,866,14623,176,126,9838,0.367,0.507,True,False,28,943,0.292,0.595,True,True,265,16,False,5,1,True,False
+Bowser,1101,10810,166,111,5719,0.259,0.357,True,False,14,512,0.285,0.545,True,True,223,30,False,3,1,True,False
+Mewtwo,724,8475,145,94,4110,0.159,0.283,True,True,19,346,0.121,0.295,True,True,42,12,True,0,0,True,False
+Pichu,786,9464,114,92,4264,0.129,0.31,True,True,12,786,0.344,0.729,True,True,133,21,True,4,2,True,False

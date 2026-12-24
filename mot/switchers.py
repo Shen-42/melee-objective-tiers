@@ -68,6 +68,16 @@ def main():
     # Zelda: how many of her games come from players whose most used character is Sheik
     mine = c.argmax(1) == IDX["Sheik"]
     share = c[mine, IDX["Zelda"]].sum() / c[:, IDX["Zelda"]].sum()
+    # "Extrapolated to top level": too few games, or too few players, at the level of the top 64 (or top 8)
+    from .final import at_level, levels
+    from .human import ratings
+    R = ratings(d, data.half(data.day(2023, 7)))
+    L = levels(d, R)
+    for name, mark in (("top64", L["q64"]), ("top8", L["q8"])):
+        n, who = at_level(d, R, mark)
+        t[f"games_at_{name}_level"], t[f"players_at_{name}_level"], t[f"extrapolated_{name}"] = n, who, (n < 200) | (who < 5)
+    t["firm_rank"] = t.identified & ~t.extrapolated_top64
+    print({k: round(v, 3) for k, v in L.items()})
     t.sort_values("switchers", ascending=False).to_csv(OUT / "switchers.csv", index=False)
     print(t.sort_values("switchers", ascending=False).to_string(index=False))
     print(f"players with two or more characters at {GAMES}+ games: {((c >= GAMES).sum(1) >= 2).sum()} of {(c.sum(1) >= 20).sum()} with 20+ games")
