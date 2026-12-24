@@ -10,6 +10,7 @@ How each world is built (details the design leaves open are logged in docs/decis
 - the winner of a set follows from its simulated games; ratings are refitted to those sets.
 """
 import json
+import multiprocessing
 import pickle
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -158,7 +159,7 @@ def h1_skill(d):
 def run(size, which, form, workers=3):
     h1_skill(data.load())
     jobs = [(w, size, r, which, form) for r in range(REPEATS[size]) for w in WORLDS[size]]
-    with ProcessPoolExecutor(workers if size == "small" else 1) as ex:
+    with ProcessPoolExecutor(workers if size == "small" else 1, multiprocessing.get_context("spawn")) as ex:  # CUDA cannot be forked
         list(ex.map(job, jobs))
 
 
