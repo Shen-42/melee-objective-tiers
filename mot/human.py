@@ -230,7 +230,7 @@ class Human:
         self.hist = hist if hist is not None or not form.comfort else history(d, train)
         self._layout()
         X = self.columns(r, self._status(r))
-        self.m = Model(X, r.k, r.n, self._blocks(), self.dense, self.walkcols, weight)
+        self.m = Model(X, r.k, r.n, self._blocks(), self.dense, self.owner, weight)
 
     def _status(self, r):
         if not self.form.comfort:
@@ -268,10 +268,11 @@ class Human:
         self.H = int(self.d.thalf.max()) + 1
         self.nodes = np.unique(np.r_[r.p * self.H + half, r.q * self.H + half])
         add("skill", len(self.nodes))
-        self.walkcols = self.at["skill"] if f.walk and not f.fixed_players else slice(at, at)
+        self.owner = self.nodes // self.H
         if f.comfort:
             self.pcs = np.unique(np.r_[r.p * N + r.c, r.q * N + r.d])
             add("pc", len(self.pcs))
+            self.owner = np.r_[self.owner, self.pcs // N]
         self.dim = at
 
     def _blocks(self):

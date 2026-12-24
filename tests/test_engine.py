@@ -25,7 +25,7 @@ def tiny(seed=0):
               Block("step", slice(3, 27), step, .4), Block("c", slice(27, 32), identity(slice(27, 32), dim), .5, exact=True)]
     n = rng.integers(1, 5, rows)
     k = rng.binomial(n, expit(X @ rng.normal(0, .6, dim)))
-    return Model(sp.csr_matrix(X), k, n, blocks, 3, slice(3, 27)), X
+    return Model(sp.csr_matrix(X), k, n, blocks, 3, np.r_[np.repeat(np.arange(6), 4), 6 + np.arange(5)]), X
 
 
 def dense(m, X):
@@ -56,7 +56,7 @@ def test_draws_have_the_right_spread():
 
 def test_swapping_the_players_flips_the_sign():
     m, X = tiny()
-    s = Model(sp.csr_matrix(-X), m.n - m.k, m.n, m.blocks, 3, slice(3, 27))
+    s = Model(sp.csr_matrix(-X), m.n - m.k, m.n, m.blocks, 3)
     assert np.abs(m.mode().u - s.mode().u).max() < 1e-6
 
 
