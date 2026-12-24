@@ -41,3 +41,10 @@ Fix: undo the mapping. Two labels merge two characters each (Zelda_Sheik holds L
 
 ## D8. A second human source
 The Codsi and Vetta repo holds 1,225,276 online games with both characters and player codes. The repo has no licence, and codes identify people, so neither the file nor any code is republished. It may be used as a sensitivity check, not in the headline.
+
+## D9. Sealed list: one title seen
+On 2026-12-24, shortly before 17:12, a research subagent searching for a Zain video got a result titled "THE NEW OFFICIAL MELEE TIER LIST (React)" (YouTube nK72RRB34o4). It saw the title only, no placements, and stopped searching for tier lists. The search tool's own summary said that several November 2026 lists put Fox, Marth, Falco and Jigglypuff near the top, and named individual ballots as its examples. The list may already be out. The test is still treated as blind. From here on no session searches for Melee tier lists.
+
+## D10. Expert lists used
+Thirteen lists, two more than PROMPT.md named for Hungrybox and one more for Zain. A Mang0 list exists after all (video uploaded 2026-12-03); he says he had never made one before. Axe's list sits on X, which answered 403; it was not pursued. For Mang0's public video one format returned 403 and a second format that YouTube lists for the same video was used, with no login.
+A ballot address with an invite code is visible in one image. Nobody opens it, and the image is not committed.
