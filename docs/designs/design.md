@@ -1,6 +1,6 @@
 # Design: how close can we get to an objective Melee tier list?
 
-Status: draft 3. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
+Status: draft 4. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
 
 ## 1. The questions
 
@@ -44,7 +44,7 @@ The rules shared by six 2026 majors' rulebooks ([history, section 3](../research
 
 Offline tournaments from January 2022 to June 2024 with at least 256 entrants are "large". For each player in the top 64 places, take their most used character in offline named games in that window, or in all named games there if they have fewer than 10 offline. Count appearances. Add 0.5 to every character. The shares are `w`.
 
-Ties for "most used" always go to the most recently played character. Backtests compute `w`, `R64` and ratings from the 30 months before their own cut-off.
+Finishers with no named game in the window are left out of `w`, and their number is reported. Ties for "most used" always go to the most recently played character. Backtests compute `w`, `R64` and ratings from the 30 months before their own cut-off.
 
 Two other mixes are checks: all 26 equally, and the eight most common characters equally.
 
@@ -76,14 +76,16 @@ A logistic mixed model with sparse columns: `logit P(p beats q) = x'u`, `u ~ Nor
 
 - **Fit:** Newton steps to the posterior mode. Each step solves one sparse system by preconditioned conjugate gradients (relative tolerance 1e-8). On a matrix of this size built from the real players, one solve took 0.13 seconds, against 172 seconds for a factorisation.
 - **Draws:** 400 by perturb-and-solve: draw a right-hand side whose covariance equals the precision matrix, solve, add the mode.
-- **Variances:** EM, at most 40 steps, warm start. Traces for groups with fewer than 1,000 members come from one solve per member; others from 20 perturb-and-solve draws. Stop when each standard deviation changes by less than 1% for three steps.
+- **Variances:** EM, at most 40 steps, warm start. Traces for groups with at most 100 members come from one solve per member; matchups use 100 perturb-and-solve draws, larger groups 20. Solves run in parallel. Stop when each standard deviation changes by less than 1% for three steps.
 - **Priors.** Standard deviation 10 ("fixed") for: characters in H0; the common off-main cost, experience slope and short-history flag; and, in check V1 only, one effect per player with no walk and no `mu`. Everything else has a learned spread.
 
 This is the PQL approximation that Kasumovic's R package uses. It shrinks variances when players have few games. Section 9 measures the damage.
 
-**Check on uncertainty.** Resample players for the final model only: 50 refits, each player weighted by an exponential draw with mean 1, each row by the product of its two weights, variances held fixed. For each of the 325 differences `S[a] - S[b]`, take the larger of the bootstrap and posterior standard deviation. Claims in section 10 use that.
+**Check on uncertainty.** Resample players for the final model only: 50 refits, each player weighted by an exponential draw with mean 1, each row by the product of its two weights, variances held fixed. For each of the 325 differences `S[a] - S[b]`, take the larger of the bootstrap and posterior standard deviation. Then multiply by the simulation factor.
 
-**Time budget.** Learn variances once per model. Hold them fixed in the bootstrap and in every check except those about spreads. At most six CPU threads while games run. If a fit takes over 10 minutes, cut in this order: bootstrap to 25, small-world repeats to 10, matchups out of the checks.
+**Simulation factor.** One number, at least 1: the smallest that brings coverage of 95% intervals to 95% in each of worlds A, B, C, D, F and G. It is computed for the final model form and published. Every claim, tier and rank interval uses it. P(A above B) = Phi(mean difference / that standard deviation). Rank intervals use draws whose spread around the mean is scaled up to match.
+
+**Time budget.** Learn variances once per model. Each simulated world learns its own, exactly as the real fit does. Hold them fixed in the bootstrap and in every check except those about spreads. At most six CPU threads while games run. If a fit takes over 10 minutes, cut in this order: bootstrap to 25, small-world repeats to 10, matchups out of the checks.
 
 ### 5.2 Steps
 
@@ -107,7 +109,7 @@ Four parts:
 
 If the spread of `mu` is 0, skill is unrelated to choice (Kasumovic's assumption). If it is very large, only switchers inform us about characters. The data choose.
 
-**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0. So `R64` is 0 by construction, `R8` is the mean on the same scale, and `char[c]` is strength at top-64 level. New players get the mean of all players.
+**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0. If that window holds fewer than three large offline tournaments, use the most recent earlier 12 months that have three, or failing that the first such window. Those players are rated with the current ratings. Games in the first half-year of data have no rating, and their slope term is 0. So `R64` is 0 by construction, `R8` is the mean on the same scale, and `char[c]` is strength at top-64 level. New players get the mean of all players.
 
 **H5. Online or offline.** Each character has a random online deviation.
 
@@ -124,9 +126,11 @@ H4 and H5 are added to PROMPT.md's list. **H3, H4 and H5 are always kept**, beca
 
 The measure is log loss per game, with an interval from 1,000 resamples of tournaments. Offline games are also reported alone.
 
-Keep H2 or H6 only if the interval for its change in log loss is below zero. After scoring, the final model is refitted to all data to June 2024 for the headline.
+Keep H2 or H6 only if the interval for its change in log loss is below zero on July to December 2023. The 2024 score never changes that. After scoring, the final model is refitted to all data to June 2024 for the headline.
 
 After each step report rank moves, interval widths, log loss, and calibration by decile.
+
+**Order of seeing results.** From H2 on, the code prints only log loss, calibration, variances and convergence for real data. Character estimates and rank moves stay hidden until the simulated worlds, any revision and the kept steps are committed. The model is not revised after they are shown.
 
 ### 5.4 What separates character from player
 
@@ -175,7 +179,7 @@ At most 48 hours of emulator time, tests included.
 - *Gate:* it runs within three hours of work, beats the level 9 CPU in at least 16 of 20 games (five mirrors each as Fox, Marth, Sheik and Jigglypuff), and is fast enough for 6 whole rounds in the hours left. Play whole rounds until the hours run out.
 - *Fallback:* the remaining 153 Expert matchups, whole rounds only. PROMPT.md also suggests Arena against Expert. It is not used: Arena won 257 of 260 same-character games, and giving it weaker characters would tie agent skill to character rank.
 
-**Runner.** Copy `tiers/play.py`, `games.py`, `pipeline.py`, the probe helpers and `run/` from `~/melee-tiers` into `games/`. Keep the resume logic, retry limit, memory pause, seed check and halts. Change: the schedule; run folders `~/melee-local/runs/mot_E` and `mot_S`; service name `melee-objective`; console clocks from 1,400,000,000, clear of the first project's; no Windows start-up entry, only a keep-awake request that ends with the run. Halt if a character transforms. Refuse to start if another emulator runs. Never connect to Slippi Online. A 20-game smoke test comes first. Log the sampling seed.
+**Runner.** Copy `tiers/play.py`, `games.py`, `pipeline.py`, the probe helpers and `run/` from `~/melee-tiers` into `games/`. Keep the resume logic, retry limit, memory pause, seed check and halts. Change: the schedule; run folders `~/melee-local/runs/mot_E` and `mot_S`; service name `melee-objective`; console clocks from 3,200,000,000, below 2^32 and above every clock the first project could use; no Windows start-up entry, only a keep-awake request that ends with the run. Halt if a character transforms. Refuse to start if another emulator runs. Never connect to Slippi Online. A 20-game smoke test comes first. Log the sampling seed.
 
 ### 7.2 What an agent's result means
 
@@ -194,6 +198,8 @@ Priors: `b ~ Normal(1, 0.5)`, `d ~ Normal(0, 0.3)`, `e ~ Normal(0, 1)`, spreads 
 
 **Keeping AI (H7).** Hide each identified character's human estimate in turn. Predict it from AI results and the other characters. Compare with popularity alone. Keep AI in the headline only if squared error falls and the 95% bootstrap interval over characters excludes zero. Passing would not prove that AI measures strength: the agents learned from human replays and may share human bias. That sentence goes beside the result, and the list without AI is always shown too.
 
+If AI is kept, combined draws of `s` replace the human draws in the formula for `S`; `m` and `w` do not change.
+
 **Vary the assumption:** `r` at half and double size, `d = 0`, each agent removed.
 
 **Popularity test.** Report `d` for each agent.
@@ -207,6 +213,7 @@ A 64-player double-elimination bracket, best of five, seeded by rating.
 - **Field.** 63 entrants drawn from top-64 finishers at large offline tournaments, weighted by appearances, with their skill and main from a posterior draw. Players with a second character of at least 20 games may switch to it after losing a game, if the model gives it the better chance.
 - **Test player.** The skill, in the last fitted half-year, of a random one of the ten most skilled players who reached the top 64 of a large offline tournament in the previous 12 months. Character c counts as their main: no off-main cost, and a player-character effect drawn from its learned spread.
 - **Form.** Each player gets a random form for the event. Its standard deviation is chosen by the likelihood of winners' characters at open majors before July 2023.
+- The test player is removed from the pool before the field is drawn, without replacement.
 - 10,000 brackets per character over 200 draws.
 - **Second character.** Try the five characters with the best model result beside c, at the usual off-main cost. The switching rule is the same as for the field: after a loss, if the model prefers it.
 
@@ -238,7 +245,7 @@ Mang0 has two mains, Falco and Fox. Their places 16 to 26 get half weight, becau
 
 Small worlds: about 60,000 games by sampling tournaments, 20 repeats. Large worlds: B, D, F at full size, 3 repeats each, because bias does not shrink with more data while intervals do. Report bias divided by posterior standard deviation for each character.
 
-**First results are frozen** in `out/worlds_first.csv` and always published. The file is then a committed input: a rebuild writes to `out/worlds.csv` and never overwrites it. One logged revision of the model is allowed, tested on new seeds. A first failure of B, C, D or F goes in the README even if it is later fixed.
+**First results are frozen** in `out/worlds_first.csv` and always published. The file is then a committed input: a rebuild writes to `out/worlds.csv` and never overwrites it. One logged revision of the model is allowed, tested on new seeds. Any first failure goes in the README even if it is later fixed.
 
 **Prediction.** On January to June 2024, once: coin flip, player-only Bradley-Terry, H1, the final model, the final model with a two-dimensional cycle term on the 26 characters (blade-chest style), and gradient boosting (scikit-learn defaults) on eight pre-match features: rating gap, mean rating, character strength gap, matchup effect, experience of each side, online, best-of. Report log loss, Brier score and calibration slope. The simpler model stays unless another wins with an interval below zero.
 
@@ -255,7 +262,7 @@ V1 player fixed effects; V2 game 1 of each set only; V3 offline only; V4 players
 
 **Other checks:** O1 H1 baseline; O2 `mu` spread zero; O3 `mu` spread doubled; O4 games from 2022; O5 no mid-set switches; O6 tournaments with 80% of sets named; O7 players of similar prior rating (gap under the median); O8 off-main games only where the player used that character against three or more characters at that tournament; O9 equal mix; O10 top-eight mix; O11 all learned spreads halved; O12 doubled; O13 other wobbling rule; O14 online only; O15 without AI, and O16-17 AI bias halved and doubled, if H7 is kept.
 
-**"A is above B"** needs all of: both have firm ranks; probability at least 95% in the final model; A above B in every veto check; A above B in at least 90% of the other checks that can differ from the final model. If H6 is dropped, O9 and O10 cannot change an order and are not counted.
+**"A is above B"** needs all of: both have firm ranks; probability at least 95% in the final model; A above B in every veto check; A above B in at least 90% of the other checks that can differ from the final model. The count is every O check that was run, except O9 and O10 if H6 is dropped; O15 to O17 are run only if H7 is kept. Every V5 and V6 refit applies to every pair.
 
 `mu` spread zero has no veto, because world B is built to show that it is wrong.
 
@@ -263,10 +270,12 @@ V1 player fixed effects; V2 game 1 of each set only; V3 offline only; V4 players
 
 **What would show failure.** Any of these goes at the top of the README:
 - fewer than 13 characters have firm ranks;
-- world B, C, D or F fails on its first run;
-- the main test of character effects fails: character terms do not lower log loss on off-main games;
+- any of worlds A to G fails on its first run;
+- the main test of character effects fails: the 95% interval for the change in log loss on off-main games is not entirely below zero;
 - fixed effects and the final model have rank correlation below 0.8 among characters with firm ranks;
 - fewer than half of the pairs among characters with firm ranks can be ordered.
+
+If world A, B, C, D, F or G still fails after the one allowed revision, the README says that "A is above B" claims are not supported, and no tier breaks are drawn. If world E fails, AI is left out of the headline.
 
 Even if every check passes, three things stay unproved: that switchers stand for everyone, that the data to June 2024 describe 2026, and that strength at typical mastery equals strength at perfect play.
 
@@ -284,11 +293,16 @@ Makefile  fetch  test  analysis  report  games-start  games-stop  games-status
 ```
 
 - `make analysis` runs everything from raw downloads and writes non-personal summaries to `out/`. `make report` redraws charts and README numbers from those summaries in minutes.
-- Raw files are never edited. **Count of fits:** about 12 for the steps and scoring, 45 for checks (26 of them V6), 50 for the bootstrap, 280 small worlds, 9 large. Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. V6 refits start from the final mode. The Phase 5 rebuild uses an empty cache.
+- Raw files are never edited. **Count of fits:** about 12 for the steps and scoring, 45 for checks (26 of them V6), 50 for the bootstrap, 280 small worlds, 12 large (B also fits H1). Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. V6 refits start from the final mode. The Phase 5 rebuild uses an empty cache.
 - Python 3.12, `requirements.lock`. Base seed 20261224; each job uses a hash of the seed and its name.
 - **Tests:** engine against a dense solve on a tiny problem; swapping the two players flips the sign; no feature uses later games; schedule balance and unique clocks; an interrupted run resumes; tier rule on worked examples; expert and official lists hold 26 characters each.
 
-**Outputs:** `out/tierlist.png`, `out/ranks.csv`, `out/switchers.csv`, `out/worlds_first.csv`, and charts for rank intervals, the matchup matrix, tier history, and AI against human against expert ranks.
+**Outputs:**
+- `out/tierlist.png`;
+- `out/ranks.csv`: rank, 95% interval, range across checks, viability, average expert view, switchers, verdict and labels;
+- `out/switchers.csv`, `out/worlds_first.csv`;
+- charts for rank intervals, the matchup matrix, tier history from 2002, and AI against human against expert ranks;
+- `README.md` under 800 words, and `docs/findings.md` with full results and every failed check.
 
 ## 12. Rejected
 
