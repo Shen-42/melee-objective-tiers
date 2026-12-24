@@ -1,6 +1,6 @@
 # Design: how close can we get to an objective Melee tier list?
 
-Status: draft 4. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
+Status: **approved 2026-12-24** after four review rounds. Later changes are logged in decisions.md. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
 
 ## 1. The questions
 
@@ -83,7 +83,7 @@ This is the PQL approximation that Kasumovic's R package uses. It shrinks varian
 
 **Check on uncertainty.** Resample players for the final model only: 50 refits, each player weighted by an exponential draw with mean 1, each row by the product of its two weights, variances held fixed. For each of the 325 differences `S[a] - S[b]`, take the larger of the bootstrap and posterior standard deviation. Then multiply by the simulation factor.
 
-**Simulation factor.** One number, at least 1: the smallest that brings coverage of 95% intervals to 95% in each of worlds A, B, C, D, F and G. It is computed for the final model form and published. Every claim, tier and rank interval uses it. P(A above B) = Phi(mean difference / that standard deviation). Rank intervals use draws whose spread around the mean is scaled up to match.
+**Simulation factor.** The smallest number, at least 1, that brings pooled coverage of 95% intervals for centred `s` to at least 95% in every small world (A, B, C, D, F, G) and every large world (B, D, F), each taken separately. It comes from the final model form and data choice, after any revision, and is published. The pass marks in section 9 use unscaled intervals. Every claim, tier and rank interval uses it. P(A above B) = Phi(mean difference / that standard deviation). Rank intervals use draws whose spread around the mean is scaled up to match.
 
 **Time budget.** Learn variances once per model. Each simulated world learns its own, exactly as the real fit does. Hold them fixed in the bootstrap and in every check except those about spreads. At most six CPU threads while games run. If a fit takes over 10 minutes, cut in this order: bootstrap to 25, small-world repeats to 10, matchups out of the checks.
 
@@ -91,9 +91,11 @@ This is the PQL approximation that Kasumovic's R package uses. It shrinks varian
 
 **H0. Reproduce Kasumovic.** `character (fixed, Fox = 0) + player (random)` on the paper's 49,141 matches. Rows with "Random" count as unnamed. *Pass:* every character with at least 30 matches is within 0.10 of the paper's Table 1; correlation over 24 characters at least 0.99; player standard deviation within 0.10 of 2.333. A miss is explained before H1, or reported as not reproduced.
 
-**Count the switchers** (section 6) before any model is fitted to the larger data.
+**Count the switchers** (section 6) and apply the four tests before any character model is fitted to the larger data. The player-only rating model of H4 may be fitted first, because it uses no characters. The "extrapolated" label comes from it.
 
 **H1. The same model on the larger data.** The baseline.
+
+**Ice Climbers and wobbling.** Every model from H2 on has a separate Ice Climbers effect for offline games before 1 May 2019. It is left out of the headline `s`. Check O13 adds it.
 
 **H2. Skill over time.** Skill is a random walk over half-years. First half-year standard deviation and step size are learned. A gap of k half-years has k steps of variance.
 
@@ -109,7 +111,7 @@ Four parts:
 
 If the spread of `mu` is 0, skill is unrelated to choice (Kasumovic's assumption). If it is very large, only switchers inform us about characters. The data choose.
 
-**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0. If that window holds fewer than three large offline tournaments, use the most recent earlier 12 months that have three, or failing that the first such window. Those players are rated with the current ratings. Games in the first half-year of data have no rating, and their slope term is 0. So `R64` is 0 by construction, `R8` is the mean on the same scale, and `char[c]` is strength at top-64 level. New players get the mean of all players.
+**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed; backtests learn it before their own cut-off. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0. If that window holds fewer than three large offline tournaments, use the most recent earlier 12 months that have three, or failing that the first such window. Those players are rated with the current ratings. Games in the first half-year of data have no rating, and their slope term is 0. So `R64` is 0 by construction, `R8` is the mean on the same scale, and `char[c]` is strength at top-64 level. New players get the mean of all players.
 
 **H5. Online or offline.** Each character has a random online deviation.
 
@@ -130,7 +132,7 @@ Keep H2 or H6 only if the interval for its change in log loss is below zero on J
 
 After each step report rank moves, interval widths, log loss, and calibration by decile.
 
-**Order of seeing results.** From H2 on, the code prints only log loss, calibration, variances and convergence for real data. Character estimates and rank moves stay hidden until the simulated worlds, any revision and the kept steps are committed. The model is not revised after they are shown.
+**Order of seeing results.** From H2 on, the code prints only log loss, calibration, variances and convergence for real data. Character estimates and rank moves stay hidden until the simulated worlds, any revision and the kept steps are committed. The decision on AI (H7) also prints only errors and is committed before they are shown. The model is not revised afterwards.
 
 ### 5.4 What separates character from player
 
@@ -198,7 +200,7 @@ Priors: `b ~ Normal(1, 0.5)`, `d ~ Normal(0, 0.3)`, `e ~ Normal(0, 1)`, spreads 
 
 **Keeping AI (H7).** Hide each identified character's human estimate in turn. Predict it from AI results and the other characters. Compare with popularity alone. Keep AI in the headline only if squared error falls and the 95% bootstrap interval over characters excludes zero. Passing would not prove that AI measures strength: the agents learned from human replays and may share human bias. That sentence goes beside the result, and the list without AI is always shown too.
 
-If AI is kept, combined draws of `s` replace the human draws in the formula for `S`; `m` and `w` do not change.
+If AI is kept, combined draws of `s` replace the human draws in the formula for `S`; `m` and `w` do not change. Bootstrap and check refits repeat the combination.
 
 **Vary the assumption:** `r` at half and double size, `d = 0`, each agent removed.
 
@@ -236,16 +238,16 @@ Mang0 has two mains, Falco and Fox. Their places 16 to 26 get half weight, becau
 | World | Built-in problem | Pass, for the final model form |
 |---|---|---|
 | A | None | 95% intervals cover at least 90%; mean rank correlation at least 0.90 |
-| B | Stronger players pick stronger characters (correlation 0.5) | Coverage at least 85%; bias smaller than H1's |
+| B | Stronger players pick stronger characters (correlation 0.5) | Coverage at least 85%; mean absolute bias over characters smaller than H1's |
 | C | One specialist (skill two player standard deviations above average) plays 80% of a character's games | Coverage for that character at least 85%, whatever its label |
-| D | Mid-set switches to 13 randomly chosen characters are favoured by 0.5 | Coverage at least 80% on all games. If that fails and game-1 data pass, game-1 data become the headline. If both fail, characters with over half their games off-main get no firm rank |
+| D | Mid-set switches to 13 randomly chosen characters are favoured by 0.5 | Coverage at least 80% on all games. If that fails and game-1 data pass, game-1 data become the headline. If both fail after the revision, section 10 applies |
 | E | Biased agents: `r` with standard deviation 0.5 | Combined intervals cover at least 90% |
 | F | Off-main cost varies by character (standard deviation 0.3) | Coverage at least 85% |
 | G | Level slopes and online effects (standard deviation 0.2) | Coverage of offline top-64 strength at least 85% |
 
 Small worlds: about 60,000 games by sampling tournaments, 20 repeats. Large worlds: B, D, F at full size, 3 repeats each, because bias does not shrink with more data while intervals do. Report bias divided by posterior standard deviation for each character.
 
-**First results are frozen** in `out/worlds_first.csv` and always published. The file is then a committed input: a rebuild writes to `out/worlds.csv` and never overwrites it. One logged revision of the model is allowed, tested on new seeds. Any first failure goes in the README even if it is later fixed.
+**First results are frozen** in `out/worlds_first.csv` and always published. The file is then a committed input: a rebuild writes to `out/worlds.csv` and never overwrites it. One logged revision of the model is allowed, tested on new seeds. Moving to game-1 data in world D is a pre-set fallback, not that revision: if game-1 data pass, D counts as passed in section 10, and its first failure is still published. Any first failure goes in the README even if it is later fixed.
 
 **Prediction.** On January to June 2024, once: coin flip, player-only Bradley-Terry, H1, the final model, the final model with a two-dimensional cycle term on the 26 characters (blade-chest style), and gradient boosting (scikit-learn defaults) on eight pre-match features: rating gap, mean rating, character strength gap, matchup effect, experience of each side, online, best-of. Report log loss, Brier score and calibration slope. The simpler model stays unless another wins with an interval below zero.
 
@@ -293,7 +295,7 @@ Makefile  fetch  test  analysis  report  games-start  games-stop  games-status
 ```
 
 - `make analysis` runs everything from raw downloads and writes non-personal summaries to `out/`. `make report` redraws charts and README numbers from those summaries in minutes.
-- Raw files are never edited. **Count of fits:** about 12 for the steps and scoring, 45 for checks (26 of them V6), 50 for the bootstrap, 280 small worlds, 12 large (B also fits H1). Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. V6 refits start from the final mode. The Phase 5 rebuild uses an empty cache.
+- Raw files are never edited. **Count of fits:** about 12 for the steps and scoring, 45 for checks (26 of them V6), 50 for the bootstrap, 280 small worlds, 12 large (B also fits H1), plus game-1 fits for world D. Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. V6 refits start from the final mode. The Phase 5 rebuild uses an empty cache.
 - Python 3.12, `requirements.lock`. Base seed 20261224; each job uses a hash of the seed and its name.
 - **Tests:** engine against a dense solve on a tiny problem; swapping the two players flips the sign; no feature uses later games; schedule balance and unique clocks; an interrupted run resumes; tier rule on worked examples; expert and official lists hold 26 characters each.
 

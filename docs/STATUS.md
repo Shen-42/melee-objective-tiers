@@ -2,17 +2,13 @@
 
 **Resume command:** `cd ~/melee-objective-tiers && claude --continue` and say "Read docs/STATUS.md and carry on". No games are running yet.
 
-Last updated: 2026-12-24, during design review round 2
+Last updated: 2026-12-24, design approved
 
 ## Tasks
 
 - [x] Start checks (docs/decisions.md)
 - [x] **Phase 1: research** (docs/research.md, docs/research_notes/, data/)
-- [ ] **Phase 2: design**
-  - [x] docs/designs/design.md, with switcher minimums set before counting
-  - [x] Goldfish round 1: four "revise", design rewritten (docs/reviews/round1.md)
-  - [ ] Goldfish round 2 (statistician-skeptic, engineer, Melee expert)
-  - [ ] Up to two more rounds, then approve and commit
+- [x] **Phase 2: design** approved after four goldfish rounds (docs/reviews/)
   - [ ] Private repo created and pushed
 - [ ] **Phase 3: build and run**
   - [ ] Simulation tests
