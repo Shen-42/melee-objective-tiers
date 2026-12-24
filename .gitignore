@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.iso
+*.gcm
+*.ciso
+*.rvz
+*.slp
+*.pt
+*.safetensors
+*.db
+*.RData
+downloads/
+out/*.tmp
+scratch/

@@ -1,0 +1,43 @@
+# Decisions
+
+Each entry: what was decided, why, and how to undo it. Newest at the bottom.
+
+## Start checks, 2026-12-24
+
+| Check | Result | Fallback |
+|---|---|---|
+| Disk | 927 GB free | not needed |
+| Memory | WSL2 sees 11 GB, not 16 | the first project ran 8 emulators in this |
+| GPU | RTX 4070 laptop, 8 GB, idle | none |
+| Disc image | present at `$MELEE_ISO`, 1,459,978,240 bytes | none |
+| Models | Faynt 10M Base, Expert, Arena; slippi-ai `gm` and `super-gm` | none |
+| Other emulator jobs | none running | check again before every start |
+| GitHub | signed in as Shen-42, scope `repo` | not needed |
+| Git identity | no global identity; copied from the local settings of `~/melee-tiers` | none |
+| `STARTGG_TOKEN` | not set | use the June 2024 SQLite file only |
+| Data sources | all 20 links answered | see below |
+
+## D1. Repo and data locations
+Downloads live in `~/melee-local/downloads-mot`, outside the repo. Reason: they are large and some have no licence. Scripts will fetch them again.
+
+## D2. Elephant-Goldfish by hand
+The plugin's skills are marked so that only a person can start them. The same process is run with fresh subagents that are given the plugin's reviewer prompts.
+
+## D3. Sealed list
+The wiki page was checked for the 14th list with a script that prints counts only. The page has 13 lists and no 14th. Its one mention of "14th" is in the 2005 section, and that paragraph was removed from the working copy before reading. Not seen as of 2026-12-24 17:10.
+
+## D4. Replay metadata came from an older revision
+The dataset card describes `metadata/*.json`, but the current version has none. The files are public in the dataset's own history (revision of 2026-06-14, MIT licence). They were used. No replay was downloaded. They merge Zelda and Sheik, so shard sizes in the current version split the two.
+
+## D5. Repeated game rows are kept
+11% of game rows repeat another row in the same set. In 99.8% of sampled sets the row count and winner split equal the recorded set score, so the repeats are real games on the same stage.
+
+## D6. Corrections to PROMPT.md
+- The first list has Yoshi at 19-20, Pikachu at 13-14 and Zelda tied at 6-8. "22nd" and "18th" are their lowest later ranks (Yoshi in 2008, Pikachu in 2006).
+
+## D7. The replay metadata is mislabelled and must be corrected
+In archives 1, 2, 4, 5 and 6 the `p1` and `p2` names are wrong. The game's external character ids were looked up in libmelee's internal id table. Fox (external 2) appears as Captain Falcon (internal 2), Falco as Young Link, Marth as Peach. Archive 3 is right. Evidence: Captain Falcon has 22-24% of player slots in the five bad archives and 8.6% in archive 3, while the shard sizes, which were rebuilt in June 2026, give Fox 20-22% and Captain Falcon 6-8% in all six. The metadata was deleted in the same June clean-up.
+Fix: undo the mapping. Two labels merge two characters each (Zelda_Sheik holds Luigi and Sheik; Ice_Climbers holds Mewtwo and Ness), so shard sizes split those. The uncorrected counts are not used.
+
+## D8. A second human source
+The Codsi and Vetta repo holds 1,225,276 online games with both characters and player codes. The repo has no licence, and codes identify people, so neither the file nor any code is republished. It may be used as a sensitivity check, not in the headline.
