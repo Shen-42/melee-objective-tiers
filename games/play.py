@@ -43,7 +43,7 @@ def make_backend(melee, cfg, chars, cpu):
     return be
 
 
-def worker(conn, outdir, port):
+def worker(conn, outdir, port, view="faynt"):
     import logging
     logging.basicConfig(level=logging.ERROR)
     signal.signal(signal.SIGINT, signal.SIG_IGN)
@@ -52,7 +52,10 @@ def worker(conn, outdir, port):
     from melee_rl.env.dolphin import DolphinEnvConfig, _DolphinInstance
     from melee_rl.env.libmelee_frames import FrameBatch, import_melee
     from melee_rl.slp import summarize_replay
-    from policy import pack_leaves
+    if view == "faynt":
+        from policy import pack_leaves
+    else:
+        import slippi_view
     from slp_deaths import deaths
     melee = import_melee()
     in_game = (melee.Menu.IN_GAME, melee.Menu.SUDDEN_DEATH)
@@ -80,6 +83,7 @@ def worker(conn, outdir, port):
             boot = time.time() - t0
             batch, sent, first, last, gaps, frames, echo, checked = FrameBatch(1), None, True, None, 0, 0, 0, 0
             changed = None
+            parser = None if view == "faynt" else slippi_view.Parser(ports=(1, 2))
             while gs.menu_state in in_game and not (last is not None and gs.frame <= last):  # <=: a second match
                 gaps += last is not None and gs.frame != last + 1
                 last, frames = gs.frame, frames + 1
@@ -94,9 +98,12 @@ def worker(conn, outdir, port):
                         x, y = gs.players[p].controller_state.main_stick
                         checked += 1
                         echo += abs(x - row.main_x) < .02 and abs(y - row.main_y) < .02
-                batch.clear()
-                inst.converter.write(batch, 0, gs)
-                q = pack_leaves(batch.leaves)
+                if parser:
+                    q = slippi_view.pack(parser.get_game(gs))
+                else:
+                    batch.clear()
+                    inst.converter.write(batch, 0, gs)
+                    q = pack_leaves(batch.leaves)
                 conn.send(("frame", first, q["float"], q["int"], q["bool"]))
                 first = False
                 sent = conn.recv()  # port -> controller row, or None to stop
@@ -186,15 +193,16 @@ def rss_gb():
     return next(int(x.split()[1]) for x in open("/proc/self/status") if x.startswith("VmRSS")) / 1e6
 
 
-def main():
+def main(suites=("E", "E2", "smoke"), make_models=None, view="faynt", preload="policy"):
+    make_models = make_models or Models
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", required=True, choices=("E", "E2", "smoke"))
+    ap.add_argument("--suite", required=True, choices=suites)
     ap.add_argument("--emulators", type=int, default=games.EMULATORS)
     ap.add_argument("--port", type=int, default=56000)
     a = ap.parse_args()
     out = games.folder(a.suite)
     (out / "replays").mkdir(parents=True, exist_ok=True)
-    log_path, main_run = out / "games.jsonl", a.suite != "smoke"
+    log_path, main_run = out / "games.jsonl", a.suite in games.SETS
     old = games.load(log_path)
     if any(r.get("character_changed") for r in old):
         print("a character transformed in this run; it must not be continued")
@@ -214,7 +222,7 @@ def main():
     left = collections.Counter(j["round"] for j in todo)  # unfinished games per round
     n = min(a.emulators, len(todo))
     ctx = mp.get_context("forkserver")
-    ctx.set_forkserver_preload(["schedule", "common", "torch", "melee", "melee_rl.env.dolphin", "policy", "slp_deaths"])
+    ctx.set_forkserver_preload(["schedule", "common", "torch", "melee", "melee_rl.env.dolphin", preload, "slp_deaths"])
     conns, procs, played = [None] * n, [None] * n, [0] * n
 
     def spawn(i):
@@ -224,7 +232,7 @@ def main():
             if procs[i].is_alive():
                 procs[i].terminate()
         here, there = ctx.Pipe()
-        procs[i] = ctx.Process(target=worker, args=(there, str(out), a.port + 100 * i))
+        procs[i] = ctx.Process(target=worker, args=(there, str(out), a.port + 100 * i, view))
         procs[i].start()
         there.close()
         conns[i], played[i] = here, 0
@@ -235,7 +243,7 @@ def main():
     torch.set_num_threads(2)
     sampling_seed = random.SystemRandom().randrange(2**31)
     names = sorted({m for j in games.jobs(a.suite) for m in j["models"]} - {"cpu"})
-    models = Models(names, True, n, sampling_seed)
+    models = make_models(names, True, n, sampling_seed)
     log = open(log_path, "a")
     live, busy, job = set(), set(), {}
     t0 = tick = time.time()
