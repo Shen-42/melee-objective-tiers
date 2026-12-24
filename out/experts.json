@@ -1,0 +1,141 @@
+{
+ "experts": [
+  "Hungrybox",
+  "Mang0",
+  "Smash Papi",
+  "Zain",
+  "aMSa",
+  "moky"
+ ],
+ "own": -0.8729281767955803,
+ "own_interval": [
+  -1.9389005399119414,
+  0.1930441863207808
+ ],
+ "hungrybox": {
+  "lists": [
+   "hbox_2022",
+   "hbox_2023",
+   "hbox_2024_jan",
+   "hbox_2024_jul",
+   "hbox_2025",
+   "hbox_2026_may",
+   "hbox_2026_nov"
+  ],
+  "mean_move_between_lists": [
+   0.62,
+   0.54,
+   0.38,
+   0.69,
+   0.85,
+   0.62
+  ],
+  "range_by_character": {
+   "Mario": [
+    17,
+    19
+   ],
+   "Fox": [
+    1,
+    1
+   ],
+   "Captain Falcon": [
+    6,
+    7
+   ],
+   "Donkey Kong": [
+    11,
+    15
+   ],
+   "Kirby": [
+    25,
+    26
+   ],
+   "Bowser": [
+    25,
+    26
+   ],
+   "Link": [
+    15,
+    18
+   ],
+   "Sheik": [
+    4,
+    5
+   ],
+   "Ness": [
+    22,
+    23
+   ],
+   "Peach": [
+    7,
+    8
+   ],
+   "Ice Climbers": [
+    7,
+    9
+   ],
+   "Pikachu": [
+    9,
+    10
+   ],
+   "Samus": [
+    11,
+    14
+   ],
+   "Yoshi": [
+    6,
+    10
+   ],
+   "Jigglypuff": [
+    3,
+    5
+   ],
+   "Mewtwo": [
+    19,
+    21
+   ],
+   "Luigi": [
+    11,
+    14
+   ],
+   "Marth": [
+    2,
+    2
+   ],
+   "Zelda": [
+    22,
+    23
+   ],
+   "Young Link": [
+    17,
+    20
+   ],
+   "Dr. Mario": [
+    13,
+    14
+   ],
+   "Falco": [
+    3,
+    4
+   ],
+   "Pichu": [
+    24,
+    24
+   ],
+   "Mr. Game & Watch": [
+    16,
+    21
+   ],
+   "Ganondorf": [
+    14,
+    16
+   ],
+   "Roy": [
+    16,
+    20
+   ]
+  }
+ },
+ "mean_gap_between_two_experts": 1.3658119658119658
+}
