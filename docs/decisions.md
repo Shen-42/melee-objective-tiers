@@ -46,7 +46,7 @@ The Codsi and Vetta repo holds 1,225,276 online games with both characters and p
 On 2026-12-24, shortly before 17:12, a research subagent searching for a Zain video got a result titled "THE NEW OFFICIAL MELEE TIER LIST (React)" (YouTube nK72RRB34o4). It saw the title only, no placements, and stopped searching for tier lists. The search tool's own summary said that several November 2026 lists put Fox, Marth, Falco and Jigglypuff near the top, and named individual ballots as its examples. The list may already be out. The test is still treated as blind. From here on no session searches for Melee tier lists.
 
 ## D10. Expert lists used
-Thirteen lists, two more than PROMPT.md named for Hungrybox and one more for Zain. A Mang0 list exists after all (video uploaded 2026-12-03); he says he had never made one before. Axe's list sits on X, which answered 403; it was not pursued. For Mang0's public video one format returned 403 and a second format that YouTube lists for the same video was used, with no login.
+Thirteen lists, two more than PROMPT.md named for Hungrybox and one more for Zain. A Mang0 list exists after all (video uploaded 2026-12-03); Mang0 says they had never made one before. Axe's list sits on X, which answered 403; it was not pursued. For Mang0's public video one format returned 403 and a second format that YouTube lists for the same video was used, with no login.
 A ballot address with an invite code is visible in one image. Nobody opens it, and the image is not committed.
 
 ## D11. Two more near misses on the sealed list

@@ -20,7 +20,7 @@ The 14th official tier list was not searched for, opened or seen during this wor
 | Codsi: Fox best on the expert chart | Confirmed | Source: the equilibrium is Fox alone, p4. Own check gives the same. |
 | Codsi: does the repo include charts? | Yes | See section 2. No licence is given. |
 | Banatt: about 22,000 sets from 2017 | Confirmed | "roughly 22,000 tournament set results" ([article](https://planetbanatt.net/articles/ambistats.html)). Only 5,799 matches were between players with a skill tier. |
-| Banatt: compares players of similar skill | Confirmed, with a nuance | He fits a line of win rate on skill-tier gap and reads it at a gap of zero. He does not keep only equal players. |
+| Banatt: compares players of similar skill | Confirmed, with a nuance | They fit a line of win rate on skill-tier gap and reads it at a gap of zero. They do not keep only equal players. |
 | Banatt: Captain Falcon had the best average | Confirmed, but narrow | .538 against Peach's .523, among nine characters, with no intervals ([table](https://planetbanatt.net/images/ambistats/empirical_tier_list.PNG)). |
 | Formula One is the same problem | Reasonable | Both papers separate two crossed effects through people who change teams. In F1 the car dominates. PROMPT.md says skill dominates in Melee. |
 | Firm effects are identified by people who change jobs | Confirmed | [Bonhomme et al.](https://par.nsf.gov/servlets/purl/10380591), p2. |
@@ -91,7 +91,7 @@ The 14th official tier list was not searched for, opened or seen during this wor
 
 **Data (source).** Roughly 22,000 sets from 2017, scraped from smash.gg. Mains were inferred and applied to every match, with counterpicks guessed. Melee Stats skill tiers were extended to more players by machine learning.
 
-**Model (source).** For each matchup, regress binned win rate on skill-tier gap and read the value at zero. Each bin counts the same however few games it has. He notes this weakness.
+**Model (source).** For each matchup, regress binned win rate on skill-tier gap and read the value at zero. Each bin counts the same however few games it has. They note this weakness.
 
 **Identification (inference).** Skill is removed through an outside rating. If that rating partly reflects character strength, the adjustment removes some of what we want to measure.
 
@@ -127,7 +127,7 @@ The 14th official tier list was not searched for, opened or seen during this wor
 
 - Teams account for about 86% of the driver-plus-team variance (p21).
 - Shrinkage weight for a driver with n races: `s_u^2 / (s_u^2 + s_e^2/n)` (p16).
-- Splitting Michael Schumacher into two careers moved his early career from 8th to 3rd. Teammate Nico Rosberg fell from 13th to 49th (p20; p23 says 46th).
+- Splitting Michael Schumacher into two careers moved their early career from 8th to 3rd. Teammate Nico Rosberg fell from 13th to 49th (p20; p23 says 46th).
 
 **Limits (source, p25).** A driver who never changes team is hard to separate from the team. The model mostly compares teammates, and good drivers choose good teams.
 

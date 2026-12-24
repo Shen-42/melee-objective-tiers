@@ -32,7 +32,7 @@ Source: [paper](https://www.ijesports.org/publication/152/galley/download/157), 
 - **Result (p7-8):** player standard deviation 2.333 on the log-odds scale. Characters run from Sheik +0.361 to Kirby -2.646, with Fox at 0. Only Sheik and Kirby differ from Fox at the 5% level.
 - **Link (p8, p14):** 2nd, from 43 matches. 12 of his 16 wins came from one player.
 - **Matchups (p10-14):** 17 of 21 matchups follow the character order. The paper calls the evidence for cycles equivocal.
-- Checked: his repo has the match files, the R code and a saved result. A true reproduction is possible.
+- Checked: the author's repo has the match files, the R code and a saved result. A true reproduction is possible.
 - Inference: the random player effect assumes skill is unrelated to character. The paper itself finds that players rarely switch (p6) and suggests Fox ranks 9th because he is hard to play (p14).
 
 **Reused:** the model, as the baseline. **Added:** about 400 times more games with characters, switcher counts, skill that can depend on character choice, comfort, change over time, held-out tests.
@@ -53,12 +53,12 @@ Details, page numbers and links are in the [paper notes](research_notes/papers.m
 
 Source: ["How Many Characters Are Viable in Melee?"](https://www.youtube.com/watch?v=YqZ0dsFFGfA), 1 March 2020. Read from YouTube's automatic captions, which contain errors, and from the preview frames.
 
-- **First definition (1:02 to 2:28):** to work in a tournament is to win a major. Seven characters had won a "relatively recent" major without a secondary. He calls this "an almost objective minimum".
-- **Defence of Pikachu (2:28 to 6:02):** Axe won Smash Summit 8 without facing his worst matchups. Other winners also missed theirs, so a win is a win. A character with one great player still gives that player the tools.
+- **First definition (1:02 to 2:28):** to work in a tournament is to win a major. Seven characters had won a "relatively recent" major without a secondary. AsumSaus calls this "an almost objective minimum".
+- **Defence of Pikachu (2:28 to 6:02):** Axe won Smash Summit 8 without facing Pikachu's worst matchups. Other winners also missed theirs, so a win is a win. A character with one great player still gives that player the tools.
 - **Second definition (6:08 to 7:55):** a character is viable if they have "already won a major" or have "shown demonstrable potential to given an exceptionally skilled character specialist". Potential counts, not only past wins.
 - **Test (7:55 to 9:20):** has the character reached the top eight of a major, and beaten top players? Sheik had never won a major solo.
-- **Final grouping (9:20 to 11:10), read from the video's preview frames.** The first seven: Fox, Jigglypuff, Marth, Falco, Peach, Captain Falcon, Pikachu. Four more: Sheik, Ice Climbers, Yoshi, Samus. That makes 11. He draws the line there. Dr. Mario is "on the fringe" but outside, followed by Luigi and Ganondorf as "okay characters". He says the 11 do not all have equal chances.
-- His pinned comment was not read: the page data that was fetched does not include comments.
+- **Final grouping (9:20 to 11:10), read from the video's preview frames.** The first seven: Fox, Jigglypuff, Marth, Falco, Peach, Captain Falcon, Pikachu. Four more: Sheik, Ice Climbers, Yoshi, Samus. That makes 11. The line is drawn there. Dr. Mario is "on the fringe" but outside, followed by Luigi and Ganondorf as "okay characters". The video says the 11 do not all have equal chances.
+- The pinned comment was not read: the page data that was fetched does not include comments.
 
 **Used here:** the second definition in spirit. Viability is reported as a probability of winning a major solo, not as yes or no.
 
@@ -77,7 +77,7 @@ Full notes, criteria and timestamps: [experts](research_notes/experts.md). Readi
 
 - Correction to PROMPT.md: a [Mang0 list](https://www.youtube.com/watch?v=uAqjc2yAwq4) does exist, uploaded 3 December 2026.
 - They do not answer the same question. Hungrybox weighs major wins. Mang0 weighs options and matchups and rejects results. moky weighs consistent results today, including ease of use. No stated criteria were found for aMSa. Inference: some of their disagreement is about the question, not the characters.
-- The lists are not independent. Mang0 made his after watching Zain's.
+- The lists are not independent. Mang0 made theirs after watching Zain's.
 - Axe's November 2026 list is on X, which blocked access.
 
 ## 6. Human game data

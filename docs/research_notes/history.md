@@ -39,7 +39,7 @@ New techniques: supported.
 
 One player: supported, but it was Mango first, then Hungrybox.
 - Source: her rise to 6-7th in October 2008 was "largely due to" Mango. She tied for first with Fox and Falco in the original September 2010 list, after wins by Mango and Hungrybox. She was 3rd in December 2010, then 5th in 2013 and 2015. [SmashWiki, Jigglypuff](https://www.ssbwiki.com/Jigglypuff_(SSBM))
-- Source: Hungrybox won Apex 2010 (August 2010), then no major for four and a half years, until Paragon Orlando 2015. He won EVO 2016, The Big House 7 (2017), The Big House 8 (2018) and GENESIS 6 (2019). He was ranked best in the world from 2017 to 2019. [SmashWiki, Hungrybox](https://www.ssbwiki.com/Smasher:Hungrybox)
+- Source: Hungrybox won Apex 2010 (August 2010), then no major for four and a half years, until Paragon Orlando 2015. They won EVO 2016, The Big House 7 (2017), The Big House 8 (2018) and GENESIS 6 (2019). They were ranked best in the world from 2017 to 2019. [SmashWiki, Hungrybox](https://www.ssbwiki.com/Smasher:Hungrybox)
 - Source: every solo Jigglypuff major on SmashWiki's list, 38 of 38, was won by Hungrybox. Mango's four Jigglypuff wins on it also list another character. [Majors list](https://www.ssbwiki.com/List_of_major_tournaments_(SSBM))
 - Against: other players did well. SDJ came 3rd at Get On My Level: Forever (2025) and beat Hungrybox there. [SmashWiki, Jigglypuff](https://www.ssbwiki.com/Jigglypuff_(SSBM))
 - Inference: the 5th to 3rd step after 2015 fits Hungrybox's peak. The larger rise came before it.
@@ -56,14 +56,14 @@ New techniques: supported, but tied to one player.
 
 One player: strong support.
 - Source: aMSa came 25th at EVO 2013 (July 2013), 9th at Apex 2014 (January 2014), 5th at Apex 2015 (January 2015), 4th at EGLX 2018 (March 2018) and 4th at GENESIS 6 (February 2019). [SmashWiki, aMSa](https://www.ssbwiki.com/Smasher:AMSa)
-- Source: his EVO 2013 run convinced the Back Room to raise Yoshi 3 places. Yoshi rose 6 more, to 12th, in December 2015. [SmashWiki, Yoshi](https://www.ssbwiki.com/Yoshi_(SSBM))
-- Source: he won The Big House 10 (October 2022), Apex 2022 (November 2022) and Scuffed World Tour (December 2022). [SmashWiki, aMSa](https://www.ssbwiki.com/Smasher:AMSa)
+- Source: their EVO 2013 run convinced the Back Room to raise Yoshi 3 places. Yoshi rose 6 more, to 12th, in December 2015. [SmashWiki, Yoshi](https://www.ssbwiki.com/Yoshi_(SSBM))
+- Source: they won The Big House 10 (October 2022), Apex 2022 (November 2022) and Scuffed World Tour (December 2022). [SmashWiki, aMSa](https://www.ssbwiki.com/Smasher:AMSa)
 - Inference: those wins came after March 2021, so they cannot explain the 13th list.
 - Against: nebbii was ranked 98th in 2018, and Egg$ 95th in 2023. [SmashWiki, Yoshi](https://www.ssbwiki.com/Yoshi_(SSBM)) These results are far below aMSa's.
 
 Rule change: unknown. No source was found.
 
-Verdict: aMSa is the main documented cause, through play that others had not shown. High confidence that he drove votes. Unknown whether Yoshi is that strong without him.
+Verdict: aMSa is the main documented cause, through play that others had not shown. High confidence that they drove votes. Unknown whether Yoshi is that strong without them.
 
 ### Pikachu, 18th to 9th
 
@@ -71,14 +71,14 @@ New techniques: weak evidence.
 - Source: Axe showed how strong Pikachu's pressure and edgeguarding could be, especially up aerial. [SmashWiki, Pikachu](https://www.ssbwiki.com/Pikachu_(SSBM)) No dated technique was found.
 
 One player: strong support.
-- Source: Axe came 5th at Apex 2010 (August 2010), 4th at Pound V (February 2011), 5th at EVO 2014 (July 2014), 4th at GENESIS 3 (January 2016) and 2nd at GENESIS 6 (February 2019). He won Smash Summit 8 (June 2019). [SmashWiki, Axe](https://www.ssbwiki.com/Smasher:Axe)
+- Source: Axe came 5th at Apex 2010 (August 2010), 4th at Pound V (February 2011), 5th at EVO 2014 (July 2014), 4th at GENESIS 3 (January 2016) and 2nd at GENESIS 6 (February 2019). They won Smash Summit 8 (June 2019). [SmashWiki, Axe](https://www.ssbwiki.com/Smasher:Axe)
 - Source: PikaChad, 76th in 2013 and 2014, was the only other Pikachu player ranked globally in the 2010s. [SmashWiki, Pikachu](https://www.ssbwiki.com/Pikachu_(SSBM))
 - Inference: Pikachu was already 9th in 2015, so the 2019 win did not cause the rise.
 - Against, after 2021: Swift ranked 33rd in 2023, JChu 31st and OkayP. 37th in 2025. [SmashWiki, Pikachu](https://www.ssbwiki.com/Pikachu_(SSBM))
 
 Rule change: unknown. No source was found.
 
-Verdict: Axe is the main documented cause. High confidence that he drove votes.
+Verdict: Axe is the main documented cause. High confidence that they drove votes.
 
 ### Zelda, 6th to 24th
 
