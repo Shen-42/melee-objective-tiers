@@ -107,7 +107,7 @@ Four parts:
 
 If the spread of `mu` is 0, skill is unrelated to choice (Kasumovic's assumption). If it is very large, only switchers inform us about characters. The data choose.
 
-**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0; the gap between that group and the reference group in section 1 is then measured on one scale. New players get the mean of all players.
+**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0. So `R64` is 0 by construction, `R8` is the mean on the same scale, and `char[c]` is strength at top-64 level. New players get the mean of all players.
 
 **H5. Online or offline.** Each character has a random online deviation.
 
@@ -277,7 +277,8 @@ mot/      data.py engine.py human.py switchers.py worlds.py ai.py viability.py e
           predict.py backtest.py claims.py report.py
 games/    schedule.py play.py play_slippi.py pipeline.py probes/ run/
 scripts/  fetch.sh (pinned releases, revisions and checksums), unseal.md
-tests/    data/     committed inputs, including the results of every AI game (no replay paths)
+tests/
+data/     committed inputs, including the results of every AI game (no replay paths)
 out/      committed outputs
 Makefile  fetch  test  analysis  report  games-start  games-stop  games-status
 ```
