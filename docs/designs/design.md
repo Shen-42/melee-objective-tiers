@@ -1,6 +1,6 @@
 # Design: how close can we get to an objective Melee tier list?
 
-Status: draft 2. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
+Status: draft 3. Review log: [reviews](../reviews/). Sources: [research.md](../research.md), [decisions.md](../decisions.md), [PROMPT.md](../../PROMPT.md).
 
 ## 1. The questions
 
@@ -25,7 +25,9 @@ s[c] = char[c] + slope[c] * R64                      (offline, on main, no skill
 S[c] = sum over d of w[d] * sigmoid(s[c] - s[d] + m[c,d]),   with S = 0.5 for d = c
 ```
 
-`R64` is the mean rating of the top 64 at large offline tournaments, `w` the opponent mix, `m` the matchup effect (0 if step H6 is dropped). Average skill of a character's mains (`mu`) and player-character effects are not part of strength.
+`R64` is the mean rating of the top 64 at large offline tournaments, `w` the opponent mix, `m` the matchup effect (0 if step H6 is dropped). Every draw, bootstrap refit, claim and tier uses `S`. Average skill of a character's mains (`mu`) and player-character effects are not part of strength.
+
+**What "top 64" means.** At a 256-player event the top 64 is the best quarter; at the largest events it is about the best 4%. The output prints the mean rating of this group and its percentile among all rated players. A second readout gives `S` at `R8`, the mean rating of top-eight finishers, from the same model and mix. It has its own "extrapolated" label and enters no claim. Expert lists are compared with both.
 
 ## 2. Ruleset
 
@@ -33,13 +35,16 @@ The rules shared by six 2026 majors' rulebooks ([history, section 3](../research
 
 *Mismatches, stated and not corrected:*
 - Frozen Pokemon Stadium was common offline for some years after 2020, and Slippi's ranked mode used it until August 2025. Most of the human data is from that time.
+- We did not test whether the agents wobble. Ice Climbers' AI results could include it.
 - AI games use the six stages equally. Real sets use strikes and counterpicks.
 
 *Other wobbling rule.* Wobbling was legal nearly everywhere until May 2019. Give Ice Climbers a separate effect in offline games before 1 May 2019 and report the rank it implies. About 12,000 named games fall in that period, so the interval will be wide.
 
 ## 3. Opponent mix
 
-Offline tournaments from January 2022 to June 2024 with at least 256 entrants are "large". For each player in the top 64 places, take their most used character in offline named games in that window, or in all named games if they have fewer than 10 offline. Count appearances. Add 0.5 to every character. The shares are `w`.
+Offline tournaments from January 2022 to June 2024 with at least 256 entrants are "large". For each player in the top 64 places, take their most used character in offline named games in that window, or in all named games there if they have fewer than 10 offline. Count appearances. Add 0.5 to every character. The shares are `w`.
+
+Ties for "most used" always go to the most recently played character. Backtests compute `w`, `R64` and ratings from the 30 months before their own cut-off.
 
 Two other mixes are checks: all 26 equally, and the eight most common characters equally.
 
@@ -55,7 +60,7 @@ Two other mixes are checks: all 26 equally, and the eight most common characters
 | Replay metadata | 850,005 replays, labels corrected (decision D7) | Popularity |
 | Official lists, expert lists | Ranks | Comparison only |
 
-**Which games count.** Both characters named, neither "random"; numeric player ids; the number of games equals the recorded set score; tournament dated 2015 or later. Repeated rows are real games (decision D5). Players with fewer than 20 named games are dropped, once, because they carry almost no information about characters and slow the fit. The number dropped is reported.
+**Which games count.** Both characters named, neither "random"; numeric player ids; the number of games equals the recorded set score; tournament dated 2015 or later. Repeated rows are real games (decision D5). Players with fewer than 20 named games in the data being fitted are dropped, because they carry almost no information about characters and slow the fit. Test games are never used for this. The number dropped is reported.
 
 **Rows.** Games are collapsed to one row per set and character pair: wins and games. Game-level rows are kept for the "game 1" and "no switch" checks.
 
@@ -69,57 +74,57 @@ Two other mixes are checks: all 26 equally, and the eight most common characters
 
 A logistic mixed model with sparse columns: `logit P(p beats q) = x'u`, `u ~ Normal(0, Q^-1)`. Q is diagonal, apart from tridiagonal blocks for skill over time.
 
-- **Fit:** Newton steps to the posterior mode. Each step solves one sparse linear system by Cholesky factorisation, or by conjugate gradients if the factor does not fit in 4 GB.
-- **Draws:** 400 from the Gaussian at the mode, using the same factor.
-- **Variances:** EM, at most 40 steps, warm start. Traces for groups with fewer than 1,000 members are exact; others use 20 draws. Stop when each standard deviation changes by less than 1% for three steps.
-- **Fixed effects** have prior standard deviation 10. In H0, H1 and the fixed-effects check, characters are fixed (H0) or random with a learned spread (all others).
+- **Fit:** Newton steps to the posterior mode. Each step solves one sparse system by preconditioned conjugate gradients (relative tolerance 1e-8). On a matrix of this size built from the real players, one solve took 0.13 seconds, against 172 seconds for a factorisation.
+- **Draws:** 400 by perturb-and-solve: draw a right-hand side whose covariance equals the precision matrix, solve, add the mode.
+- **Variances:** EM, at most 40 steps, warm start. Traces for groups with fewer than 1,000 members come from one solve per member; others from 20 perturb-and-solve draws. Stop when each standard deviation changes by less than 1% for three steps.
+- **Priors.** Standard deviation 10 ("fixed") for: characters in H0; the common off-main cost, experience slope and short-history flag; and, in check V1 only, one effect per player with no walk and no `mu`. Everything else has a learned spread.
 
 This is the PQL approximation that Kasumovic's R package uses. It shrinks variances when players have few games. Section 9 measures the damage.
 
-**Check on uncertainty.** Resample players for the final model only: 50 refits, each player weighted by an exponential draw with mean 1, each row by the product of its two weights, variances held fixed. For each of the 325 differences `s[a] - s[b]`, take the larger of the bootstrap and posterior standard deviation. Claims in section 10 use that.
+**Check on uncertainty.** Resample players for the final model only: 50 refits, each player weighted by an exponential draw with mean 1, each row by the product of its two weights, variances held fixed. For each of the 325 differences `S[a] - S[b]`, take the larger of the bootstrap and posterior standard deviation. Claims in section 10 use that.
 
 **Time budget.** Learn variances once per model. Hold them fixed in the bootstrap and in every check except those about spreads. At most six CPU threads while games run. If a fit takes over 10 minutes, cut in this order: bootstrap to 25, small-world repeats to 10, matchups out of the checks.
 
 ### 5.2 Steps
 
-**H0. Reproduce Kasumovic.** `character (fixed, Fox = 0) + player (random)` on his 49,141 matches. Rows with "Random" count as unnamed. *Pass:* every character with at least 30 matches is within 0.10 of his Table 1; correlation over 24 characters at least 0.99; player standard deviation within 0.10 of 2.333. A miss is explained before H1, or reported as not reproduced.
+**H0. Reproduce Kasumovic.** `character (fixed, Fox = 0) + player (random)` on the paper's 49,141 matches. Rows with "Random" count as unnamed. *Pass:* every character with at least 30 matches is within 0.10 of the paper's Table 1; correlation over 24 characters at least 0.99; player standard deviation within 0.10 of 2.333. A miss is explained before H1, or reported as not reproduced.
 
 **Count the switchers** (section 6) before any model is fitted to the larger data.
 
-**H1. His model on the larger data.** The baseline.
+**H1. The same model on the larger data.** The baseline.
 
 **H2. Skill over time.** Skill is a random walk over half-years. First half-year standard deviation and step size are learned. A gap of k half-years has k steps of variance.
 
-**H3. Comfort and sorting.** Four parts:
-- `k * experience`: log(1 + the player's named games on this character in *earlier* tournaments) minus the same for their most used character so far. 0 if it is the most used one;
-- `h[c]`: the cost of playing c when it is not one's main. Each character has its own cost, drawn around a common mean with a learned spread;
-- a random effect for each player-character pair;
-- `mu[c]`: the average skill of c's mains, with a learned spread.
+**H3. Comfort and sorting.** People change mains and some have two, so a main is defined at a point in time.
 
-A player's **main** is their most used character in the data being fitted, never in test data. Players with under 20 earlier games get a flag column of their own, so a short history is not read as no comfort gap.
+A player's **mains at a given tournament** are the characters with at least 30% of their named games in earlier tournaments of the past 12 months, or the most used one if none reaches 30%. For held-out games the window is the last 12 months of the training data. With no earlier named games in the window, the main is unknown: no off-main cost, and a "short history" flag. A game is **off-main** if the player's main is known and the character is not one.
+
+Four parts:
+- `k * experience`, for off-main games only: log(1 + earlier named games on this character) minus the same for the most used main;
+- `h[c]`, for off-main games only: the cost of playing c. Each character has its own cost, drawn around a common mean with a learned spread;
+- a random effect for each player-character pair;
+- `mu[c]`: the average skill of players whose most used character in the fitted data is c, with a learned spread. This index is fixed per player. Players with no games in the fitted data get the average of `mu`.
 
 If the spread of `mu` is 0, skill is unrelated to choice (Kasumovic's assumption). If it is very large, only switchers inform us about characters. The data choose.
 
-**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model on all sets, named or not, fitted once per half-year to earlier half-years. New players get the mean.
+**H4. Skill level.** Each character has a slope on the mean rating of the two players in the game. Ratings come from a player-only model: one static effect per player, set winner as the outcome, all sets from earlier half-years, named or not. One variance is learned on data before July 2023 and then fixed. Each half-year's ratings are shifted so that top-64 finishers at large offline tournaments in the previous 12 months average 0; the gap between that group and the reference group in section 1 is then measured on one scale. New players get the mean of all players.
 
 **H5. Online or offline.** Each character has a random online deviation.
 
-H4 and H5 are added to PROMPT.md's list. **They are always kept**, because the question asks for offline play at a stated level. Shrinkage takes useless ones to zero.
+H4 and H5 are added to PROMPT.md's list. **H3, H4 and H5 are always kept**, because the question asks for offline play, on a main, at a stated level. Shrinkage takes useless parts to zero. Their change in log loss is still reported.
 
 **H6. Matchups.** A random effect for each of the 325 pairs.
 
 **H7. AI results** (section 7).
 
-### 5.3 Rule for keeping H2, H3 and H6
+### 5.3 Rule for keeping H2 and H6
 
 - **Choose** on July to December 2023, trained on everything before July 2023.
 - **Score once** on January to June 2024, trained on everything before January 2024. The final model and all comparison models are scored there one time.
 
 The measure is log loss per game, with an interval from 1,000 resamples of tournaments. Offline games are also reported alone.
 
-- Keep a step if the interval for its change in log loss is below zero.
-- Keep H3 also if its `mu` spread or `h` mean is clearly not zero in the real data (95% interval), it repairs world B or F in section 9, and log loss is not clearly worse.
-- Otherwise drop it.
+Keep H2 or H6 only if the interval for its change in log loss is below zero. After scoring, the final model is refitted to all data to June 2024 for the headline.
 
 After each step report rank moves, interval widths, log loss, and calibration by decile.
 
@@ -131,7 +136,7 @@ A one-character player shows only the sum of skill and character. The separation
 2. People do not switch for reasons the model misses. In practice they do. They pick a counter for a known opponent, react to a loss, or bring out a low tier for fun against someone they expect to beat.
 3. The skill of each character's mains varies around a common average.
 
-These cannot be proved. The checks in section 10 vary them.
+These cannot be proved. Assumption 1 matters most: from switchers alone, a cost for the character left and a cost for the character picked up cannot be told apart. Check V7 puts the cost on the character left instead. If H6 is dropped, a pocket pick's good matchup is credited to the character; the output says so.
 
 ## 6. When human results identify a character
 
@@ -146,7 +151,7 @@ A **switcher** for c is a player with at least 10 named games on c and at least 
 
 Two labels are added:
 - **"Carried over from online":** fails the same four tests on offline games alone.
-- **"Extrapolated to top level":** fewer than 200 named games, or fewer than 5 different players, at or above the lower quartile of game ratings among top-64 finishers at large tournaments.
+- **"Extrapolated to top level":** fewer than 200 named games on c, or fewer than 5 different players on c, in games at that level. A game is at that level if the mean rating of its two players is at least the 25th percentile of top-64 finishers' ratings, counted by appearance.
 
 A character that is not identified, or is extrapolated, keeps its estimate and interval but gets no firm rank, starts no tier, and enters no "A is above B" claim.
 
@@ -167,7 +172,7 @@ At most 48 hours of emulator time, tests included.
 **Set S.** slippi-ai `gm` against itself on the same 172 matchups. It acts 21 frames after it sees, near human reaction time. Training balanced characters, but its reinforcement learning used mirrors of 18 characters. Kirby, Bowser, Pikachu, Mewtwo, Zelda, Pichu, Mr. Game & Watch and Roy had none.
 - One round is one game per matchup. Round r uses stage `(r + matchup) mod 6` and swaps ports every round, so 6 rounds balance stages and 12 balance both.
 - Its own environment (`~/melee-local/venv-mot-jax`, locked versions, slippi-ai commit 4344e9d), its own process, its class `DelayedAgent`, no console delay, `XLA_PYTHON_CLIENT_PREALLOCATE=false`. It never runs beside Faynt.
-- *Gate:* it runs within three hours of work, beats the level 9 CPU in at least 16 of 20 games, and is fast enough for 6 whole rounds in the hours left. Play whole rounds until the hours run out.
+- *Gate:* it runs within three hours of work, beats the level 9 CPU in at least 16 of 20 games (five mirrors each as Fox, Marth, Sheik and Jigglypuff), and is fast enough for 6 whole rounds in the hours left. Play whole rounds until the hours run out.
 - *Fallback:* the remaining 153 Expert matchups, whole rounds only. PROMPT.md also suggests Arena against Expert. It is not used: Arena won 257 of 260 same-character games, and giving it weaker characters would tie agent skill to character rank.
 
 **Runner.** Copy `tiers/play.py`, `games.py`, `pipeline.py`, the probe helpers and `run/` from `~/melee-tiers` into `games/`. Keep the resume logic, retry limit, memory pause, seed check and halts. Change: the schedule; run folders `~/melee-local/runs/mot_E` and `mot_S`; service name `melee-objective`; console clocks from 1,400,000,000, clear of the first project's; no Windows start-up entry, only a keep-awake request that ends with the run. Halt if a character transforms. Refuse to start if another emulator runs. Never connect to Slippi Online. A 20-game smoke test comes first. Log the sampling seed.
@@ -176,7 +181,7 @@ At most 48 hours of emulator time, tests included.
 
 `agent's strength with c = strength of c + that agent's skill with c`. Self-play cannot separate the two. The assumption:
 
-`y[agent, c] = a + b * s[c] + d * logpop[c] + e * trained[agent, c] + r[agent, c]`
+`y[agent, c] = a[agent] + b * s[c] + d[agent] * logpop[c] + e * trained[agent, c] + r[agent, c]`
 
 - `y` is the log-odds strength from the first project's Bayesian model, fitted to each agent, with its covariance.
 - `logpop` is the centred log of the corrected replay count.
@@ -197,15 +202,15 @@ Priors: `b ~ Normal(1, 0.5)`, `d ~ Normal(0, 0.3)`, `e ~ Normal(0, 1)`, spreads 
 
 ### 8.1 Viability
 
-A 64-player double-elimination bracket, best of five, seeded by rating with noise.
+A 64-player double-elimination bracket, best of five, seeded by rating.
 
 - **Field.** 63 entrants drawn from top-64 finishers at large offline tournaments, weighted by appearances, with their skill and main from a posterior draw. Players with a second character of at least 20 games may switch to it after losing a game, if the model gives it the better chance.
-- **Test player.** The skill of a random one of the ten most skilled, with character c only.
+- **Test player.** The skill, in the last fitted half-year, of a random one of the ten most skilled players who reached the top 64 of a large offline tournament in the previous 12 months. Character c counts as their main: no off-main cost, and a player-character effect drawn from its learned spread.
 - **Form.** Each player gets a random form for the event. Its standard deviation is chosen by the likelihood of winners' characters at open majors before July 2023.
 - 10,000 brackets per character over 200 draws.
-- **Second character.** Try the five characters with the best model result beside c, at the usual off-main cost, chosen before each set.
+- **Second character.** Try the five characters with the best model result beside c, at the usual off-main cost. The switching rule is the same as for the field: after a loss, if the model prefers it.
 
-*Validation:* simulate open majors (256 or more entrants) from July 2023 to June 2024 with the model fitted before July 2023, and score the winners' characters by log score against the entrants' usage shares. If it does not beat usage shares, viability is labelled "illustration only".
+*Validation:* simulate open majors (256 or more entrants) from July 2023 to June 2024 with the model fitted before July 2023, using each event's real top 64, and score the winners' characters by log score against the entrants' usage shares. A win with two characters counts half to each. There are only about 12 such events, won by four or so players, so this has little power and tests the field, not the change of character. Viability is therefore always labelled "a model simulation". If it does not beat usage shares, the label says that too.
 
 Viability is given as a probability. "Above 1%" is marked, as our label.
 
@@ -215,29 +220,29 @@ Lists from 2025 and 2026 by Hungrybox (3), Zain (2), moky, Mang0, aMSa and Smash
 
 `position[v, c] = q[c] + own * (c is v's main) + noise[v, c]`
 
-Mang0 has two mains, Falco and Fox. His places 16 to 26 get half weight, because he said he rushed them. Six people cannot support more than this, and the output calls it "the average of six experts", not a consensus. Report `own` with its interval, and Hungrybox's changes over seven lists.
+Mang0 has two mains, Falco and Fox. Their places 16 to 26 get half weight, because Mang0 said they were rushed. Smash Papi's top-50 claim is unchecked, so the average is also shown without that list. The experts used different criteria. Six people cannot support more than this, and the output calls it "the average of six experts", not a consensus. Report `own` with its interval, and Hungrybox's changes over seven lists.
 
 ## 9. Checks fixed before fitting
 
-**Simulated data with a known answer.** Real players, characters and pairings; simulated winners. True character strengths have standard deviation 0.4 in log-odds; player skill as estimated in H1.
+**Simulated data with a known answer.** Real players, characters and pairings; simulated winners. True character strengths have standard deviation 0.4 in log-odds; player skill as estimated in H1. **Coverage** is for each character's centred offline `s` at `R64`, using posterior intervals without the bootstrap widening, pooled over characters and repeats. World C is scored on its one character. B, D and F must pass in both small and large worlds; the large worlds have few repeats, so there the pass is that no character's mean bias exceeds two posterior standard deviations.
 
 | World | Built-in problem | Pass, for the final model form |
 |---|---|---|
 | A | None | 95% intervals cover at least 90%; mean rank correlation at least 0.90 |
 | B | Stronger players pick stronger characters (correlation 0.5) | Coverage at least 85%; bias smaller than H1's |
-| C | One specialist (skill +2) plays 80% of a character's games | Coverage for that character at least 85%, whatever its label |
-| D | Off-main picks favoured by 0.5 when the opponent is weaker | Coverage at least 80%, all games; if it fails and game-1 data pass, game-1 data become the headline |
+| C | One specialist (skill two player standard deviations above average) plays 80% of a character's games | Coverage for that character at least 85%, whatever its label |
+| D | Mid-set switches to 13 randomly chosen characters are favoured by 0.5 | Coverage at least 80% on all games. If that fails and game-1 data pass, game-1 data become the headline. If both fail, characters with over half their games off-main get no firm rank |
 | E | Biased agents: `r` with standard deviation 0.5 | Combined intervals cover at least 90% |
 | F | Off-main cost varies by character (standard deviation 0.3) | Coverage at least 85% |
 | G | Level slopes and online effects (standard deviation 0.2) | Coverage of offline top-64 strength at least 85% |
 
 Small worlds: about 60,000 games by sampling tournaments, 20 repeats. Large worlds: B, D, F at full size, 3 repeats each, because bias does not shrink with more data while intervals do. Report bias divided by posterior standard deviation for each character.
 
-**First results are frozen** in `out/worlds_first.csv` and always published. One logged revision of the model is allowed, tested on new seeds. A first failure of B, C, D or F goes in the README even if it is later fixed.
+**First results are frozen** in `out/worlds_first.csv` and always published. The file is then a committed input: a rebuild writes to `out/worlds.csv` and never overwrites it. One logged revision of the model is allowed, tested on new seeds. A first failure of B, C, D or F goes in the README even if it is later fixed.
 
 **Prediction.** On January to June 2024, once: coin flip, player-only Bradley-Terry, H1, the final model, the final model with a two-dimensional cycle term on the 26 characters (blade-chest style), and gradient boosting (scikit-learn defaults) on eight pre-match features: rating gap, mean rating, character strength gap, matchup effect, experience of each side, online, best-of. Report log loss, Brier score and calibration slope. The simpler model stays unless another wins with an interval below zero.
 
-**The main test of character effects.** Score only held-out games where at least one player is off their main. Compare the final model with the same model without character terms. This is where character and player come apart.
+**The main test of character effects.** Score only held-out games where at least one player is off-main. Compare the final model with a refit that has no `char`, slope, online, matchup or `mu` terms and one common off-main cost. This tests whether characters matter once the player is known. It tests `char` and `h` together, not `char` alone. Report how many games have an unknown main and are left out.
 
 **Backtests.** (1) Games before 1 January 2021 against the 12th to 13th list. Ballots for the 13th were collected from early 2020, so this is a same-period comparison, not a forecast. (2) Games before 1 July 2021 against moves from the 13th list to the 2025-26 expert average, with and without Ice Climbers, because the 13th list assumed wobbling. In both, predict the new rank from the old rank, then add the model's rank, leaving one character out. *Pass:* mean absolute error is lower with the model's rank, and lower than in 95% of runs with shuffled model ranks. With 26 characters the power is low.
 
@@ -246,22 +251,22 @@ Small worlds: about 60,000 games by sampling tournaments, 20 repeats. Large worl
 ## 10. Claims and tiers
 
 **Checks that can veto a claim** (each a refit):
-V1 player fixed effects; V2 game 1 of each set only; V3 offline only; V4 players with 50 or more games on each of two characters; V5 without aMSa, Hungrybox, Axe or Zain, one at a time; V6 for each character, without its largest contributor.
+V1 player fixed effects; V2 game 1 of each set only; V3 offline only; V4 players with 50 or more games on each of two characters; V5 without aMSa, Hungrybox, Axe or Zain, one at a time; V6 for each character, without its largest contributor; V7 the off-main cost depends on the main being left, not the character picked up.
 
 **Other checks:** O1 H1 baseline; O2 `mu` spread zero; O3 `mu` spread doubled; O4 games from 2022; O5 no mid-set switches; O6 tournaments with 80% of sets named; O7 players of similar prior rating (gap under the median); O8 off-main games only where the player used that character against three or more characters at that tournament; O9 equal mix; O10 top-eight mix; O11 all learned spreads halved; O12 doubled; O13 other wobbling rule; O14 online only; O15 without AI, and O16-17 AI bias halved and doubled, if H7 is kept.
 
-**"A is above B"** needs all of: both have firm ranks; probability at least 95% in the final model; A above B in every veto check; A above B in at least 90% of the other checks that differ from the final model.
+**"A is above B"** needs all of: both have firm ranks; probability at least 95% in the final model; A above B in every veto check; A above B in at least 90% of the other checks that can differ from the final model. If H6 is dropped, O9 and O10 cannot change an order and are not counted.
 
 `mu` spread zero has no veto, because world B is built to show that it is wrong.
 
-**Tiers.** Go down the list by mean strength. The first character with a firm rank starts a tier. Each next one joins unless the tier's first character is above it by the rule; then it starts a new tier. Characters without a firm rank are placed by their mean and drawn with a hatched mark. Neighbours that cannot be ordered are marked ≈.
+**Tiers.** Go down the list by mean strength. The first character with a firm rank starts a tier. Each next one joins unless the tier's first character is above it by the rule; then it starts a new tier. Characters without a firm rank go in a separate band below the tiers, "Not enough evidence to place", with their rank intervals. Their estimates stay in `ranks.csv`. Neighbours that cannot be ordered are marked ≈.
 
 **What would show failure.** Any of these goes at the top of the README:
 - fewer than 13 characters have firm ranks;
 - world B, C, D or F fails on its first run;
 - the main test of character effects fails: character terms do not lower log loss on off-main games;
 - fixed effects and the final model have rank correlation below 0.8 among characters with firm ranks;
-- fewer than half of the 325 pairs can be ordered.
+- fewer than half of the pairs among characters with firm ranks can be ordered.
 
 Even if every check passes, three things stay unproved: that switchers stand for everyone, that the data to June 2024 describe 2026, and that strength at typical mastery equals strength at perfect play.
 
@@ -272,12 +277,13 @@ mot/      data.py engine.py human.py switchers.py worlds.py ai.py viability.py e
           predict.py backtest.py claims.py report.py
 games/    schedule.py play.py play_slippi.py pipeline.py probes/ run/
 scripts/  fetch.sh (pinned releases, revisions and checksums), unseal.md
-tests/    data/     committed inputs     out/  committed outputs
+tests/    data/     committed inputs, including the results of every AI game (no replay paths)
+out/      committed outputs
 Makefile  fetch  test  analysis  report  games-start  games-stop  games-status
 ```
 
 - `make analysis` runs everything from raw downloads and writes non-personal summaries to `out/`. `make report` redraws charts and README numbers from those summaries in minutes.
-- Raw files are never edited. Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. The Phase 5 rebuild uses an empty cache.
+- Raw files are never edited. **Count of fits:** about 12 for the steps and scoring, 45 for checks (26 of them V6), 50 for the bootstrap, 280 small worlds, 9 large. Fits are cached in `$MOT_CACHE`, keyed by a hash of code and inputs. V6 refits start from the final mode. The Phase 5 rebuild uses an empty cache.
 - Python 3.12, `requirements.lock`. Base seed 20261224; each job uses a hash of the seed and its name.
 - **Tests:** engine against a dense solve on a tiny problem; swapping the two players flips the sign; no feature uses later games; schedule balance and unique clocks; an interrupted run resumes; tier rule on worked examples; expert and official lists hold 26 characters each.
 
