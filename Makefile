@@ -26,7 +26,8 @@ analysis:
 	$(PY) -m mot.predict
 	$(PY) -m mot.final
 	$(PY) -m mot.ai
-	$(PY) -m mot.claims
+	$(PY) -m mot.ai agents
+	$(PY) -m mot.claims $$($(PY) -c "import json; print('ai' if json.load(open('out/ai.json'))['used'] else '')")
 	$(PY) -m mot.backtest
 	$(PY) -m mot.viability form
 	$(PY) -m mot.viability

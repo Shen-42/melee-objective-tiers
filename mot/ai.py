@@ -147,6 +147,61 @@ def world_e(cov, repeats=20, which="first"):
     return t
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["arena"]:
-    x = strengths("arena")
-    print(json.dumps(dict(games=x["games"], rhat=round(x["rhat"], 4))))
+def human():
+    """Centred offline strengths from the final model, with the larger of posterior and bootstrap spread, times the factor."""
+    from .claims import factor
+    from .final import BOOT, read
+    z = read("draws")
+    c = z["at"]["char"]
+    centre = lambda x: x - x.mean(0)
+    s, post = centre(z["u"][c]), centre(z["draws"][c])
+    boot = centre(np.stack([read(f"boot_{i}")[c] for i in range(BOOT)], 1))
+    a, b = np.cov(post), np.cov(boot)
+    size = np.sqrt(np.maximum(np.diag(b) / np.diag(a), 1)) * factor()
+    return s, a * size[:, None] * size[None]
+
+
+def main():
+    """Prints errors only (design section 5.3). `python -m mot.ai agents` lists the ranks, after the decision is committed."""
+    agents = {a: strengths(a) for a in FILES if (DATA / FILES[a]).exists()}
+    mean, cov = human()
+    f = OUT / "world_e_first.csv"
+    e = pd.read_csv(f) if f.exists() else world_e(cov)
+    sw = pd.read_csv(OUT / "switchers.csv").set_index("character").loc[CHARS]
+    t, h7 = useful(mean, cov, agents, np.flatnonzero(sw.identified.to_numpy()))
+    x, rhat = combine(mean, cov, agents, "final")
+    q = lambda v: [float(v.mean()), *np.percentile(v, [2.5, 97.5]).tolist()]
+    h7 |= dict(agents={a: dict(games=v["games"], rhat=float(v["rhat"])) for a, v in agents.items()}, world_e=float(e.coverage.mean()),
+               world_e_passed=bool(e.coverage.mean() >= .90), rhat=rhat,
+               popularity={a: q(x[f"d_{a}"]) for a in agents}, bias_size={a: q(x[f"tau_{a}"]) for a in agents}, b=q(x["b"]))
+    h7["used"] = bool(h7["keep"] and h7["world_e_passed"])
+    s = x["s"].mean(0)
+    move = lambda y: float(np.abs(np.argsort(np.argsort(-y)) - np.argsort(np.argsort(-s))).max())
+    vary = {"bias halved": dict(spread=.5), "bias doubled": dict(spread=2.0), "no popularity term": dict(no_pop=True)}
+    h7["varied"] = {n: move(combine(mean, cov, agents, n, **k)[0]["s"].mean(0)) for n, k in vary.items()}
+    h7["varied"] |= {f"without {a}": move(combine(mean, cov, {b: v for b, v in agents.items() if b != a}, f"no {a}")[0]["s"].mean(0)) for a in agents if len(agents) > 1}
+    (OUT / "ai.json").write_text(json.dumps(h7, indent=1))
+    print(json.dumps({k: v for k, v in h7.items() if k != "varied"}, indent=1))
+    if h7["used"]:
+        from .final import read
+        z = read("draws")["at"]["char"]
+        out = dict(s=x["s"][::10])
+        for n, k in (("O16 AI bias halved", .5), ("O17 AI bias doubled", 2.0)):
+            out[n] = combine(mean, cov, agents, n, spread=k)[0]["s"][::10]
+        for g in sorted((CACHE / "final").glob("check_*.pkl")):
+            u = pickle.loads(g.read_bytes())
+            c = u["u"][u["at"]["char"]] if "char" in u["at"] else u["u"][z]
+            n = g.stem[6:].replace("_", " ")
+            out["check " + n] = combine(c - c.mean(), cov, agents, n)[0]["s"][::10]
+        np.savez(CACHE / "ai_combined.npz", **out)
+
+
+def show_agents():
+    names = dict(arena="Faynt Arena", expert="Faynt Expert", slippi="slippi-ai")
+    t = pd.DataFrame({"character": CHARS} | {names[a]: pd.Series(-strengths(a)["mean"]).rank().astype(int) for a in FILES if (DATA / FILES[a]).exists()})
+    t.to_csv(OUT / "ai_ranks.csv", index=False)
+    print(t.to_string(index=False))
+
+
+if __name__ == "__main__":
+    show_agents() if "agents" in sys.argv else main()

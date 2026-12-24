@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DATA, OUT = REPO / "data", REPO / "out"
+DATA, OUT = REPO / "data", Path(os.environ.get("MOT_OUT", REPO / "out"))
 LOCAL = Path(os.environ.get("MELEE_LOCAL", Path.home() / "melee-local"))
 DOWN = Path(os.environ.get("MOT_DOWNLOADS", LOCAL / "downloads-mot"))
 CACHE = Path(os.environ.get("MOT_CACHE", LOCAL / "mot-cache"))

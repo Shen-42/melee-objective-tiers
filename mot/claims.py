@@ -52,6 +52,13 @@ def factor():
     return float(max(1, t[t.fit == "final"].factor.max()))
 
 
+def supported():
+    """Tier lines need worlds A, B, C, D, F and G to pass, after a revision if there was one. For D, game 1 may stand in."""
+    f = OUT / "worlds_second.csv"
+    t = pd.read_csv(f if f.exists() else OUT / "worlds_first.csv")
+    return bool((t[t.fit == "final"].result == "pass").all())
+
+
 def others(w8):
     equal, eight = np.full(N, 1 / N), np.zeros(N)
     eight[np.argsort(-w8)[:8]] = 1 / 8
@@ -98,7 +105,8 @@ def main(ai=False):
     def spread(x):
         return (x[:, None] - x[None, :]).std(-1, ddof=1)
     post, boot = spread(draws), spread(boots)
-    sd = np.maximum(post, boot) * k
+    # With AI, the human input already carries the larger spread and the simulation factor.
+    sd = post if ai else np.maximum(post, boot) * k
 
     # Labels
     sw = pd.read_csv(OUT / "switchers.csv").set_index("character").loc[CHARS]
@@ -145,7 +153,7 @@ def main(ai=False):
     summary = dict(factor=k, mix=info, levels=L, firm=int(firm.sum()), not_identified=[CHARS[c] for c in range(N) if not identified[c]],
                    extrapolated=[CHARS[c] for c in range(N) if extra[c]], zelda_moves=zmoved, pairs_firm=len(pairs), pairs_ordered=float(ordered),
                    fixed_effects_correlation=float(spearmanr(fixed[firm], mean[firm])[0]), checks=len(names), ai=ai,
-                   tiers=[[CHARS[c] for c in t] for t in tiers], unplaced=[CHARS[c] for c in unplaced], sds=z["sds"], games=z["games"],
+                   tiers_supported=supported(), tiers=[[CHARS[c] for c in t] for t in tiers], unplaced=[CHARS[c] for c in unplaced], sds=z["sds"], games=z["games"],
                    players=z["players"], dropped_players=z["dropped"], rows=z["rows"],
                    equal_neighbours=[[CHARS[a], CHARS[b]] for a, b in zip(order, order[1:]) if not rule["above"][a, b]],
                    blockers={CHARS[a] + " > " + CHARS[b]: [n for n, _, q in checks if q == "veto" and not rule["ahead"][n][a, b]]
