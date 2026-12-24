@@ -57,3 +57,21 @@ The history subagent made one API search each on SmashWiki and Liquipedia before
 
 ## D13. Second agent: slippi-ai `gm`
 Chosen before any of its games were seen. Reason: it acts with a 21-frame delay and balanced characters in training. Its bias (reinforcement learning on 18 of 26 characters) is known in advance and written into the model.
+
+## D14. Implementation choices the design leaves open
+- Spreads are learned with MacKay's fixed point, which has the same solution as EM and needs fewer steps.
+- The wobbling effect has a prior standard deviation of 1.0. Forecasts average over uncertainty with the probit approximation.
+- The solver runs on the graphics card when there is one and on the processor otherwise. The engine tests pass on both.
+- The game service is stopped through an append-only control file.
+- The slippi-ai agent sends neutral input for the first 21 frames of a game, because its delay queue still holds inputs from the game before.
+- Two agents' packages needed pinning: jax 0.11.2 is the newest that both flax and the model code accept.
+
+## D15. Kept model form
+The rule kept the random walk (H2, log loss change -0.0239, 95% interval -0.0252 to -0.0225) and the matchup effects (H6, -0.0017, -0.0021 to -0.0014). H4 (level slopes, +0.00004) and H5 (online effects, +0.0001) did not improve forecasts. They stay, because the design keeps them whatever they score. Only scores and spreads had been printed when this was fixed.
+
+## D16. Forecasts are overconfident, and why
+Found on July to December 2023, before any character estimate was read. Two causes, both checked with `checks/forecast_slope.py`:
+- **Players change more than the random walk allows.** The calibration slope for H3, where 1 is perfect, was 0.99 on random held-out sets, 0.95 on random held-out tournaments and 0.82 on the next three months (both players with 100 or more games). So the model does not overfit within its period, and the strengths are not inflated by overfitting. It is overconfident about the future.
+- **Unseen players are treated as average.** A player with 100 or more games was forecast to win 53% of games against a newcomer and won 73%.
+The model form is unchanged. The one allowed revision is for the simulated worlds. Both faults go in the findings, and they weigh most on the viability simulation, which forecasts events.
+Wrong winner labels were ruled out as a cause: game and set winners agree in every quarter, and no tournament has a slope near zero.
