@@ -1,0 +1,13 @@
+[Unit]
+Description=Melee objective tier list games
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/melee-objective-tiers/games
+ExecCondition=/bin/sh -c 'tail -n 1 "$HOME/melee-local/runs/mot_control" | grep -qx run'
+ExecStart=/bin/bash -c '. run/env.sh && exec "$PY" pipeline.py'
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=3
+KillMode=mixed
+TimeoutStopSec=60

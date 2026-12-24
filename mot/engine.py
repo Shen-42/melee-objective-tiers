@@ -7,12 +7,36 @@ R_b is the identity. For skill over time it holds first values or steps.
 All solves use conjugate gradients. The preconditioner has three parts: a dense one for the few shared columns
 (characters, matchups, covariates), a banded one for each player's walk, and a diagonal for the rest.
 """
+import os
 from dataclasses import dataclass, field
 
+import numba
 import numpy as np
 import scipy.sparse as sp
 from scipy.linalg import cho_factor, cho_solve, cholesky_banded, cho_solve_banded
 from scipy.special import expit
+
+
+numba.set_num_threads(min(numba.get_num_threads(), int(os.environ.get("OMP_NUM_THREADS", 4))))
+
+
+@numba.njit(parallel=True, fastmath=True, cache=True)
+def _csr_dot(ptr, idx, val, v, out):
+    for i in numba.prange(len(ptr) - 1):
+        o = out[i]
+        o[:] = 0
+        for j in range(ptr[i], ptr[i + 1]):
+            a, x = val[j], v[idx[j]]
+            for k in range(len(o)):
+                o[k] += a * x[k]
+
+
+def dot(M, v):
+    """Sparse matrix times one vector or many, on several threads."""
+    w = np.ascontiguousarray(v if v.ndim == 2 else v[:, None], float)
+    out = np.empty((M.shape[0], w.shape[1]))
+    _csr_dot(M.indptr, M.indices, M.data, w, out)
+    return out if v.ndim == 2 else out[:, 0]
 
 
 @dataclass
@@ -33,7 +57,7 @@ class Model:
     """Columns are ordered: dense (shared) columns first, then the walk, then the rest."""
 
     def __init__(self, X, wins, games, blocks, dense, walk=slice(0, 0), weight=None):
-        self.X, self.XT = X.tocsr(), X.T.tocsr()
+        self.X, self.XT = X.tocsr().astype(float), X.T.tocsr().astype(float)
         self.k, self.n = np.asarray(wins, float), np.asarray(games, float)
         self.w = np.ones(len(self.k)) if weight is None else np.asarray(weight, float)
         self.blocks, self.dense, self.walk = blocks, dense, walk
@@ -82,7 +106,7 @@ class Model:
 
     def mult(self, v):
         W = self.W if v.ndim == 1 else self.W[:, None]
-        return self.XT @ (W * (self.X @ v)) + self.Q @ v
+        return dot(self.XT, W * dot(self.X, v)) + dot(self.Q, v)
 
     def solve(self, B, x0=None, tol=1e-8, maxiter=3000):
         """A x = B for one right-hand side or many (as columns)."""
@@ -145,7 +169,7 @@ class Model:
         out = []
         for i in range(0, m, batch):
             k = min(batch, m - i)
-            B = self.XT @ (np.sqrt(self.W)[:, None] * rng.normal(size=(self.X.shape[0], k)))
+            B = dot(self.XT, np.sqrt(self.W)[:, None] * rng.normal(size=(self.X.shape[0], k)))
             for b in self.blocks:
                 B += b.R.T @ rng.normal(size=(b.members, k)) / b.sd
             out.append(self.solve(B, tol=1e-6))
