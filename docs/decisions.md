@@ -48,3 +48,12 @@ On 2026-12-24, shortly before 17:12, a research subagent searching for a Zain vi
 ## D10. Expert lists used
 Thirteen lists, two more than PROMPT.md named for Hungrybox and one more for Zain. A Mang0 list exists after all (video uploaded 2026-12-03); he says he had never made one before. Axe's list sits on X, which answered 403; it was not pursued. For Mang0's public video one format returned 403 and a second format that YouTube lists for the same video was used, with no login.
 A ballot address with an invite code is visible in one image. Nobody opens it, and the image is not committed.
+
+## D11. Two more near misses on the sealed list
+On 2026-12-24, between 17:00 and 17:20, the history subagent saw (1) a search summary with tier letters for three top characters from a "2026" ranking, probably a generic page on rankedboost.com, and (2) Pikachu's general tier band on SmashWiki's Axe page, with no number. Neither was followed up. A link to the sealed list cannot be ruled out for the first. Neither affects any rule here. The test is still called blind, and these three sightings will be stated beside its result.
+
+## D12. Site access
+The history subagent made one API search each on SmashWiki and Liquipedia before reading their robots files, which disallow it. It then used only permitted pages and dropped Liquipedia. CEO's site and Smashboards returned 403 and were left alone.
+
+## D13. Second agent: slippi-ai `gm`
+Chosen before any of its games were seen. Reason: it acts with a 21-frame delay and balanced characters in training. Its bias (reinforcement learning on 18 of 26 characters) is known in advance and written into the model.

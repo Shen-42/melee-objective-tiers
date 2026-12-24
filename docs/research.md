@@ -111,4 +111,24 @@ Source: [The Player Database](https://github.com/smashdata/ThePlayerDatabase), r
 - **slippi-ai `gm`** ([code](https://github.com/vladfi1/slippi-ai)). Checked in the model file's own settings: 21 frames of delay, characters balanced in training, then reinforcement learning on mirrors of 18 characters. Kirby, Bowser, Pikachu, Mewtwo, Zelda, Pichu, Mr. Game & Watch and Roy were left out of that stage. Inference: it is a more useful second witness than another Faynt.
 - **Replay counts** ([dataset](https://huggingface.co/datasets/erickfm/melee-ranked-replays)): the metadata names 850,005 replays, but five of its six parts carry wrong character names. The game's external ids were read as internal ones. Shard sizes confirm the correction (decision D7).
 
-HISTORY_PLACEHOLDER
+## 8. Why characters moved, rules and majors
+
+Full notes with a link for each claim: [history](research_notes/history.md).
+
+- **13th list, method (source).** A trimmed mean: PGstats dropped three ballots at each end for each character and drew tiers with k-means. Ballots were collected from early 2020 to early 2021. No standard deviations were published.
+- **The wobbling ban explains none of the 2021 moves (inference).** Voters were told to assume it was legal.
+- **Most of the big moves came before 2015.** From 2015 to 2021 the five moved by 0 to 2 places.
+
+| Move | Best explanation (inference) |
+|---|---|
+| Sheik, 1st to 5th | New counterplay, above all crouch cancelling |
+| Jigglypuff, 17th to 3rd | Techniques, then Mango and Hungrybox, and early stage bans |
+| Yoshi, 19-20th to 10th | One player, aMSa |
+| Pikachu, 13-14th to 9th | One player, Axe |
+| Zelda, 6-8th to 24th | Probably an artefact: some 2002 voters seem to have counted her together with Sheik |
+
+No source measures how much each cause moved a vote.
+
+- **Rules in 2026 (source).** Six majors' rulebooks agree on the stage list, four stocks, eight minutes and a wobbling ban in singles.
+- **Majors (source).** `data/majors.csv` has 142 majors from 2015 to November 2026 with winners and characters, all from SmashWiki. Won with one character only: Jigglypuff 36, Fox 27, Marth 25, Sheik 4, Peach, Falco, Captain Falcon and Yoshi 3 each, Pikachu 1.
+- **Player and character are tied together here (inference).** Hungrybox won all of Jigglypuff's and Zain all of Marth's. iBDW and Cody Schwab are one player and are merged in the analysis.

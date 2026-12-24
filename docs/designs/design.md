@@ -20,7 +20,17 @@ All 26 characters of the NTSC game are ranked. Sheik and Zelda are separate.
 
 ## 2. Ruleset
 
-RULESET_PLACEHOLDER
+The rules shared by six 2026 majors' rulebooks ([history notes, section 3](../research_notes/history.md)):
+
+- singles, four stocks, eight minutes, no items;
+- starters Battlefield, Dream Land, Final Destination, Fountain of Dreams and Yoshi's Story; counterpick Pokemon Stadium with transformations on;
+- a player may not return to a stage they won on in the set;
+- **wobbling banned**;
+- best of five in the viability simulation.
+
+*Other wobbling rule.* Wobbling was legal at nearly all events until May 2019. The check gives Ice Climbers a separate effect in offline games before 1 May 2019 and reports where that would rank them. Named offline games from that period number about 12,000 in all, so the interval will be wide. The new AI games do not contain deliberate wobbling as far as we know; this is not tested.
+
+*Known mismatch.* Slippi's ranked mode used a frozen Pokemon Stadium until 12 August 2025. Online tournaments may have done the same.
 
 ## 3. Opponent mix
 
