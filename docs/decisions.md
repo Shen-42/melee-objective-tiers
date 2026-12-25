@@ -93,3 +93,15 @@ The second run uses new seeds, once, with every world. Steps H1 to H6 are then r
 It stopped after 4 of 120 small and 6 of 9 large worlds. When a spread was drawn close to zero, the linear solver gave up instead of rebuilding its preconditioner. The fix is numerical and changes no part of the model. I had seen a table of the ten partial results (large D failing on all games and passing on game 1, the other large worlds passing), so this is stated here. Everything is rerun from the start on the same seeds.
 
 Convergence is now judged on the shared effects (characters, matchups, costs): R-hat under 1.05. The first rule also covered the learned spreads, and the spread of player-with-character effects mixes too slowly to meet it (R-hat 1.4 in one trial, while the character strengths had 1.01 and about 300 effective draws). The worst R-hat of any spread is reported beside each real fit.
+
+## D19. Second run of the worlds: final verdict on the model
+`out/worlds_second.csv`. Coverage passes in every small world. Two failures remain, and the design sets what follows.
+- **Small A: rank correlation 0.842, needs 0.90.** Section 10 applies: "A is above B" claims are not supported and no tier breaks are drawn. What the rule would have given is kept in `out/pairs.csv` and the findings, labelled as unsupported.
+- **Large D: bias of 2.10 standard deviations on all games, limit 2; game-1 data pass** (1.13, and coverage 0.89 in small D). Section 9 applies: the first game of each set becomes the headline data.
+
+Choices the design leaves open, made before any character estimate was read:
+- Steps H1 to H6, the one-time score, the backtests and viability all use game 1 of each set, for training and for scoring. The one-time score is also shown on all games.
+- Mains and experience come from the games being fitted, as in the simulated worlds. So does the 20-game minimum.
+- The simulation factor must match "the final model form and data choice", so every world also gets a game-1 fit, on the same simulated data.
+- Check V2 (game 1 only) is now the headline itself and drops out. A fit to all games is reported for information and counts in no rule.
+- The tests for a firm rank stay as committed, on all named games.

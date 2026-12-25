@@ -19,7 +19,7 @@ def ranks_before(d, cut, name):
     if not f.exists():
         R = Ratings(d, data.half(cut))
         R.d = d
-        h = Human(d, d.tday[d.games.t] < cut, Form(**chosen()), R).fit(np.random.default_rng(seed("backtest " + name)))
+        h = Human(d, data.used(d) & (d.tday[d.games.t] < cut), Form(**chosen()), R).fit(np.random.default_rng(seed("backtest " + name)))
         w, _ = data.mix(d, cut - 912, cut)     # the 30 months before the cut-off
         np.save(f, strength(h.m.u, h.at, w)[1][:, 0])
     return rank(np.load(f))

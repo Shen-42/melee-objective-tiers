@@ -104,7 +104,8 @@ def main():
         return
     d = data.load()
     day = d.tday[d.games.t]
-    train, test = day < CUT, (day >= CUT) & (day < END)
+    use = data.used(d)
+    train, test = use & (day < CUT), use & (day >= CUT) & (day < END)
     R = ratings(d, data.half(data.day(2023, 7)))
     t0 = time.time()
 

@@ -129,7 +129,8 @@ def estimate(e, form, rng, mask=None):
 def job(a):
     world, size, rep, which, form = a
     f = CACHE / "worlds" / f"{which}_{size}_{world}_{rep}.json"
-    if f.exists():
+    old = json.loads(f.read_text()) if f.exists() else {}
+    if old and (which == "first" or "game1" in old):
         return
     f.parent.mkdir(parents=True, exist_ok=True)
     d = data.load()
@@ -138,11 +139,18 @@ def job(a):
     e, truth, k = simulate(d, world, size, rng, skill)
     out = dict(world=world, size=size, rep=rep, games=len(e.games.p), character=None if k is None else CHARS[k], truth=truth.tolist())
     fits = dict(final=(form, None))
+    if which != "first":
+        fits["game1"] = (form, data.used(e))   # every world, once game 1 became the headline (decision D19)
     if world == "B":
         fits["H1"] = (H1, None)
     if world == "D":
         fits["game1"] = (form, e.games.n == 0)
+    if old:
+        assert np.allclose(old["truth"], truth)
+        out = old
     for name, (fm, mask) in fits.items():
+        if name in out:
+            continue
         est, sd, sds, ok = estimate(e, fm, rng, mask)
         out[name] = dict(est=est.tolist(), sd=sd.tolist(), sds=sds, converged=ok)
     f.write_text(json.dumps(out))
@@ -192,7 +200,7 @@ def report(which):
     t = pd.DataFrame(rows)
 
     def ok(r):
-        if r.fit != "final":
+        if r.fit == "H1" or (r.fit == "game1" and which == "first"):
             return ""
         if r["size"] == "large":
             good = r.worst_bias_over_sd <= 2

@@ -49,14 +49,16 @@ def factor():
     """The simulation factor: the largest over all small and large worlds, for the final form."""
     f = OUT / "worlds_second.csv"
     t = pd.read_csv(f if f.exists() else OUT / "worlds_first.csv")
-    return float(max(1, t[t.fit == "final"].factor.max()))
+    return float(max(1, t[t.fit == "game1"].factor.max()))
 
 
 def supported():
     """Tier lines need worlds A, B, C, D, F and G to pass, after a revision if there was one. For D, game 1 may stand in."""
     f = OUT / "worlds_second.csv"
     t = pd.read_csv(f if f.exists() else OUT / "worlds_first.csv")
-    return bool((t[t.fit == "final"].result == "pass").all())
+    ok = t[t.fit.isin(["final", "game1"])].groupby(["size", "world", "fit"]).result.first().unstack() == "pass"
+    is_d = ok.index.get_level_values("world") == "D"
+    return bool(np.where(is_d, ok.game1, ok.final).all())
 
 
 def others(w8):

@@ -93,6 +93,12 @@ def load():
     return d
 
 
+def used(d):
+    """The games the headline is fitted to: the first game of each set (decision D19), because the simulated worlds
+    showed that all games are biased when players switch characters inside a set for reasons the model misses."""
+    return d.games.n == 0
+
+
 def large(d, a=None, b=None):
     """Large offline tournaments (256 entrants or more) that start on day a or later and before day b."""
     m = ~d.tonline & (d.tent >= 256)

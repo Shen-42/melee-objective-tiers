@@ -111,7 +111,7 @@ def masks(d, h, R):
 def fit_final(d, R, rng, cut=None, name="final"):
     """The final form on every game before `cut` (or all). Cached with its sds and mode."""
     form = Form(**chosen())
-    m = np.ones(len(d.games.p), bool) if cut is None else d.tday[d.games.t] < cut
+    m = data.used(d) & (True if cut is None else d.tday[d.games.t] < cut)
     f = CACHE / f"fit_{name}.pkl"
     if f.exists():
         z = pickle.loads(f.read_bytes())
@@ -174,16 +174,17 @@ def main():
         once(f"boot {i}", lambda: boot(i))
 
     # These need a layout of their own.
-    every = np.ones(len(d.games.p), bool)
+    every = data.used(d)
     held = {a: b for a, b in h.sds.items()}
 
     def other(form, mask=every, learn=False):
-        x = Human(d, mask, form, R, hist=h.hist if form.comfort else None)
+        x = Human(d, mask, form, R, hist=h.hist if form.comfort and mask is every else None)
         x.fit(np.random.default_rng(seed("other")), learn=learn, **({} if learn else dict(burn=300, keep=600)))
         return dict(u=x.m.u[:x.dense].copy(), at=x.at)
     c = chosen()
     once("check V1 player fixed effects", lambda: other(Form(**{**c, "walk": False}, fixed_players=True, sds=held)))
-    once("check V2 game 1 only", lambda: other(Form(**c, sds=held), d.games.n == 0))
+    # V2, game 1 only, is the headline itself (decision D19). All games are fitted for information and count in no rule.
+    once("info all games", lambda: other(Form(**c), np.ones(len(d.games.p), bool), learn=True))
     once("check V7 cost by main left", lambda: other(Form(**c, cost_on_left=True, sds=held)))
     once("check O1 baseline H1", lambda: other(H1, learn=True))
     say("done")

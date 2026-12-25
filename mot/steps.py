@@ -38,17 +38,17 @@ def calibration(r, bins=10):
 
 def run(d, form, name, cut=CUT[0], end=CUT[1], sds=None, seed_name=None):
     """Fit on games before `cut`, score on games from `cut` to `end`. Everything is cached under `name`."""
-    f = CACHE / f"step_{name}.pkl"
+    f = CACHE / f"step1_{name}.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())
     t0, g = time.time(), d.games
-    day = d.tday[g.t]
+    day, use = d.tday[g.t], data.used(d)
     rng = np.random.default_rng(seed(seed_name or name))
     R = ratings(d, data.half(cut)) if form.level else None
     if sds:
         form.sds = {**form.sds, **sds}
-    h = Human(d, day < cut, form, R).fit(rng)
-    r = h.predict((day >= cut) & (day < end), cut, rng)
+    h = Human(d, use & (day < cut), form, R).fit(rng)
+    r = h.predict(use & (day >= cut) & (day < end), cut, rng)
     k = h.dense
     out = dict(name=name, form=asdict(form), sds=h.sds, converged=h.converged, rhat=h.m.rhat["dense"], spread_rhat=h.worst_spread, minutes=(time.time() - t0) / 60,
                rows=len(h.r.k), players=len(h.players), dropped=h.dropped, test=r, at=h.at, dense=k,
@@ -88,7 +88,7 @@ def main():
         new = run(d, form, name, sds=sds)
         log.append(show(d, new, last))
         last, sds = new, new["sds"]
-    choice = dict(walk=bool(walk), matchups=bool(log[-1]["keep"]))
+    choice = dict(walk=bool(walk), matchups=bool(log[-1]["keep"]), data="game 1 of each set")
     (OUT / "steps.json").write_text(json.dumps(dict(steps=log, choice=choice), indent=1))
     print("kept:", choice)
 
