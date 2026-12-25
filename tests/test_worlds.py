@@ -66,3 +66,10 @@ def test_real_data_is_not_changed(d):
 
 def test_fox_is_a_character():
     assert CHARS[IDX["Fox"]] == "Fox"
+
+
+def test_the_factor_is_the_smallest_that_covers():
+    z = np.arange(1, 21) * 1.0            # 95% of 20 is 19
+    k = worlds.widen(z)
+    assert k == 19 / 1.96 and (z <= 1.96 * k).mean() >= .95 > (z <= 1.96 * k * .999).mean()
+    assert worlds.widen(np.full(50, .5)) == 1

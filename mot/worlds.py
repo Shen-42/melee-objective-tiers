@@ -177,6 +177,12 @@ def run(size, which, form, workers=int(os.environ.get("MOT_WORKERS", 3))):
         list(ex.map(job, jobs))
 
 
+def widen(z, cover=.95):
+    """The smallest number, at least 1, that makes intervals of 1.96 standard deviations cover this share of the errors."""
+    z = np.sort(np.abs(z))
+    return max(1.0, z[int(np.ceil(cover * len(z) - 1e-9)) - 1] / 1.96)
+
+
 def report(which):
     rows, bias, factor = [], [], []
     for size in ("small", "large"):
@@ -195,7 +201,7 @@ def report(which):
                                  rank_corr=np.mean([spearmanr(a, t)[0] for a, t in zip(E, T)]), mean_abs_bias=np.abs(b).mean(),
                                  worst_bias_over_sd=np.abs(b / S.mean(0)).max(), mean_sd=S.mean(),
                                  converged=np.mean([r[name]["converged"] for r in R]),
-                                 factor=max(1, np.quantile(z[m], .95, method="higher") / 1.96)))
+                                 factor=widen(z[m])))
                 bias += [dict(size=size, world=w, fit=name, character=c, bias=b[i], sd=S[:, i].mean()) for i, c in enumerate(CHARS)]
     t = pd.DataFrame(rows)
 

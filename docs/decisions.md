@@ -105,3 +105,9 @@ Choices the design leaves open, made before any character estimate was read:
 - The simulation factor must match "the final model form and data choice", so every world also gets a game-1 fit, on the same simulated data.
 - Check V2 (game 1 only) is now the headline itself and drops out. A fit to all games is reported for information and counts in no rule.
 - The tests for a firm rank stay as committed, on all named games.
+
+## D20. Simulation factor, and large world B on game-1 data
+- **An error in the factor, fixed.** The design defines it as the smallest number that brings coverage to at least 95%. For world C, with one value from each of 20 repeats, that means covering 19 of 20. The code asked for all 20, so one outlier set the factor at 2.60. The fix follows the wording and narrows the intervals. It was made before any character estimate was read. The factor is now the one in `out/claims.json`.
+- **Large world B fails on game-1 data:** one character's mean bias is 2.09 standard deviations (limit 2) over three repeats. It passes on all games (1.17). So on the headline data, worlds A and B both have a failure. No tier lines were going to be drawn in any case. The README lists it.
+- On game-1 data the rank correlation in small worlds is 0.50 to 0.70. In the large worlds, which are the size of the real data, it is 0.97 to 0.98.
+- One of the three large B fits on game-1 data missed the convergence rule.
