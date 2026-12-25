@@ -2,7 +2,7 @@
 
 **Resume command:** `cd ~/melee-objective-tiers && claude --continue` and say "Read docs/STATUS.md and carry on".
 
-Last updated: 2026-12-25 04:10
+Last updated: 2026-12-25 08:20
 
 **Games:** playing as the user service `melee-objective` (`make games-status`, `games-stop`, `games-start`). Set E (Faynt Expert, 5,160 games) is first and takes about 27 hours. Set S (slippi-ai) then plays until 48 hours are used. Both survive a closed session, but not a shutdown: after one, run `make games-start`.
 
@@ -19,17 +19,18 @@ Last updated: 2026-12-25 04:10
   - [x] Simulated worlds, first run: A, G and large D failed (`out/worlds_first.csv`, frozen)
   - [x] The one allowed revision: exact sampling (decision D17). No further revision is allowed.
   - [x] Second and last run (`out/worlds_second.csv`): coverage passes everywhere. Small A fails on rank correlation, so **no tier lines**. Large D fails on all games and passes on game 1, so **game 1 of each set is the headline** (decision D19)
-  - [ ] In progress: steps H1 to H6 on game-1 data (`python -m mot.steps`), and game-1 fits for every world (`MOT_WORKERS=4 MOT_CPU=1 OMP_NUM_THREADS=1 python -m mot.worlds run small second`, then `run large second`, then `report second`). All resume where they stopped. Commit their results before the next line
-  - [ ] One-time score on January to June 2024 (`mot.predict`), only after the worlds and any revision
-  - [ ] Final fit, checks and bootstrap (`mot.final`), then claims (`mot.claims`)
-  - [ ] Backtests (`mot.backtest`), viability (`mot.viability form`, then without `form`)
-  - [ ] AI (H7, `mot.ai`): needs `make games-export` after the games
+  - [x] Steps on game-1 data: walk and matchups kept. Simulation factor 1.35 (decision D20)
+  - [x] One-time score on January to June 2024 (`out/predict.json`, decision D21): characters matter; gradient boosting forecasts better
+  - [x] Final fit, 34 veto and other refits, 50 bootstrap refits (cached in `~/melee-local/mot-cache/final`)
+  - [x] Backtests: all three failed. Viability check: did not beat usage shares (decision D22)
+  - [ ] When Set E and Set S are done: `make games-export`, then `python -m mot.ai` (prints errors only), **commit that decision**, then `python -m mot.ai agents`, `python -m mot.claims` (add `ai` only if `out/ai.json` says `used: true`), `python -m mot.viability`, `make report`
 - [ ] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
 - [ ] Final ranking committed and pushed, then the sealed 14th list opened
 - [ ] **Phase 5: publish** (clean-clone rebuild, history check, private repo confirmed)
 - [ ] Final goldfish: code and claims against the design
 
 ## Rules a new session must keep
+- Character estimates stay unread until the AI decision (H7) is committed. Dry runs write to a scratch folder with `MOT_OUT`.
 - Do not search for or open the 14th official list until the final ranking is committed and pushed.
 - Do not read character estimates from real data until the worlds and any revision are committed. The model is not revised afterwards.
 - `out/worlds_first.csv` and `out/predict.json` are written once and never replaced.
