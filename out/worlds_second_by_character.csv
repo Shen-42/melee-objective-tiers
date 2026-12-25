@@ -25,6 +25,32 @@ small,A,final,Pichu,0.06,0.266
 small,A,final,Mr. Game & Watch,0.126,0.209
 small,A,final,Ganondorf,-0.004,0.174
 small,A,final,Roy,0.112,0.231
+small,A,game1,Mario,-0.052,0.307
+small,A,game1,Fox,-0.104,0.205
+small,A,game1,Captain Falcon,0.014,0.241
+small,A,game1,Donkey Kong,-0.025,0.305
+small,A,game1,Kirby,0.116,0.313
+small,A,game1,Bowser,-0.115,0.34
+small,A,game1,Link,0.01,0.302
+small,A,game1,Sheik,-0.041,0.221
+small,A,game1,Ness,-0.04,0.332
+small,A,game1,Peach,-0.121,0.267
+small,A,game1,Ice Climbers,-0.058,0.279
+small,A,game1,Pikachu,0.043,0.286
+small,A,game1,Samus,-0.01,0.283
+small,A,game1,Yoshi,-0.024,0.307
+small,A,game1,Jigglypuff,-0.111,0.239
+small,A,game1,Mewtwo,0.018,0.348
+small,A,game1,Luigi,0.017,0.264
+small,A,game1,Marth,0.009,0.225
+small,A,game1,Zelda,-0.073,0.31
+small,A,game1,Young Link,0.011,0.332
+small,A,game1,Dr. Mario,0.055,0.275
+small,A,game1,Falco,-0.01,0.22
+small,A,game1,Pichu,0.19,0.334
+small,A,game1,Mr. Game & Watch,0.118,0.318
+small,A,game1,Ganondorf,0.002,0.275
+small,A,game1,Roy,0.181,0.342
 small,B,final,Mario,0.089,0.232
 small,B,final,Fox,-0.039,0.106
 small,B,final,Captain Falcon,-0.024,0.141
@@ -77,6 +103,32 @@ small,B,H1,Pichu,0.084,0.328
 small,B,H1,Mr. Game & Watch,0.09,0.231
 small,B,H1,Ganondorf,-0.01,0.15
 small,B,H1,Roy,0.205,0.247
+small,B,game1,Mario,0.075,0.403
+small,B,game1,Fox,0.043,0.251
+small,B,game1,Captain Falcon,-0.099,0.314
+small,B,game1,Donkey Kong,0.049,0.392
+small,B,game1,Kirby,-0.014,0.419
+small,B,game1,Bowser,0.088,0.447
+small,B,game1,Link,-0.072,0.419
+small,B,game1,Sheik,-0.086,0.293
+small,B,game1,Ness,-0.022,0.437
+small,B,game1,Peach,-0.03,0.35
+small,B,game1,Ice Climbers,-0.013,0.36
+small,B,game1,Pikachu,0.082,0.39
+small,B,game1,Samus,-0.12,0.376
+small,B,game1,Yoshi,0.082,0.424
+small,B,game1,Jigglypuff,-0.033,0.337
+small,B,game1,Mewtwo,0.169,0.46
+small,B,game1,Luigi,-0.086,0.378
+small,B,game1,Marth,-0.059,0.303
+small,B,game1,Zelda,-0.085,0.422
+small,B,game1,Young Link,0.134,0.446
+small,B,game1,Dr. Mario,-0.082,0.385
+small,B,game1,Falco,-0.046,0.284
+small,B,game1,Pichu,0.001,0.436
+small,B,game1,Mr. Game & Watch,-0.075,0.432
+small,B,game1,Ganondorf,0.043,0.353
+small,B,game1,Roy,0.154,0.435
 small,C,final,Mario,0.085,0.211
 small,C,final,Fox,-0.024,0.099
 small,C,final,Captain Falcon,-0.043,0.129
@@ -103,6 +155,32 @@ small,C,final,Pichu,0.013,0.264
 small,C,final,Mr. Game & Watch,0.066,0.214
 small,C,final,Ganondorf,-0.003,0.167
 small,C,final,Roy,0.151,0.228
+small,C,game1,Mario,-0.034,0.295
+small,C,game1,Fox,-0.008,0.21
+small,C,game1,Captain Falcon,0.04,0.237
+small,C,game1,Donkey Kong,0.198,0.308
+small,C,game1,Kirby,0.088,0.298
+small,C,game1,Bowser,-0.04,0.317
+small,C,game1,Link,0.06,0.291
+small,C,game1,Sheik,0.013,0.222
+small,C,game1,Ness,0.092,0.321
+small,C,game1,Peach,-0.197,0.245
+small,C,game1,Ice Climbers,-0.114,0.27
+small,C,game1,Pikachu,0.066,0.286
+small,C,game1,Samus,-0.105,0.262
+small,C,game1,Yoshi,-0.116,0.302
+small,C,game1,Jigglypuff,0.012,0.238
+small,C,game1,Mewtwo,0.034,0.336
+small,C,game1,Luigi,0.035,0.261
+small,C,game1,Marth,-0.054,0.225
+small,C,game1,Zelda,-0.112,0.306
+small,C,game1,Young Link,-0.02,0.32
+small,C,game1,Dr. Mario,-0.013,0.273
+small,C,game1,Falco,-0.018,0.218
+small,C,game1,Pichu,0.037,0.326
+small,C,game1,Mr. Game & Watch,0.029,0.303
+small,C,game1,Ganondorf,0.081,0.263
+small,C,game1,Roy,0.045,0.32
 small,D,final,Mario,0.043,0.219
 small,D,final,Fox,-0.044,0.098
 small,D,final,Captain Falcon,-0.009,0.125
@@ -181,6 +259,32 @@ small,F,final,Pichu,0.153,0.274
 small,F,final,Mr. Game & Watch,-0.005,0.217
 small,F,final,Ganondorf,-0.004,0.174
 small,F,final,Roy,0.188,0.238
+small,F,game1,Mario,-0.068,0.317
+small,F,game1,Fox,-0.021,0.219
+small,F,game1,Captain Falcon,0.029,0.239
+small,F,game1,Donkey Kong,0.021,0.325
+small,F,game1,Kirby,0.08,0.325
+small,F,game1,Bowser,-0.056,0.341
+small,F,game1,Link,0.086,0.31
+small,F,game1,Sheik,-0.084,0.221
+small,F,game1,Ness,0.047,0.353
+small,F,game1,Peach,-0.121,0.288
+small,F,game1,Ice Climbers,-0.074,0.288
+small,F,game1,Pikachu,0.001,0.319
+small,F,game1,Samus,0.063,0.288
+small,F,game1,Yoshi,0.157,0.333
+small,F,game1,Jigglypuff,0.055,0.246
+small,F,game1,Mewtwo,0.025,0.351
+small,F,game1,Luigi,-0.088,0.267
+small,F,game1,Marth,-0.115,0.236
+small,F,game1,Zelda,-0.04,0.326
+small,F,game1,Young Link,0.006,0.338
+small,F,game1,Dr. Mario,-0.142,0.284
+small,F,game1,Falco,-0.107,0.227
+small,F,game1,Pichu,0.131,0.353
+small,F,game1,Mr. Game & Watch,0.027,0.324
+small,F,game1,Ganondorf,0.082,0.278
+small,F,game1,Roy,0.108,0.338
 small,G,final,Mario,0.026,0.265
 small,G,final,Fox,-0.091,0.12
 small,G,final,Captain Falcon,0.011,0.155
@@ -207,6 +311,32 @@ small,G,final,Pichu,0.117,0.309
 small,G,final,Mr. Game & Watch,0.041,0.258
 small,G,final,Ganondorf,-0.07,0.21
 small,G,final,Roy,0.156,0.268
+small,G,game1,Mario,0.078,0.341
+small,G,game1,Fox,-0.164,0.228
+small,G,game1,Captain Falcon,-0.018,0.238
+small,G,game1,Donkey Kong,0.252,0.339
+small,G,game1,Kirby,0.007,0.339
+small,G,game1,Bowser,-0.068,0.385
+small,G,game1,Link,-0.056,0.331
+small,G,game1,Sheik,-0.069,0.247
+small,G,game1,Ness,0.259,0.359
+small,G,game1,Peach,-0.21,0.291
+small,G,game1,Ice Climbers,-0.146,0.312
+small,G,game1,Pikachu,0.019,0.32
+small,G,game1,Samus,-0.153,0.296
+small,G,game1,Yoshi,-0.019,0.333
+small,G,game1,Jigglypuff,-0.182,0.257
+small,G,game1,Mewtwo,0.024,0.39
+small,G,game1,Luigi,0.016,0.292
+small,G,game1,Marth,-0.065,0.241
+small,G,game1,Zelda,0.033,0.335
+small,G,game1,Young Link,0.063,0.357
+small,G,game1,Dr. Mario,0.011,0.308
+small,G,game1,Falco,-0.086,0.244
+small,G,game1,Pichu,0.007,0.357
+small,G,game1,Mr. Game & Watch,0.221,0.36
+small,G,game1,Ganondorf,0.009,0.288
+small,G,game1,Roy,0.238,0.364
 large,B,final,Mario,0.003,0.038
 large,B,final,Fox,-0.008,0.016
 large,B,final,Captain Falcon,-0.003,0.021
@@ -259,6 +389,32 @@ large,B,H1,Pichu,-0.016,0.046
 large,B,H1,Mr. Game & Watch,-0.002,0.031
 large,B,H1,Ganondorf,-0.032,0.023
 large,B,H1,Roy,0.002,0.032
+large,B,game1,Mario,0.033,0.068
+large,B,game1,Fox,-0.028,0.027
+large,B,game1,Captain Falcon,0.001,0.036
+large,B,game1,Donkey Kong,0.035,0.065
+large,B,game1,Kirby,0.022,0.09
+large,B,game1,Bowser,0.107,0.09
+large,B,game1,Link,0.035,0.076
+large,B,game1,Sheik,-0.033,0.034
+large,B,game1,Ness,0.003,0.092
+large,B,game1,Peach,-0.098,0.047
+large,B,game1,Ice Climbers,-0.051,0.054
+large,B,game1,Pikachu,-0.033,0.063
+large,B,game1,Samus,0.013,0.057
+large,B,game1,Yoshi,-0.036,0.069
+large,B,game1,Jigglypuff,-0.042,0.041
+large,B,game1,Mewtwo,0.101,0.094
+large,B,game1,Luigi,-0.006,0.052
+large,B,game1,Marth,-0.033,0.035
+large,B,game1,Zelda,-0.021,0.082
+large,B,game1,Young Link,0.011,0.084
+large,B,game1,Dr. Mario,0.032,0.058
+large,B,game1,Falco,-0.033,0.031
+large,B,game1,Pichu,0.009,0.093
+large,B,game1,Mr. Game & Watch,-0.017,0.071
+large,B,game1,Ganondorf,-0.009,0.056
+large,B,game1,Roy,0.038,0.073
 large,D,final,Mario,0.087,0.041
 large,D,final,Fox,-0.031,0.016
 large,D,final,Captain Falcon,-0.019,0.022
@@ -337,3 +493,29 @@ large,F,final,Pichu,0.064,0.085
 large,F,final,Mr. Game & Watch,0.028,0.05
 large,F,final,Ganondorf,-0.011,0.033
 large,F,final,Roy,-0.032,0.059
+large,F,game1,Mario,-0.06,0.083
+large,F,game1,Fox,0.01,0.029
+large,F,game1,Captain Falcon,0.035,0.039
+large,F,game1,Donkey Kong,0.005,0.079
+large,F,game1,Kirby,-0.064,0.112
+large,F,game1,Bowser,0.084,0.13
+large,F,game1,Link,0.055,0.094
+large,F,game1,Sheik,-0.021,0.036
+large,F,game1,Ness,-0.065,0.123
+large,F,game1,Peach,-0.025,0.045
+large,F,game1,Ice Climbers,-0.01,0.057
+large,F,game1,Pikachu,0.067,0.072
+large,F,game1,Samus,-0.041,0.06
+large,F,game1,Yoshi,0.145,0.08
+large,F,game1,Jigglypuff,0.003,0.045
+large,F,game1,Mewtwo,-0.053,0.123
+large,F,game1,Luigi,-0.013,0.059
+large,F,game1,Marth,0.002,0.036
+large,F,game1,Zelda,-0.021,0.094
+large,F,game1,Young Link,0.047,0.106
+large,F,game1,Dr. Mario,-0.055,0.069
+large,F,game1,Falco,0.013,0.033
+large,F,game1,Pichu,0.015,0.143
+large,F,game1,Mr. Game & Watch,0.001,0.086
+large,F,game1,Ganondorf,-0.021,0.059
+large,F,game1,Roy,-0.033,0.103
