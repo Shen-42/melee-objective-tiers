@@ -22,8 +22,12 @@ analysis:
 	$(PY) -m mot.worlds run small first
 	$(PY) -m mot.worlds run large first
 	$(PY) -m mot.worlds report first
+	$(PY) -m mot.worlds run small second
+	$(PY) -m mot.worlds run large second
+	$(PY) -m mot.worlds report second
 	$(PY) -m mot.experts
 	$(PY) -m mot.predict
+	$(PY) -m mot.predict_all
 	$(PY) -m mot.final
 	$(PY) -m mot.ai
 	$(PY) -m mot.ai agents

@@ -119,3 +119,8 @@ Choices the design leaves open, made before any character estimate was read:
 - **Why** (`checks/why_boosting_wins.py`, done after the score): 28,451 of the 58,729 games have a player with fewer than 20 first games in training. The final model drops those players and treats them as average. The other two do not. Where it knows both players it scores 0.528, against 0.535 for boosting and 0.570 for players alone.
 - **What follows.** Boosting gives no strength for a character between equal players, so it cannot replace the model as the answer to the question. The model form stays, as no revision is left. The loss is reported in the README.
 - The cycle term changed nothing.
+
+## D22. Backtests and the viability check
+- **All three backtests failed** (`out/backtest.json`). Adding the model's rank made the prediction of the next official list, and of the 2025-26 expert average, slightly worse (mean error 1.18 against 1.10 places, 0.82 against 0.79, and 0.86 against 0.82 without Ice Climbers). The lists barely move, so the old rank alone is hard to beat, but the design's pass mark was missed.
+- **The viability simulation did not beat usage shares** on 12 majors from July 2023 to June 2024 (mean log score -2.07 against -2.01). Its label says so. The random form that fits majors before July 2023 best has a standard deviation of 0.5.
+- The field and the ten test players come from large offline tournaments in the last 12 months of data. V6 leaves out the player with the most named games on each character.

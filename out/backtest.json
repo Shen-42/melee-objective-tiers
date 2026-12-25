@@ -1,0 +1,23 @@
+{
+ "12th to 13th list": {
+  "error_old_rank_only": 1.098746309541875,
+  "error_with_model": 1.1844341425928282,
+  "share_of_shuffles_beaten": 0.0185,
+  "passed": false,
+  "characters": 26
+ },
+ "13th list to 2025-26 experts": {
+  "error_old_rank_only": 0.788084017713306,
+  "error_with_model": 0.8239516835205154,
+  "share_of_shuffles_beaten": 0.6915,
+  "passed": false,
+  "characters": 26
+ },
+ "13th list to 2025-26 experts, no Ice Climbers": {
+  "error_old_rank_only": 0.819631153042917,
+  "error_with_model": 0.8634678688757725,
+  "share_of_shuffles_beaten": 0.5885,
+  "passed": false,
+  "characters": 25
+ }
+}
