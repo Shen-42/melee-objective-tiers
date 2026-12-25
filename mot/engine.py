@@ -352,7 +352,12 @@ class Model:
 
             def mult(v, om=om, q2=q2):
                 return XT @ (om * (X @ v)) + RAT @ (q2 * (RA @ v))
-            u, its = self._cg(mult, B, u, tol)
+            try:
+                u, its = self._cg(mult, B, u, tol, maxiter=250)
+            except RuntimeError:    # a spread has moved far from where the solver was built: rebuild it and solve again
+                refresh(X @ u)
+                best, last = 10**9, it
+                u, its = self._cg(mult, B, u, tol, maxiter=3000)
             self.steps_cg.append(its)
             # 3. standard deviations
             if learn:

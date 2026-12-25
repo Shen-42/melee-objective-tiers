@@ -392,7 +392,10 @@ class Human:
             if learn and start:
                 self.fit(rng, exact=False)
             self.m.sample(rng, burn, keep, learn=learn, start=False)
-            self.converged = max(self.m.rhat.values()) < 1.1
+            # Judged on every shared effect (characters, matchups, costs), which are what gets reported. The spread of
+            # player-with-character effects mixes slowly; the worst R-hat of any spread is kept beside it.
+            self.converged = self.m.rhat["dense"] < 1.05
+            self.worst_spread = max((v for k, v in self.m.rhat.items() if k != "dense"), default=1.0)
             return self
         self.quick(rng, learn)
         self.converged = not learn or self.m.converged

@@ -62,3 +62,15 @@ def test_intervals_cover_the_truth():
 def test_rhat_flags_a_drifting_chain():
     r = np.random.default_rng(0)
     assert split_rhat(r.normal(size=4000)) < 1.01 < 1.5 < split_rhat(np.linspace(0, 5, 4000) + r.normal(size=4000))
+
+
+def test_solver_recovers_when_a_spread_collapses():
+    """Many effects, no signal: the spread heads for zero, far from where the solver was built."""
+    rng = np.random.default_rng(5)
+    a = rng.integers(0, 300, 3000)
+    b = (a + 1 + rng.integers(0, 299, 3000)) % 300
+    r = np.arange(3000)
+    X = sp.csr_matrix((np.r_[np.ones(3000), -np.ones(3000)], (np.r_[r, r], np.r_[a, b])), (3000, 300))
+    m = Model(X, rng.random(3000) < .5, np.ones(3000), [Block("a", slice(0, 300), identity(slice(0, 300), 300), 2.0, prior=1.0)], 0)
+    m.sample(rng, 200, 200, start=False)
+    assert m["a"].sd < .25 and np.isfinite(m.F).all()

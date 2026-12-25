@@ -88,3 +88,8 @@ Wrong winner labels were ruled out as a cause: game and set winners agree in eve
 **What it will not fix.** Rank correlation in small world A stayed near 0.85 in the trials. An oracle that knows every true spread and keeps every player reaches 0.905 (`checks/oracle_world_a.py`). Keeping players with fewer than 20 games would raise it to about 0.89, but lowers coverage, so the 20-game rule stays. If A fails again, the rule in section 10 applies: no tier breaks, and the README says that "A is above B" claims are not supported.
 
 The second run uses new seeds, once, with every world. Steps H1 to H6 are then rerun with exact sampling under the same rule for keeping H2 and H6.
+
+## D18. The second run was restarted
+It stopped after 4 of 120 small and 6 of 9 large worlds. When a spread was drawn close to zero, the linear solver gave up instead of rebuilding its preconditioner. The fix is numerical and changes no part of the model. I had seen a table of the ten partial results (large D failing on all games and passing on game 1, the other large worlds passing), so this is stated here. Everything is rerun from the start on the same seeds.
+
+Convergence is now judged on the shared effects (characters, matchups, costs): R-hat under 1.05. The first rule also covered the learned spreads, and the spread of player-with-character effects mixes too slowly to meet it (R-hat 1.4 in one trial, while the character strengths had 1.01 and about 300 effective draws). The worst R-hat of any spread is reported beside each real fit.

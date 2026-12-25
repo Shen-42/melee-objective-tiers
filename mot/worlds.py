@@ -11,6 +11,7 @@ How each world is built (details the design leaves open are logged in docs/decis
 """
 import json
 import multiprocessing
+import os
 import pickle
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -161,7 +162,7 @@ def h1_skill(d):
     f.write_bytes(pickle.dumps(x))
 
 
-def run(size, which, form, workers=3):
+def run(size, which, form, workers=int(os.environ.get("MOT_WORKERS", 3))):
     h1_skill(data.load())
     jobs = [(w, size, r, which, form) for r in range(REPEATS[size]) for w in WORLDS[size]]
     with ProcessPoolExecutor(workers if size == "small" else 1, multiprocessing.get_context("spawn")) as ex:  # CUDA cannot be forked
