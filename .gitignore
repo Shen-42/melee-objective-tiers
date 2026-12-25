@@ -14,3 +14,8 @@ __pycache__/
 downloads/
 out/*.tmp
 scratch/
+
+# written by a rebuild beside the frozen first results
+out/worlds.csv
+out/worlds_by_character.csv
+out/predict_rebuilt.json

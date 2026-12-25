@@ -100,8 +100,7 @@ def boosting(d, R, h, r):
 def main():
     f = OUT / "predict.json"
     if f.exists():
-        print("already scored once; delete nothing, read", f)
-        return
+        f = OUT / "predict_rebuilt.json"  # the one-time score stays as it was; a rebuild is written beside it
     d = data.load()
     day = d.tday[d.games.t]
     use = data.used(d)
