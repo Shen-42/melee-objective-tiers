@@ -111,3 +111,11 @@ Choices the design leaves open, made before any character estimate was read:
 - **Large world B fails on game-1 data:** one character's mean bias is 2.09 standard deviations (limit 2) over three repeats. It passes on all games (1.17). So on the headline data, worlds A and B both have a failure. No tier lines were going to be drawn in any case. The README lists it.
 - On game-1 data the rank correlation in small worlds is 0.50 to 0.70. In the large worlds, which are the size of the real data, it is 0.97 to 0.98.
 - One of the three large B fits on game-1 data missed the convergence rule.
+
+## D21. The one-time score on January to June 2024
+`out/predict.json`. Scored once, on game 1 of each set, before any character estimate was read.
+- **Main test of character effects: passed.** On 12,274 off-main games the final model beats the same model without characters by 0.0162 in log loss (95% interval 0.0129 to 0.0194). 19,198 games have a player whose main is unknown and are left out.
+- **The final model is not the best forecaster.** Gradient boosting scored 0.547, players alone 0.594, the final model 0.623. Both intervals exclude zero, so by the design's own test it lost.
+- **Why** (`checks/why_boosting_wins.py`, done after the score): 28,451 of the 58,729 games have a player with fewer than 20 first games in training. The final model drops those players and treats them as average. The other two do not. Where it knows both players it scores 0.528, against 0.535 for boosting and 0.570 for players alone.
+- **What follows.** Boosting gives no strength for a character between equal players, so it cannot replace the model as the answer to the question. The model form stays, as no revision is left. The loss is reported in the README.
+- The cycle term changed nothing.

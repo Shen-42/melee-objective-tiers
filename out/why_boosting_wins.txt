@@ -1,0 +1,8 @@
+all games                         58729 games | final 0.6225 (slope 0.62) | players only 0.5935 (slope 0.71) | boosting 0.5474 (slope 0.98) | no characters 0.6354 (slope 0.59) | H1 0.6660 (slope 0.50)
+both players in the final model   30278 games | final 0.5281 (slope 0.79) | players only 0.5700 (slope 0.73) | boosting 0.5349 (slope 1.07) | no characters 0.5335 (slope 0.78) | H1 0.5736 (slope 0.66)
+both with 100+ first games        13566 games | final 0.5432 (slope 0.80) | players only 0.6003 (slope 0.67) | boosting 0.5558 (slope 1.01) | no characters 0.5480 (slope 0.79) | H1 0.6027 (slope 0.62)
+a player it dropped               28451 games | final 0.7231 (slope 0.35) | players only 0.6185 (slope 0.68) | boosting 0.5606 (slope 0.89) | no characters 0.7438 (slope 0.26) | H1 0.7642 (slope 0.19)
+a player with no named game       14560 games | final 0.7431 (slope 0.24) | players only 0.7136 (slope 0.38) | boosting 0.6388 (slope 0.64) | no characters 0.7661 (slope 0.14) | H1 0.7905 (slope 0.05)
+players only minus final where the final model knows both: [0.0419, 0.0377, 0.0465]
+boosting minus final where the final model knows both: [0.0069, 0.0029, 0.0109]
+no characters minus final where the final model knows both: [0.0055, 0.0042, 0.0067]
