@@ -124,3 +124,6 @@ Choices the design leaves open, made before any character estimate was read:
 - **All three backtests failed** (`out/backtest.json`). Adding the model's rank made the prediction of the next official list, and of the 2025-26 expert average, slightly worse (mean error 1.18 against 1.10 places, 0.82 against 0.79, and 0.86 against 0.82 without Ice Climbers). The lists barely move, so the old rank alone is hard to beat, but the design's pass mark was missed.
 - **The viability simulation did not beat usage shares** on 12 majors from July 2023 to June 2024 (mean log score -2.07 against -2.01). Its label says so. The random form that fits majors before July 2023 best has a standard deviation of 0.5.
 - The field and the ten test players come from large offline tournaments in the last 12 months of data. V6 leaves out the player with the most named games on each character.
+
+## D23. Rebuilding the first worlds
+After the revision, a rebuild would have used exact sampling for the first run of the worlds and for the player skills that all worlds start from. Both were made with the quick fit. The code now uses it there again. Three of the first small worlds, rebuilt with an empty cache, match the originals to rounding error. No result changed.

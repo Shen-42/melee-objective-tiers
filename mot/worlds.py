@@ -113,10 +113,10 @@ def simulate(d, world, size, rng, skill):
     return e, char - char.mean(), k
 
 
-def estimate(e, form, rng, mask=None):
-    """Centred strengths and their standard deviations from a fit that learns its own spreads."""
+def estimate(e, form, rng, mask=None, exact=True):
+    """Centred strengths and their standard deviations from a fit that learns its own spreads. The first run used exact=False."""
     R = Ratings(e, 17) if form.level else None
-    h = Human(e, np.ones(len(e.games.p), bool) if mask is None else mask, form, R).fit(rng)
+    h = Human(e, np.ones(len(e.games.p), bool) if mask is None else mask, form, R).fit(rng, exact=exact)
     if h.m.F is None:
         L = np.zeros((N, h.dim))
         L[:, h.at["char"]] = np.eye(N) - 1 / N
@@ -151,7 +151,7 @@ def job(a):
     for name, (fm, mask) in fits.items():
         if name in out:
             continue
-        est, sd, sds, ok = estimate(e, fm, rng, mask)
+        est, sd, sds, ok = estimate(e, fm, rng, mask, exact=which != "first")
         out[name] = dict(est=est.tolist(), sd=sd.tolist(), sds=sds, converged=ok)
     f.write_text(json.dumps(out))
     print(world, size, rep, {k: v["converged"] for k, v in out.items() if isinstance(v, dict)}, flush=True)
@@ -163,7 +163,7 @@ def h1_skill(d):
     if f.exists():
         return
     rng = np.random.default_rng(seed("h1 skill"))
-    h = Human(d, np.ones(len(d.games.p), bool), H1).fit(rng)
+    h = Human(d, np.ones(len(d.games.p), bool), H1).fit(rng, exact=False)  # as when the worlds were first made
     u = h.m.u + h.m.draws(1, rng)[:, 0]
     x = rng.normal(0, h.sds["player"], d.nplayers)
     x[h.nodes // h.H] = u[h.at["skill"]]
