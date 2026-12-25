@@ -44,6 +44,8 @@ def dot(M, v):
     """Sparse matrix times one vector or many: on the card, or on several threads."""
     if cp is not None and isinstance(M, cs.csr_matrix):
         return M @ v
+    if v.size == len(v) and M.nnz < 2e6:
+        return M @ v  # too small to share among threads
     w = np.ascontiguousarray(v if v.ndim == 2 else v[:, None], float)
     out = np.empty((M.shape[0], w.shape[1]))
     _csr_dot(M.indptr, M.indices, M.data, w, out)
@@ -71,10 +73,19 @@ class Block:
     sd: float
     learn: bool = True
     exact: bool = False    # trace from one solve per member instead of draws
+    prior: float = 1.0     # half-Normal scale for the standard deviation when sampling
+    move: object = None    # how u changes when the block's effects are scaled; default: its own columns
     members: int = field(init=False)
 
     def __post_init__(self):
         self.members = self.R.shape[0]
+
+    def direction(self, u, xp):
+        if self.move is not None:
+            return self.move(u)
+        out = xp.zeros_like(u)
+        out[self.cols] = u[self.cols]
+        return out
 
 
 class Model:
@@ -87,7 +98,7 @@ class Model:
         self.blocks, self.dense = blocks, dense
         self.dim = X.shape[1]
         self._own(np.arange(self.dim - dense) if group is None else np.asarray(group))
-        self.u = np.zeros(self.dim)
+        self.u, self.F = np.zeros(self.dim), None
         self.iters, self.inv, self.coarse = 0, None, None
 
     def __getitem__(self, name):
@@ -238,7 +249,10 @@ class Model:
         return self
 
     def draws(self, m, rng, batch=50, tol=1e-6, x0=None):
-        """Draws of u minus the mode from Normal(0, A^-1), by perturb and solve."""
+        """Draws of u minus its centre: exact ones if the model was sampled, else from Normal(0, A^-1) by perturb and solve."""
+        if getattr(self, "F", None) is not None:
+            pick = np.linspace(0, self.F.shape[1] - 1, m).round().astype(int)
+            return self.F[:, pick] - self.u[:, None]
         out = []
         for i in range(0, m, batch):
             k = min(batch, m - i)
@@ -287,6 +301,132 @@ class Model:
                 break
         self.converged = calm == 3
         return self.mode()
+
+
+    # --- exact sampling (the revision, decision D17)
+    def sample(self, rng, burn=300, keep=600, thin_all=6, tol=1e-5, learn=True, start=True):
+        """Draw from the exact posterior by Polya-Gamma data augmentation (Polson, Scott and Windle 2013).
+
+        Given auxiliary weights, the coefficients are Normal and are drawn in one block by perturb and solve. Each
+        learned standard deviation has a half-Normal prior (`prior`), and is updated twice, holding the effects and then
+        holding the standardised effects, so that it mixes well whatever the data say (Yu and Meng 2011).
+        Leaves `u` at the posterior mean, dense draws in `D`, and every `thin_all`-th full draw in `F`.
+        """
+        if start:
+            self.mode()
+        g = XP.random.default_rng(int(rng.integers(2**62)))
+        X, XT = up(self.X), up(self.XT)
+        k, n = up(self.w * self.k), up(self.w * self.n)
+        b_, kap = n, k - n / 2
+        shape = XP.maximum(b_, 1e-9)   # rows with weight zero carry nothing
+        stack = sp.vstack([b.R for b in self.blocks]).tocsr()
+        RA, RAT, size = up(stack), up(stack.T.tocsr()), np.array([b.members for b in self.blocks])
+        cut = np.r_[0, np.cumsum(size)]
+        per_sd = lambda: up(np.repeat([1 / b.sd for b in self.blocks], size))
+        u, d = up(self.u), self.dense
+        D, F, S, mean = [], [], [], 0
+        ks = (XP.arange(1, 25) - .5)**2
+        kfar = (np.arange(25, 4000) - .5)**2
+
+        def refresh(eta):
+            """A preconditioner at the expected weights and the current standard deviations."""
+            e = np.abs(down(eta)) + 1e-9
+            self.setup(down(b_) * np.tanh(e / 2) / (2 * e))
+
+        eta = X @ u
+        refresh(eta)
+        self.steps_cg, best, last = [], 10**9, 0
+        for it in range(burn + keep):
+            # 1. weights: PG(n, eta) as a sum of gammas, with the mean of the tail
+            c2 = eta**2 / (4 * np.pi**2)
+            om = XP.zeros_like(eta)
+            for q in ks.tolist():
+                om += g.standard_gamma(shape) / (q + c2)
+            om += b_ * float((1 / kfar).sum())
+            om /= 2 * np.pi**2
+            # 2. coefficients
+            B = XT @ (kap + XP.sqrt(om) * g.standard_normal(len(om)))
+            q = per_sd()
+            B += RAT @ (q * g.standard_normal(len(q)))
+            q2 = q * q
+
+            def mult(v, om=om, q2=q2):
+                return XT @ (om * (X @ v)) + RAT @ (q2 * (RA @ v))
+            u, its = self._cg(mult, B, u, tol)
+            self.steps_cg.append(its)
+            # 3. standard deviations
+            if learn:
+                eta = X @ u
+                for i, b in enumerate(self.blocks):
+                    if not b.learn:
+                        continue
+                    v = (RA @ u)[cut[i]:cut[i + 1]]
+                    ss = float(v @ v)
+                    s = grid_draw(lambda s: -b.members * np.log(s) - ss / (2 * s**2) - s**2 / (2 * b.prior**2), rng)
+                    move = b.direction(u, XP)
+                    x = X @ move
+                    prec, lin = float((om * x * x).sum()), float(((kap - om * (eta - x)) * x).sum())
+                    # effects scale with the new value: eta = rest + (s2 / s) x
+                    s2 = grid_draw(lambda t: lin * (t / s) - prec * (t / s)**2 / 2 - t**2 / (2 * b.prior**2), rng)
+                    u, eta, b.sd = u + (s2 / s - 1) * move, eta + (s2 / s - 1) * x, s2
+            eta = X @ u
+            best = min(best, its)
+            if it in (10, 40, 100, burn) or (its > 1.7 * best + 10 and it - last > 20):
+                best, last = 10**9, it  # a solver built for old values still gives right answers, only slower
+                refresh(eta)
+            if it >= burn:
+                mean = mean + u / keep
+                D.append(down(u[:d]))
+                S.append([b.sd for b in self.blocks if b.learn])
+                if (it - burn) % thin_all == 0:
+                    F.append(down(u).astype(np.float32))
+        self.u, self.D, self.F = down(mean), np.array(D).T, np.array(F).T
+        self.S = {b.name: np.array(S)[:, i] for i, b in enumerate([b for b in self.blocks if b.learn])}
+        if learn:
+            for b in self.blocks:
+                if b.learn:
+                    b.sd = float(self.S[b.name].mean())
+        self.rhat = {q: split_rhat(v) for q, v in self.S.items()} if learn else {}
+        self.rhat["dense"] = float(max(split_rhat(v) for v in self.D)) if d else 1.0
+        return self
+
+    def _cg(self, mult, b, x, tol, maxiter=1000):
+        r = b - mult(x)
+        z = self.precond(r[:, None])[:, 0]
+        p, rz, stop = z.copy(), r @ z, tol * float(XP.sqrt(b @ b))
+        for it in range(maxiter):
+            if (it % 4 == 0 or it < 8) and float(XP.sqrt(r @ r)) <= stop:
+                return x, it
+            Ap = mult(p)
+            a = rz / (p @ Ap)
+            x, r = x + a * p, r - a * Ap
+            z = self.precond(r[:, None])[:, 0]
+            new = r @ z
+            p, rz = z + new / rz * p, new
+        raise RuntimeError(f"conjugate gradients did not converge: {[(b.name, round(b.sd, 4)) for b in self.blocks]}, "
+                           f"left {float(XP.sqrt(r @ r)) / stop:.1f} times the tolerance")
+
+
+def grid_draw(logp, rng):
+    """One draw of a positive number from an unnormalised log density: a fine grid around its peak."""
+    lo, hi = np.log(1e-4), np.log(30)
+    for _ in range(4):
+        x = np.linspace(lo, hi, 120)
+        f = logp(np.exp(x)) + x
+        i = f.argmax()
+        good = np.flatnonzero(f > f[i] - 14)
+        lo, hi = x[max(good[0] - 1, 0)], x[min(good[-1] + 1, len(x) - 1)]
+    p = np.exp(f - f.max())
+    j = rng.choice(len(x), p=p / p.sum())
+    return float(np.clip(np.exp(x[j] + (rng.random() - .5) * (x[1] - x[0])), 1e-4, 30))
+
+
+def split_rhat(v):
+    """Split R-hat of one chain cut into four."""
+    n = len(v) // 4
+    c = np.asarray(v[:4 * n]).reshape(4, n)
+    w = c.var(1, ddof=1).mean()
+    return float(np.sqrt((n - 1) / n + c.mean(1).var(ddof=1) / w)) if w > 0 else 1.0
 
 
 def identity(cols, dim):

@@ -108,6 +108,7 @@ def simulate(d, world, size, rng, skill):
     g.y = (rng.random(len(eta)) < expit(eta)).astype(np.int64)
     won, n = np.bincount(g.set, g.y, len(s.p)), np.bincount(g.set, minlength=len(s.p))
     s.y = np.where(2 * won == n, rng.integers(0, 2, len(n)), 2 * won > n).astype(np.int64)
+    e.z = z  # true skill, used only by checks
     return e, char - char.mean(), k
 
 
@@ -115,9 +116,13 @@ def estimate(e, form, rng, mask=None):
     """Centred strengths and their standard deviations from a fit that learns its own spreads."""
     R = Ratings(e, 17) if form.level else None
     h = Human(e, np.ones(len(e.games.p), bool) if mask is None else mask, form, R).fit(rng)
-    L = np.zeros((N, h.dim))
-    L[:, h.at["char"]] = np.eye(N) - 1 / N
-    return L @ h.m.u, np.sqrt(np.diag(h.m.covariance(L, tol=1e-5))), h.sds, h.m.converged
+    if h.m.F is None:
+        L = np.zeros((N, h.dim))
+        L[:, h.at["char"]] = np.eye(N) - 1 / N
+        return L @ h.m.u, np.sqrt(np.diag(h.m.covariance(L, tol=1e-5))), h.sds, h.converged
+    c = h.m.D[h.at["char"]]
+    c = c - c.mean(0)
+    return c.mean(1), c.std(1), h.sds, h.converged
 
 
 def job(a):
@@ -192,7 +197,7 @@ def report(which):
             good = r.worst_bias_over_sd <= 2
         else:
             good = r.coverage >= PASS[r.world] and (r.world != "A" or r.rank_corr >= .90)
-        if r.world == "B":
+        if r.world == "B" and r["size"] == "small":  # the design gives large worlds one test only: bias under two standard deviations
             h = t[(t["size"] == r["size"]) & (t.world == "B") & (t.fit == "H1")]
             good = good and r.mean_abs_bias < h.mean_abs_bias.iloc[0]
         return "pass" if good else "FAIL"

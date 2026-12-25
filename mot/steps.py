@@ -50,9 +50,9 @@ def run(d, form, name, cut=CUT[0], end=CUT[1], sds=None, seed_name=None):
     h = Human(d, day < cut, form, R).fit(rng)
     r = h.predict((day >= cut) & (day < end), cut, rng)
     k = h.dense
-    out = dict(name=name, form=asdict(form), sds=h.sds, converged=h.m.converged, steps=len(h.m.trace), minutes=(time.time() - t0) / 60,
+    out = dict(name=name, form=asdict(form), sds=h.sds, converged=h.converged, rhat=max(h.m.rhat.values()), minutes=(time.time() - t0) / 60,
                rows=len(h.r.k), players=len(h.players), dropped=h.dropped, test=r, at=h.at, dense=k,
-               u=h.m.u[:k].copy(), draws=h.m.draws(400, rng, batch=50, tol=1e-4)[:k])
+               u=h.m.u[:k].copy(), draws=h.m.D[:, ::3] - h.m.u[:k, None])
     f.write_bytes(pickle.dumps(out))
     return out
 
@@ -62,7 +62,7 @@ def show(d, new, old=None):
     l = loss(r)
     off = ~d.tonline[r.t]
     row = dict(step=new["name"], games=int(r.n.sum()), logloss=round(l.sum() / r.n.sum(), 5), offline=round(l[off].sum() / r.n[off].sum(), 5),
-               sds={k: round(v, 3) for k, v in new["sds"].items()}, converged=new["converged"], minutes=round(new["minutes"], 1),
+               sds={k: round(v, 3) for k, v in new["sds"].items()}, converged=new["converged"], rhat=round(new["rhat"], 3), minutes=round(new["minutes"], 1),
                calibration=calibration(r))
     if old is not None:
         c = l - loss(old["test"])

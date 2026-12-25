@@ -13,7 +13,7 @@ from scipy.special import expit
 
 from . import data
 from .common import CACHE, IDX, N
-from .engine import Block, Model, identity
+from .engine import XP, Block, Model, identity, up
 
 PA, PB = np.triu_indices(N, 1)
 PAIR = np.zeros((N, N), int)
@@ -204,6 +204,7 @@ H3 = Form(level=False, online=False, matchups=False)
 H4 = Form(online=False, matchups=False)
 H5 = Form(matchups=False)
 H6 = Form()
+PRIOR = dict(char=1., mu=1., level=.5, online=.5, matchup=.5, cost=.5, first=3., step=1., player=3., pc=1.)  # half-Normal scales
 START = dict(char=.4, mu=.5, level=.05, online=.1, matchup=.1, cost=.2, first=2.0, step=.4, player=2.0, pc=.6)
 
 
@@ -280,7 +281,7 @@ class Human:
 
         def plain(name, s=None, learn=True, exact=False):
             c = self.at[name]
-            B.append(Block(name, c, identity(c, dim), s or sd[name], learn, exact))
+            B.append(Block(name, c, identity(c, dim), s or sd[name], learn, exact, PRIOR.get(name, 1.)))
 
         for k in ("char", "level", "online"):
             if k in self.at:
@@ -298,18 +299,31 @@ class Human:
         if f.fixed_players:
             B.append(Block("player", c, identity(c, dim), 10.0, learn=False))
         elif not f.walk:
-            B.append(Block("player", c, identity(c, dim), sd["player"]))
+            B.append(Block("player", c, identity(c, dim), sd["player"], prior=PRIOR["player"]))
         else:
             who, half = self.nodes // self.H, self.nodes % self.H
             new = np.r_[True, who[1:] != who[:-1]]
             a = np.flatnonzero(new)
-            B.append(Block("first", c, sp.csr_matrix((np.ones(len(a)), (np.arange(len(a)), c.start + a)), (len(a), dim)), sd["first"]))
+            B.append(Block("first", c, sp.csr_matrix((np.ones(len(a)), (np.arange(len(a)), c.start + a)), (len(a), dim)), sd["first"],
+                           prior=PRIOR["first"], move=self._move(c, a, new, True)))
             b = np.flatnonzero(~new)
             v, i = 1 / np.sqrt(half[b] - half[b - 1]), np.arange(len(b))
-            B.append(Block("step", c, sp.csr_matrix((np.r_[v, -v], (np.r_[i, i], c.start + np.r_[b, b - 1])), (len(b), dim)), sd["step"]))
+            B.append(Block("step", c, sp.csr_matrix((np.r_[v, -v], (np.r_[i, i], c.start + np.r_[b, b - 1])), (len(b), dim)), sd["step"],
+                           prior=PRIOR["step"], move=self._move(c, a, new, False)))
         if "pc" in self.at:
             plain("pc")
         return B
+
+    @staticmethod
+    def _move(c, a, new, first):
+        """Scaling every first level shifts a player's whole path. Scaling every step stretches the path from its start."""
+        at = up(a[np.cumsum(new) - 1] + c.start)
+
+        def move(u):
+            out = XP.zeros_like(u)
+            out[c] = u[at] if first else u[c] - u[at]
+            return out
+        return move
 
     def columns(self, r, status, extra=None):
         """Sparse design matrix for rows r. For held-out rows, `extra` collects the variance of unseen parts."""
@@ -372,7 +386,19 @@ class Human:
         return self.m["first" if "first" in names else "player"].sd**2
 
     # --- results
-    def fit(self, rng, learn=True, **kw):
+    def fit(self, rng, learn=True, exact=True, burn=400, keep=1200, start=True):
+        """Exact posterior sampling (decision D17), from a quick approximate start. exact=False stops at the quick fit."""
+        if exact:
+            if learn and start:
+                self.fit(rng, exact=False)
+            self.m.sample(rng, burn, keep, learn=learn, start=False)
+            self.converged = max(self.m.rhat.values()) < 1.1
+            return self
+        self.quick(rng, learn)
+        self.converged = not learn or self.m.converged
+        return self
+
+    def quick(self, rng, learn, **kw):
         self.m.learn(rng, probes=100 if self.form.matchups and self.form.chars else 20, **kw) if learn else self.m.mode()
         return self
 
@@ -381,7 +407,7 @@ class Human:
         return {b.name: b.sd for b in self.m.blocks if b.learn}
 
     def predict(self, test, end, rng, draws=50):
-        """Chance that p wins, for held-out games. Uncertainty is averaged over with the probit approximation."""
+        """Chance that p wins, for held-out games, averaged over draws. Unseen parts are averaged by the probit approximation."""
         r = rows(self.d, test)
         extra = np.zeros(len(r.p))
         if self.form.comfort:
@@ -390,9 +416,10 @@ class Human:
         else:
             status = None
         X = self.columns(r, status, extra)
-        v = (X @ self.m.draws(draws, rng)).var(1) + extra
         r.eta = X @ self.m.u
-        r.prob = expit(r.eta / np.sqrt(1 + np.pi * v / 8))
+        dev, r.prob = self.m.draws(draws, rng), np.zeros(len(r.p))
+        for i in range(draws):
+            r.prob += expit((r.eta + X @ dev[:, i]) / np.sqrt(1 + np.pi * extra / 8)) / draws
         r.unseen = ~self.keep[r.p] | ~self.keep[r.q]
         if status:
             r.off = (status[0][1] + status[1][1]) > 0

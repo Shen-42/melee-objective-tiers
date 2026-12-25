@@ -75,3 +75,16 @@ Found on July to December 2023, before any character estimate was read. Two caus
 - **Unseen players are treated as average.** A player with 100 or more games was forecast to win 53% of games against a newcomer and won 73%.
 The model form is unchanged. The one allowed revision is for the simulated worlds. Both faults go in the findings, and they weigh most on the viability simulation, which forecasts events.
 Wrong winner labels were ruled out as a cause: game and set winners agree in every quarter, and no tournament has a slope near zero.
+
+## D17. First run of the simulated worlds, and the one revision
+**First run** (`out/worlds_first.csv`). Failed: small A (coverage 0.848, needs 0.90; rank correlation 0.82, needs 0.90), small G (coverage 0.844, needs 0.85), large D on all games (one character's bias was 2.3 standard deviations, limit 2; game-1 data passed). These stay published.
+
+**A label corrected.** The frozen file first marked large B as failed because the code also compared its bias with H1's. Section 9 gives large worlds one test only, bias under two standard deviations, and B's was 1.52. The numbers are unchanged; only that label is. The correction favours the model, so it is stated here. By the H1 comparison large B would have failed (mean absolute bias 0.022 against 0.017, from three repeats).
+
+**Cause.** My first explanation was that the approximation shrinks the player spread. That was wrong: exact sampling learns about the same spread (1.2 against a true 1.9 in the small worlds). Players mostly meet others near their own level, and the model assumes skills are independent, so part of the spread cannot be seen. What the approximation does get wrong is treating the learned spreads as known. With 26 characters they are not.
+
+**The revision.** The same model, priors on the spreads added (half-Normal, scales in `mot/human.py`), and exact posterior sampling (Polya-Gamma data augmentation) in place of the approximation. The design had rejected full sampling as too slow; on the graphics card a full fit takes minutes. It was developed on separate trial seeds, where mean coverage rose from 0.87 to 0.96 in A (10 worlds), 0.82 to 0.90 in G (5) and 0.80 to 0.88 in D (4).
+
+**What it will not fix.** Rank correlation in small world A stayed near 0.85 in the trials. An oracle that knows every true spread and keeps every player reaches 0.905 (`checks/oracle_world_a.py`). Keeping players with fewer than 20 games would raise it to about 0.89, but lowers coverage, so the 20-game rule stays. If A fails again, the rule in section 10 applies: no tier breaks, and the README says that "A is above B" claims are not supported.
+
+The second run uses new seeds, once, with every world. Steps H1 to H6 are then rerun with exact sampling under the same rule for keeping H2 and H6.

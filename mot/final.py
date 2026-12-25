@@ -116,11 +116,10 @@ def fit_final(d, R, rng, cut=None, name="final"):
     if f.exists():
         z = pickle.loads(f.read_bytes())
         h = Human(d, m, Form(**chosen(), sds=z["sds"]), R)
-        h.m.u = z["u"].copy()
-        h.m.mode()
+        h.m.u, h.m.D, h.m.F, h.converged = z["u"].copy(), z["D"], z["F"], z["converged"]
         return h
     h = Human(d, m, form, R).fit(rng)
-    f.write_bytes(pickle.dumps(dict(sds=h.sds, u=h.m.u, converged=h.m.converged)))
+    f.write_bytes(pickle.dumps(dict(sds=h.sds, u=h.m.u, D=h.m.D, F=h.m.F, converged=h.converged, rhat=h.m.rhat)))
     return h
 
 
@@ -143,16 +142,16 @@ def main():
     h = fit_final(d, R, rng)
     m, k, mode, W = h.m, h.dense, h.m.u.copy(), h.m.w.copy()
     say("final fit", {a: round(b, 3) for a, b in h.sds.items()})
-    once("draws", lambda: dict(at=h.at, u=mode[:k], draws=m.draws(DRAWS, rng, tol=1e-6)[:k], sds=h.sds, rows=len(h.r.k),
+    once("draws", lambda: dict(at=h.at, u=mode[:k], draws=m.D[:, ::m.D.shape[1] // DRAWS] - mode[:k, None], converged=h.converged, sds=h.sds, rows=len(h.r.k),
                                players=len(h.players), dropped=h.dropped, games=int(h.r.n.sum()), levels=levels(d, R)))
 
     def refit(w=None, sds=None):
-        m.u, m.w = mode.copy(), W if w is None else w
+        m.u, m.w = mode.copy(), W if w is None else w   # start from the final answer; spreads are held
         old = {b.name: b.sd for b in m.blocks}
         for b in m.blocks:
             b.sd = (sds or {}).get(b.name, b.sd)
         try:
-            m.mode()
+            m.sample(rng, burn=60, keep=240, learn=False, start=False)
             return m.u[:k].copy()
         finally:
             for b in m.blocks:
@@ -180,7 +179,7 @@ def main():
 
     def other(form, mask=every, learn=False):
         x = Human(d, mask, form, R, hist=h.hist if form.comfort else None)
-        x.fit(np.random.default_rng(seed("other")), learn=learn)
+        x.fit(np.random.default_rng(seed("other")), learn=learn, **({} if learn else dict(burn=300, keep=600)))
         return dict(u=x.m.u[:x.dense].copy(), at=x.at)
     c = chosen()
     once("check V1 player fixed effects", lambda: other(Form(**{**c, "walk": False}, fixed_players=True, sds=held)))

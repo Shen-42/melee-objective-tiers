@@ -86,8 +86,8 @@ def test_swapping_sides_gives_the_same_fit(d):
     s.p, s.q, s.y = s.q, s.p, 1 - s.y
     R2 = human.Ratings(e, data.half(cut))
     f = human.H6
-    a = human.Human(d, train, f, R).fit(None, learn=False)
-    b = human.Human(e, train, f, R2).fit(None, learn=False)
+    a = human.Human(d, train, f, R).fit(None, learn=False, exact=False)
+    b = human.Human(e, train, f, R2).fit(None, learn=False, exact=False)
     assert np.abs(a.m.u - b.m.u).max() < 1e-4
     test = d.tday[d.games.t] >= cut
     ra, rb = a.predict(test, cut, np.random.default_rng(0)), b.predict(test, cut, np.random.default_rng(0))
