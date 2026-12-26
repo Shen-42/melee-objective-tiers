@@ -30,7 +30,7 @@ The letters only group nearby characters and don't mean the same thing on each l
 
 **Falco** is 15th in results, 3rd with experts and 4th in AI play. Results ranks are uncertain, so each one comes with a likely range. Falco's goes no higher than 11th, still well below the other two lists. One possible reason is that experts judge what a character can do in the best hands, while results show what it wins at the skill people reach. Another is popularity. Falco is one of the most played characters, and both experts and AI tend to rate popular characters highly. Neither is proven.
 
-**Zelda** is 4th in results, 23rd with experts and 21st in AI play. This is the biggest gap of all, but Zelda's 4th place shouldn't be trusted. Few people play Zelda at a high level. The method learns the most from people who play Zelda and someone else, and one player supplies 29% of those games. The likely range is anywhere from 1st to 14th.
+**Zelda** is 4th in results, 23rd with experts and 21st in AI play. This is the biggest gap of all, but Zelda's 4th place shouldn't be trusted. Few people play Zelda at a high level. The method learns the most from people who play both Zelda and another character, and one player supplies 29% of the games from that group. The likely range is anywhere from 1st to 14th.
 
 **Sheik** is 6th in results, 5th with experts and 2nd in AI play. Here the lists nearly agree. That makes a high rank easier to believe, though the AI learned from human games and is not a fully separate opinion.
 
