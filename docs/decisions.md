@@ -191,3 +191,21 @@ Faynt Arena and Faynt Expert come from the same project, so they are averaged fi
 With equal weight for all three agents no character moves by more than one place. Both orders are in `out/ai_combined_ranks.csv`.
 
 To undo: delete `mot/ai_combined.py` and `out/ai_combined_ranks.csv`.
+
+## D32. Rulings made while collecting the expert lists
+Each was made from what the source says, before any panel average was computed.
+
+- **S2J, February 2021: left out.** The list ranks characters for online rollback play, and S2J says the offline order differs. It answers another question.
+- **OG Kid, April 2025: left out.** The list was made together with the host of the video, and OG Kid says at the end that a list of their own will follow.
+- **Mew2King, 2026: used, with ties.** The tier labels say where the order is not meant ("no order", "can be in ANY order"). Those characters share the average place. The list also shows a combined Sheik and Zelda icon beside the separate ones; its label leaves no place for it, so it is ignored.
+- **lloD, November 2026: used.** The post calls it a rough draft, calculated from lloD's own matchup chart. It is complete and lloD published it as their list. Spark's is a "current stance" and is used for the same reason.
+- **Nicki, November 2026: left out.** A tool turns Nicki's matchup scores into two orders that disagree (Sheik is 8th in one and 11th in the other), and Nicki names neither as the list.
+- **Tafokints, 2023: left out.** The list ranks the chance to win a super major, and the video does not say whose list it is.
+- **Hax$, 2023: left out.** It has 25 entries. Zelda has no separate place.
+- **HugS, April 2021: used, from 8:23 in the video.** The board at the end of the same video is a prediction of a community vote and is not used.
+- **Kuro and Gooms: left out.** Neither appears in a world top 100.
+- **Order inside tiers.** Most ballots print a number on every character. moky and Leffen say in the video that they are ordering them. Wizzrobe, RapMonster and HugS do not say, so characters in the same tier share a place.
+
+The search covered the 271 names in the world rankings from 2018 to 2026, plus a few older ones. "No list found" means that a search on YouTube, and on Twitch where the channel was known, found none. A list posted only on X, Reddit or Discord would be missed.
+
+**Result: 24 voters, not 50.** Each list was read twice, separately, from the image. The two readings agreed on every place.
