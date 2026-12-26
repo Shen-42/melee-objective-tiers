@@ -23,4 +23,5 @@ def test_every_character_once_and_in_the_right_group():
     for q in g[CLOSE]:
         assert max(q[1:]) - min(q[1:]) <= 4
     for _, r, x, y in g[OTHER]:
+        assert min(abs(r - x), abs(r - y), abs(x - y)) <= 4      # the chart's note says two of the lists are close
         assert max(r, x, y) - min(r, x, y) > 4 and not (r - x >= 5 and r - y >= 5) and not (x - r >= 5 and y - r >= 5)

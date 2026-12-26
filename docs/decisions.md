@@ -233,7 +233,7 @@ The characters are in four groups, computed from the ranks by `groups` in `mot/r
 - **Rated higher than their results:** experts and AI both put the character 5 or more places higher.
 - **Rated lower than their results:** both put the character 5 or more places lower.
 - **All three lists are close:** the three ranks are within 4 places of each other.
-- **Everyone else.**
+- **Everyone else:** in the current data, two of the lists are within 4 places of each other and the third is not. The chart says so, and a test checks it.
 
 The cutoffs of 5 and 4 places are only for display. They are not a test, and nothing in the findings depends on them. "Rated higher than their results" does not mean overrated, because the data do not show which list is right.
 

@@ -12,7 +12,7 @@ WIDTH, MARGIN, SHARP = 830, 24, 2                # SHARP: image pixels per canva
 PAPER, PANEL, GRID, LINE = "#222222", "#2c2c2c", "#3b3b3b", "#8c8c8c"
 INK, SOFT = "#f2f2f2", "#bdbdbd"
 HUMAN, EXPERT, AI = "#4a94ea", "#dd8730", "#2fb48c"
-BAND = (("#e2b23e", "#222222"), ("#566a7d", "#f2f2f2"), ("#434b55", "#f2f2f2"))   # fill and text for ranks 1-8, 9-17 and 18-26, light to dark
+BAND = (("#e2b23e", "#222222"), ("#5d7893", "#ffffff"), ("#474d55", "#f2f2f2"))   # fill and text for ranks 1-8, 9-17 and 18-26, light to dark
 MARK = {HUMAN: "o", EXPERT: "s", AI: "D"}        # each source also has its own shape
 TITLE, SUB, BODY, SMALL = 23, 15, 15, 14         # text sizes in canvas pixels
 

@@ -221,7 +221,7 @@ def compared(r, e, a):
     firm = r.set_index("character").firm_rank
     g = groups([(c, int(h), int(x[c]), int(y[c])) for c, h in zip(r.character, r["rank"])])
     assert {"Falco", "Fox", "Captain Falcon"} <= {q[0] for q in g[HIGHER]} and {"Luigi", "Mr. Game & Watch"} <= {q[0] for q in g[LOWER]}
-    notes = {HIGHER: f"Experts and AI both {FAR}+ places higher", LOWER: f"Experts and AI both {FAR}+ places lower", CLOSE: f"Within {NEAR} places of each other", OTHER: "Experts and AI don't both clash with results"}
+    notes = {HIGHER: f"Experts and AI both {FAR}+ places higher", LOWER: f"Experts and AI both {FAR}+ places lower", CLOSE: f"Within {NEAR} places of each other", OTHER: "Two of the lists are close, but not all three"}
     wide, gap, step, head = 383, 16, 35, 98
     tall = lambda *k: head + max(len(g[q]) for q in k) * step + 6
     top, first, second = 142, tall(HIGHER, LOWER), tall(CLOSE, OTHER)
