@@ -30,7 +30,11 @@ def strengths(agent):
     ties = g.winner.isna() | (g.winner == 0)
     y = np.where(ties, .5, (g.winner == 1) * 1.0)
     K, G = selfplay.counts(g.p1.map(IDX), g.p2.map(IDX), g.stage.map({s: i for i, s in enumerate(STAGES)}), y)
-    z, info = selfplay.fit(K, G, seed=seed(f"ai {agent}") % 2**32)
+    for draws in (1200, 3600, 10800):   # longer chains until R-hat is under 1.01
+        z, info = selfplay.fit(K, G, draws=draws, seed=seed(f"ai {agent}") % 2**32)
+        print(agent, len(g), "games,", draws, "draws, R-hat", round(info["rhat"], 4), flush=True)
+        if info["rhat"] < 1.01:
+            break
     x = z[:, :, selfplay.iT].reshape(-1, N)
     x = x - x.mean(1, keepdims=True)
     out = dict(mean=x.mean(0), cov=np.cov(x.T), rhat=info["rhat"], games=len(g))
@@ -147,6 +151,13 @@ def world_e(cov, repeats=20, which="first"):
     return t
 
 
+def first_world_e(cov):
+    f = CACHE / "world_e_first.csv"   # kept in the cache, so a rebuild with an empty cache runs it again
+    if not f.exists():
+        world_e(cov).to_csv(f, index=False)
+    return pd.read_csv(f)
+
+
 def human():
     """Centred offline strengths from the final model, with the larger of posterior and bootstrap spread, times the factor."""
     from .claims import factor
@@ -165,8 +176,7 @@ def main():
     """Prints errors only (design section 5.3). `python -m mot.ai agents` lists the ranks, after the decision is committed."""
     agents = {a: strengths(a) for a in FILES if (DATA / FILES[a]).exists()}
     mean, cov = human()
-    f = OUT / "world_e_first.csv"
-    e = pd.read_csv(f) if f.exists() else world_e(cov)
+    e = first_world_e(cov)
     sw = pd.read_csv(OUT / "switchers.csv").set_index("character").loc[CHARS]
     t, h7 = useful(mean, cov, agents, np.flatnonzero(sw.identified.to_numpy()))
     x, rhat = combine(mean, cov, agents, "final")

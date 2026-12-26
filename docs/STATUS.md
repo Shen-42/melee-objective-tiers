@@ -2,7 +2,7 @@
 
 **Resume command:** `cd ~/melee-objective-tiers && claude --continue` and say "Read docs/STATUS.md and carry on".
 
-Last updated: 2026-12-25 18:20
+Last updated: 2026-12-25 20:00
 
 **Games:** playing as the user service `melee-objective` (`make games-status`, `games-stop`, `games-start`). Set E (Faynt Expert, 5,160 games) is first and takes about 27 hours. Set S (slippi-ai) then plays until 48 hours are used. Both survive a closed session, but not a shutdown: after one, run `make games-start`.
 
@@ -24,6 +24,7 @@ Last updated: 2026-12-25 18:20
   - [x] Final fit, 34 veto and other refits, 50 bootstrap refits (cached in `~/melee-local/mot-cache/final`)
   - [x] Backtests: all three failed. Viability check: did not beat usage shares (decision D22)
   - [x] Clean clone, empty cache: `make human` finished and every pass and fail matched. `make rest` still has to be run there once the games are in (clone and cache are in the session scratchpad and may be gone; if so, repeat `make human` with `MOT_CACHE` set to an empty folder, about 10 hours)
+  - [x] Set E finished and exported (5,160 games). World E passed (decision D24). Set S is playing until the 48-hour limit, about 18:00 on 2026-12-26
   - [ ] When Set E and Set S are done: `make games-export`, then `python -m mot.ai` (prints errors only), **commit that decision**, then `python -m mot.ai agents`, `python -m mot.claims` (add `ai` only if `out/ai.json` says `used: true`), `python -m mot.viability`, `make report`
 - [ ] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
 - [ ] Final ranking committed and pushed, then the sealed 14th list opened

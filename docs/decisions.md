@@ -127,3 +127,8 @@ Choices the design leaves open, made before any character estimate was read:
 
 ## D23. Rebuilding the first worlds
 After the revision, a rebuild would have used exact sampling for the first run of the worlds and for the player skills that all worlds start from. Both were made with the quick fit. The code now uses it there again. Three of the first small worlds, rebuilt with an empty cache, match the originals to rounding error. No result changed.
+
+## D24. AI: world E and the Expert fit
+- World E passed: the combined 95% intervals covered the truth 93.5% of the time (mark 90%) with three simulated agents whose bias has a standard deviation of 0.5. So a failure of world E does not rule AI out. H7 decides, once Set S is complete.
+- The Expert set is complete: 5,160 games, 30 for each of 172 matchups, none invalid.
+- The first fit of the Expert games had an R-hat of 1.020. The chains now get longer until it is under 1.01, for every agent. No AI ranking was seen.
