@@ -46,6 +46,8 @@ rest:
 	$(PY) -m checks.first_game_labels
 	$(PY) -m checks.codsi
 	$(PY) -m mot.viability
+	$(PY) -m mot.ai_combined
+	$(PY) -m mot.expert_panel
 	$(MAKE) report
 
 report:

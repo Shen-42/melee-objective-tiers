@@ -30,6 +30,7 @@ Last updated: 2026-12-26 15:35
 - [x] Final ranking pushed (`367f6ac`). The 14th list was then searched for and not found, so that test was not run (decision D27)
 - [x] **Phase 5: publish**: every output rebuilt in a clean clone from an empty cache (decisions D23, D28, D29), history checked, repo private
 - [x] Final goldfish: 19 findings, no bug that changes the ranking; all handled (decision D28)
+- [x] **Chart redesign, 2026-12-26** (branch `chart-redesign`, decisions D30 to D33): an expert panel of 24 players, three tier lists, four redrawn charts, a new README and `out/README.md`. Tier letters are now drawn; the finding that they are not supported stands. Two ranked players' lists could not be opened (`docs/research_notes/expert_panel_blocked.md`)
 
 ## Rules a new session must keep
 - Character estimates stay unread until the AI decision (H7) is committed. Dry runs write to a scratch folder with `MOT_OUT`.

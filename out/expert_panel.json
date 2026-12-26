@@ -1,0 +1,33 @@
+{
+ "voters": 24,
+ "voters_2025_26": 21,
+ "voters_top_50": 22,
+ "dropped_at_each_end": 1,
+ "first_year": 2021,
+ "last_year": 2026,
+ "unordered_lists": 3,
+ "partly_ordered_lists": 1,
+ "mean_gap_between_two_experts": 1.7789855072463767,
+ "own_main_against_other_voters": {
+  "places": -1.971467391304348,
+  "low": -3.203544969497103,
+  "high": -0.7393898131115926
+ },
+ "rank_correlation": {
+  "human_results": 0.6492307692307692,
+  "human_results_top8": 0.5835897435897436,
+  "six_experts": 0.9965811965811966,
+  "official_list_13": 0.9904273504273503,
+  "popularity": 0.9275213675213674,
+  "codsi": 0.6553846153846153,
+  "ai Faynt Arena": 0.8817094017094015,
+  "ai Faynt Expert": 0.9035897435897435,
+  "ai slippi-ai": 0.9254700854700854,
+  "ai combined": 0.9199726940198621
+ },
+ "largest_move": {
+  "plain_average": 1,
+  "2025_26_lists": 2,
+  "top_50_voters": 1
+ }
+}

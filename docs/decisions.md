@@ -169,3 +169,76 @@ A reviewer who had seen none of the work compared code, outputs and claims with 
 ## D29. What the clean clone caught
 - `scripts/fetch.sh` did not download Codsi and Vetta's file, so the new side check stopped the build. Added, at a pinned version.
 - The rebuilt ranking has the same 26 ranks and strengths. Interval ends move by at most one place. One pair of 325 crosses the 95% line (Sheik over Samus, 94.96% and 95.04%). The README test now allows for that.
+
+## D30. The expert panel: rules fixed before any list was collected
+The six-expert average stays in `out/experts.csv`, because the recorded tests used it. A larger panel gets its own files. These rules were committed before any new list was read and before any average was computed.
+
+**Who counts.** A person who was ranked 1st to 100th in a published global ranking, SSBMRank or MPGR, in any year. Honorable mentions, regional ranks, online ladder ranks and a player's own claim do not count. A ranking of past years made by others, such as RetroSSBMRank, does not count by itself. People are matched by tag and main character.
+
+**Which lists count.** The person's own list, all 26 NTSC characters once, made in 2021 or later, public, with a link. One vote per person: the newest complete list. Community votes, site rankings and AI-written lists do not count. A partial list is left out and nothing is filled in. In a list with tiers but no order inside them, tied characters share the average of the places they cover, and the list is marked as unordered. If the source does not say whether the order inside a tier is meant, the list is marked as ordered only when the author, the article or the tool's printed numbers say so.
+
+**How they are combined.** Everyone has equal weight. For each character the k highest and k lowest places are dropped and the rest are averaged, where k is 5% of the number of voters, rounded to the nearest whole vote, with halves rounded up. The 13th official list also dropped 5% at each end. Under ten voters k is 0. Characters are ordered by this average. Equal averages share a rank.
+
+**What is reported beside it.** The ranks from a plain average, from 2025-26 lists only, and from people whose best global rank is 1 to 50. The spread between experts for each character, and how many voters main it.
+
+**Fewer than 50.** Fifty is a target. If the sources run out first, the real number is used everywhere.
+
+To undo: delete `mot/expert_panel.py`, the `expert_panel` files in `data/` and `out/`, and point the charts back at `out/experts.csv`.
+
+## D31. One AI order from three agents
+Faynt Arena and Faynt Expert come from the same project, so they are averaged first. That average and slippi-ai then count equally. A plain average of the three would give the related pair two thirds of the weight. Arena trained on Fox alone, so its Fox result is left out; the other 25 characters keep the ranks they have in `out/ai_ranks.csv`. Ties are broken by slippi-ai's rank.
+
+With equal weight for all three agents no character moves by more than one place. Both orders are in `out/ai_combined_ranks.csv`.
+
+To undo: delete `mot/ai_combined.py` and `out/ai_combined_ranks.csv`.
+
+## D32. Rulings made while collecting the expert lists
+Each was made from what the source says, before any panel average was computed.
+
+- **S2J, February 2021: left out.** The list ranks characters for online rollback play, and S2J says the offline order differs. It answers another question.
+- **OG Kid, April 2025: left out.** The list was made together with the host of the video, and OG Kid says at the end that a list of their own will follow.
+- **Mew2King, 2026: used, with ties.** The tier labels say where the order is not meant ("no order", "can be in ANY order"). Those characters share the average place. The list also shows a combined Sheik and Zelda icon beside the separate ones; its label leaves no place for it, so it is ignored.
+- **lloD, November 2026: used.** The post calls it a rough draft, calculated from lloD's own matchup chart. It is complete and lloD published it as their list. Spark's is a "current stance" and is used for the same reason.
+- **Nicki, November 2026: left out.** A tool turns Nicki's matchup scores into two orders that disagree (Sheik is 8th in one and 11th in the other), and Nicki names neither as the list.
+- **Tafokints, 2023: left out.** The list ranks the chance to win a super major, and the video does not say whose list it is.
+- **Hax$, 2023: left out.** It has 25 entries. Zelda has no separate place.
+- **HugS, April 2021: used, from 8:23 in the video.** The board at the end of the same video is a prediction of a community vote and is not used.
+- **Kuro and Gooms: left out.** Neither appears in a world top 100.
+- **Order inside tiers.** Most ballots print a number on every character. moky and Leffen say in the video that they are ordering them. Wizzrobe, RapMonster and HugS do not say, so characters in the same tier share a place.
+
+The search covered the 271 names in the world rankings from 2018 to 2026, plus a few older ones. "No list found" means that a search on YouTube, and on Twitch where the channel was known, found none. A list posted only on X, Reddit or Discord would be missed.
+
+**Result: 24 voters, not 50.** Each list was read twice, separately, from the image. The two readings agreed on every place.
+
+**A later audit.** A separate automated reader read ten lists, drawn at random, from their sources before opening the data, and checked those ten players' world rankings. All 260 places and all 20 ranks were right. For moky, five places were settled from later frames after seeing the data, because the cited time showed the list before its last change. Two links opened at the wrong moment of the video (aMSa and moky) and one a second early (Spark). The times are corrected. The frame at the cited time was then compared with the data for these three and the other 14 lists, and all matched.
+
+Three dates are not proven by the source: Aklo, Fiction and lloD. Their posts are shown without a date in a video of 4 December 2026, so the lists are no later than that. This changes no rank, since all three count as 2025-26 either way.
+
+## D33. Three tier lists and four redrawn charts
+**The tier lists now show tier letters.** Before this, no image drew tiers, because the tiers failed the project's own tests. The finding stands: `tiers_supported` is false in `out/claims.json`. The letters on the human list are the grouping that the tier rule would have given. The caption under the image says that it failed and does not show that one character is better than another. The six characters without enough evidence stand in a `?` group at the end and keep their own ranks.
+
+The expert and AI lists have eight tiers, cut where the squared distance to each tier's average place is smallest (exact one-dimensional k-means). Eight is the number of colors in the target image. It is a way to draw the averages, not a finding. The three lists are never combined.
+
+**Same look everywhere.** `mot/style.py` holds one font, one set of text sizes, one background and one color and marker shape each for human results, experts and AI. Dark and light versions were compared beside the tier lists on both GitHub themes. Dark was chosen: it matches the tier lists, and a white chart glares on a dark page.
+
+**Changes of form.** `rank_intervals.png` has one bar per character in place of two overlaid ranges; the range over checks is in the findings table. `matchups.png` prints only the matchups that the lower-ranked character wins, in place of 650 numbers. `tier_history.png` shows the nine characters that experts and this project place seven or more places apart large, and the other 17 small, in place of 26 equal panels. `ai_human_expert.png` is one set of linked columns in place of three dot plots, one per agent.
+
+To undo: `git revert` the commit. `mot/report.py` only draws; no CSV or JSON depends on it.
+
+## D34. One chart that compares the three lists
+`out/tierlists_compared.png` shows each character's rank in human results, with experts and in AI play as three numbered boxes. It is written for a player who knows no statistics, so it has no axis, intervals or averages. Uncertainty by character is in `out/rank_intervals.png`, and this chart says in one line that results ranks are estimates.
+
+The characters are in four groups, computed from the ranks by `groups` in `mot/report.py`:
+
+- **Rated higher than their results:** experts and AI both put the character 5 or more places higher.
+- **Rated lower than their results:** both put the character 5 or more places lower.
+- **All three lists are close:** the three ranks are within 4 places of each other.
+- **Everyone else:** in the current data, two of the lists are within 4 places of each other and the third is not. The chart says so, and a test checks it.
+
+The cutoffs of 5 and 4 places are only for display. They are not a test, and nothing in the findings depends on them. "Rated higher than their results" does not mean overrated, because the data do not show which list is right.
+
+The box colors split ranks into 1-8, 9-17 and 18-26 and go from light to dark, so they also work in grayscale. A results rank without enough evidence is an outlined box with a "?".
+
+An earlier version measured each list's distance from the human rank on an axis, with intervals. It took too much explaining and was replaced. `ai_human_expert.png` is in section 8 of the findings.
+
+To undo: remove `groups` and `compared` from `mot/report.py`, `tests/test_compared.py` and the image, and put `ai_human_expert.png` back in the README.
