@@ -28,7 +28,7 @@ All three put Sheik in the top six and Bowser in the bottom two. They differ mos
 
 ## Why this exists
 
-Tier lists are votes. A vote can't separate a strong character from one that strong players happen to pick. Someone who plays two characters gives a fairer test, because the player stays the same.
+Tier lists are votes. A vote can't separate a strong character from one that strong players happen to pick.
 
 ## What you can see
 
@@ -37,11 +37,15 @@ Tier lists are votes. A vote can't separate a strong character from one that str
 - **How opinion has changed.** [Every official list from 2002 to 2021](out/tier_history.png), with the 24 experts and this project beside it.
 - **Where the three lists disagree.** [AI play agrees with experts more than with human results](out/tierlists_compared.png). The AIs learned from human games, so this does not prove the experts right.
 
-## How it works
+## How the research was done
 
-A statistical model gives every player a skill and every character a strength. It allows for matchups, for playing online, and for being less practiced on a second character. 88% of the games were online, so the offline estimates lean on online play. The rules were written down before the results were seen.
+**Human play.** The games come from a public database of tournament sets played since 2015. 88% of the games were online, so the offline estimates lean on online play. A win can come from the player or the character, so the model compares people with themselves. A made-up example: Sam wins 60% of games with Fox and 50% with Roy against equal opponents. Sam is the same person in both, so the gap says something about the characters. The model also allows for Sam having practiced Fox more.
 
-The full story is in the [findings](docs/findings.md) and the [design](docs/designs/design.md).
+**Experts.** Anyone who had been in a published world top 100 qualified. The target was 50 players. A search for 271 ranked players by name found 24 with a complete, readable list from 2021 or later. Every list was read twice and the readings compared. For each character, the highest and lowest placements were dropped and the rest averaged.
+
+**AI play.** Three programs, Faynt Arena, Faynt Expert and slippi-ai, each played against themselves with every character, for 21,102 games in all. A program can be better with some characters than others, so a high rank may mean a strong character or one the AI happens to play well.
+
+**Checks.** The rules were fixed before the results were seen. The model was tested on made-up data with known answers, and the ranking was checked 48 times under different data or assumptions. It did not pass every test, as the next section shows. Details are in the [findings](docs/findings.md) and the [design](docs/designs/design.md).
 
 ## What failed
 
