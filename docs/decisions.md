@@ -226,12 +226,19 @@ The expert and AI lists have eight tiers, cut where the squared distance to each
 To undo: `git revert` the commit. `mot/report.py` only draws; no CSV or JSON depends on it.
 
 ## D34. One chart that compares the three lists
-`out/tierlists_compared.png` has one row per character. The row starts at the character's rank in human results, a straight blue line, and shows how many places higher or lower experts and AI put them. The exact ranks stand at the right.
+`out/tierlists_compared.png` shows each character's rank in human results, with experts and in AI play as three numbered boxes. It is written for a player who knows no statistics, so it has no axis, intervals or averages. Uncertainty by character is in `out/rank_intervals.png`, and this chart says in one line that results ranks are estimates.
 
-Two forms were built and compared at 830 px. The first had ranks 1 to 26 across and the human rank as a diagonal. The second, used here, measures from the human rank. It was kept because the largest clashes sort to the top and bottom, distance from a straight line is easier to judge than distance from a diagonal, and there is room for the ranks. The cost is that a mark's position no longer gives the rank itself, so the ranks are printed.
+The characters are in four groups, computed from the ranks by `groups` in `mot/report.py`:
 
-The pale bar shows each human rank's 95% interval. When experts and AI are at most one place apart, the diamond drops below the portrait so that it stays visible.
+- **Rated higher than their results:** experts and AI both put the character 5 or more places higher.
+- **Rated lower than their results:** both put the character 5 or more places lower.
+- **All three lists are close:** the three ranks are within 4 places of each other.
+- **Everyone else.**
 
-The idea of a shared zero line comes from "How Americans have shifted" (New York Times), found via dataviz-inspiration.com. The chart replaces `ai_human_expert.png` in the README, and that chart moves to section 8 of the findings.
+The cutoffs of 5 and 4 places are only for display. They are not a test, and nothing in the findings depends on them. "Rated higher than their results" does not mean overrated, because the data do not show which list is right.
 
-To undo: remove `compared` from `mot/report.py` and the image, and put `ai_human_expert.png` back in the README.
+The box colors split ranks into 1-8, 9-17 and 18-26 and go from light to dark, so they also work in grayscale. A results rank without enough evidence is an outlined box with a "?".
+
+An earlier version measured each list's distance from the human rank on an axis, with intervals. It took too much explaining and was replaced. `ai_human_expert.png` is in section 8 of the findings.
+
+To undo: remove `groups` and `compared` from `mot/report.py`, `tests/test_compared.py` and the image, and put `ai_human_expert.png` back in the README.

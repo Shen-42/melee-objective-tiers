@@ -230,7 +230,7 @@ The three agents played 21,102 games in all. Averaged into one order (decision D
 
 ![Each character's rank in AI play, with experts and in human results](../out/ai_human_expert.png)
 
-The same comparison, measured from each character's human rank, is in [tierlists_compared.png](../out/tierlists_compared.png).
+A simpler view of the same ranks, sorted by where the lists clash, is in [tierlists_compared.png](../out/tierlists_compared.png).
 
 The last column asks whether agents do better with popular characters than human results explain. It is the effect of one unit of log popularity on an agent's strength with a character, and all three values are above zero.
 

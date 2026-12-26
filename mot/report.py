@@ -8,10 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import FancyBboxPatch
 
 from . import tierlist
 from .common import CHARS, DATA, OUT
-from .style import (AI, BODY, EXPERT, GRID, HUMAN, INK, LINE, MARGIN, PANEL, PAPER, SMALL, SOFT, WIDTH, canvas, dot, face, header, save, text)
+from .style import (AI, BAND, BODY, EXPERT, GRID, HUMAN, INK, LINE, MARGIN, PANEL, PAPER, SMALL, SOFT, WIDTH, canvas, dot, face, header, save, text)
 
 LETTERS = ["S", "A", "B+", "B-", "C+", "C-", "D", "F"]
 
@@ -199,71 +200,64 @@ def three_views(r, e, a, p):
     save(fig, "ai_human_expert.png")
 
 
+HIGHER, LOWER, CLOSE, OTHER = "Rated higher than their results", "Rated lower than their results", "All three lists are close", "Everyone else"
+FAR, NEAR = 5, 4                                 # places; cutoffs for sorting the chart into groups, not a test of anything
+
+
+def groups(ranks):
+    """{group: [(character, results, experts, AI)]} from (character, results, experts, AI) ranks. The biggest clashes come first, otherwise the best average rank."""
+    out = {HIGHER: [], LOWER: [], CLOSE: [], OTHER: []}
+    for q in ranks:
+        _, h, e, a = q
+        out[HIGHER if h - max(e, a) >= FAR else LOWER if min(e, a) - h >= FAR else CLOSE if max(q[1:]) - min(q[1:]) <= NEAR else OTHER].append(q)
+    for k, v in out.items():
+        v.sort(key=(lambda q: -abs(q[2] + q[3] - 2 * q[1])) if k in (HIGHER, LOWER) else (lambda q: sum(q[1:])))
+    return out
+
+
 def compared(r, e, a):
-    """Where do human results, experts and AI play agree, and where do they clash?"""
-    s = r[["character", "rank", "rank_low", "rank_high", "firm_rank"]].rename(columns={"rank": "human"})
-    s["expert"], s["ai"] = (s.character.map(t.set_index("character")[k]).astype(int) for t, k in ((e, "expert_rank"), (a, "ai_rank")))
-    s["gap"] = s.expert - s.human
-    s = s.assign(ai_gap=s.ai - s.human).sort_values(["gap", "ai_gap"]).reset_index(drop=True)
-    apart = lambda x, y: (s[x] - s[y]).abs().mean()
-    first, last = s.iloc[0], s.iloc[-1]
-    assert (first.character, last.character) == ("Falco", "Zelda") and ((s.expert - s.ai).abs() <= 3).mean() > .7
-    assert s.ai_gap.idxmin() == 0 and s.ai_gap.idxmax() == len(s) - 1
-    top, step, far = 288, 30, 8
-    fig, ax = canvas(top + 26 * step + 102)
-    header(ax, ["Experts and AI mostly agree with each other.", "Both clash with human results on Falco and Zelda."],
-           ["The blue line is each character's rank in human results. Rows run from rated higher by experts to rated lower.", f"On average, experts are {apart('expert', 'human'):.1f} places from that line, AI {apart('ai', 'human'):.1f}, and the two are {apart('expert', 'ai'):.1f} from each other."])
-    X = lambda k: 364 + k * 15.6
+    """Where do results, experts and AI play agree, and where do they clash?"""
+    x, y = e.set_index("character").expert_rank.astype(int), a.set_index("character").ai_rank
+    firm = r.set_index("character").firm_rank
+    g = groups([(c, int(h), int(x[c]), int(y[c])) for c, h in zip(r.character, r["rank"])])
+    assert {"Falco", "Fox", "Captain Falcon"} <= {q[0] for q in g[HIGHER]} and {"Luigi", "Mr. Game & Watch"} <= {q[0] for q in g[LOWER]}
+    notes = {HIGHER: f"Experts and AI both {FAR}+ places higher", LOWER: f"Experts and AI both {FAR}+ places lower", CLOSE: f"Within {NEAR} places of each other", OTHER: "Experts and AI don't both clash with results"}
+    wide, gap, step, head = 383, 16, 35, 98
+    tall = lambda *k: head + max(len(g[q]) for q in k) * step + 6
+    top, first, second = 142, tall(HIGHER, LOWER), tall(CLOSE, OTHER)
+    fig, ax = canvas(top + first + gap + second + 50)
+    header(ax, ["Experts and AI rate Falco, Fox and Falcon above", "their results, and Luigi and Game & Watch below."],
+           ["Ranks out of 26 from tournament results, experts' tier lists and AI playing itself. 1 is best.",
+            "All results ranks are estimates and could be off by several places."])
 
-    def expert(name_, x, y, side):
-        ax.add_patch(plt.Rectangle((x - side / 2 - 1.6, y - side / 2 - 1.6), side + 3.2, side + 3.2, color=EXPERT, lw=0, zorder=4))
-        face(ax, name_, x, y, side, zorder=5)
+    def box(x0, y0, w, h, fill=None):
+        ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=5", fc=fill or "none", ec="none" if fill else LINE, lw=0 if fill else 1.3))
 
-    # A worked example, which is also the key.
-    ax.add_patch(plt.Rectangle((MARGIN - 8, 144), WIDTH - 2 * MARGIN + 16, 62, color=PANEL, lw=0))
-    text(ax, MARGIN, 165, "Example:", SMALL, SOFT)
-    text(ax, MARGIN, 185, first.character, SMALL, bold=True)
-    dot(ax, 120, 175, HUMAN, 14)
-    expert(first.character, 350, 175, 26)
-    dot(ax, 592, 175, AI, 17)
-    for x, one, two in ((136, f"Human results: {first.human}th", "Pale bar: possible ranks"), (374, f"Experts: {first.expert}rd", f"{-first.gap} higher: left of the line"),
-                        (608, f"AI play: {first.ai}th", f"{-first.ai_gap} higher: left of the line")):
-        text(ax, x, 165, one, SMALL)
-        text(ax, x, 185, two, SMALL, SOFT)
+    def rank(xm, ym, v, sure=True, w=52, h=28):
+        fill, ink = BAND[0 if v <= 8 else 1 if v <= 17 else 2]
+        box(xm - w / 2, ym - h / 2, w, h, fill if sure else None)
+        text(ax, xm, ym + .5, str(v) if sure else f"{v}?", 17, ink if sure else SOFT, bold=sure, ha="center")
 
-    end = top + 26 * step
-    text(ax, X(0) - 12, top - 48, "places higher", SMALL, ha="right")
-    text(ax, X(0) + 12, top - 48, "places lower", SMALL)
-    for k in (-10, -5, 5, 10, 15):
-        ax.plot([X(k)] * 2, [top - 12, end], color=GRID, lw=.8, zorder=0)
-        text(ax, X(k), top - 24, str(abs(k)), SMALL, SOFT, ha="center")
-    ax.plot([X(0)] * 2, [top - 36, end], color=HUMAN, lw=2.2, zorder=1)
-    cols = (("human", HUMAN, 708, "Human"), ("expert", EXPERT, 758, "Expert"), ("ai", AI, 800, "AI"))
-    for _, c, x, t in cols:
-        dot(ax, x, top - 45, c, 12)
-        text(ax, x, top - 24, t, SMALL, SOFT, ha="center")
-    for i, x in enumerate(s.itertuples()):
-        y, loud, at = top + (i + .5) * step, abs(x.gap) >= far, lambda v: X(v - x.human)
-        band = "#272727" if i % 2 == 0 else PAPER
-        ax.add_patch(plt.Rectangle((MARGIN - 8, y - step / 2), WIDTH - 2 * MARGIN + 16, step, color=band, lw=0, zorder=-1))
-        ax.plot([at(x.rank_low), at(x.rank_high)], [y, y], color=HUMAN, alpha=.3, lw=7, ls="-" if x.firm_rank else (0, (.7, .35)), solid_capstyle="butt", zorder=.5)
-        name(ax, MARGIN, y, x, bold=loud)
-        near, hidden = abs(x.expert - x.ai) <= 1, x.expert == x.human      # a mark drops below a portrait that would hide it
-        v = (x.human, x.expert) if near else (x.human, x.expert, x.ai)
-        ax.plot([at(min(v)), at(max(v))], [y, y], color=EXPERT if loud else LINE, lw=2.4 if loud else 1.1, ls="-" if x.firm_rank else (0, (3, 1.6)), zorder=2)
-        dot(ax, X(0), y + (8 if hidden else 0), HUMAN, 11, hollow=not x.firm_rank, zorder=6 if hidden else 3)
-        expert(x.character, at(x.expert), y - (3 if near or hidden else 0), 20)
-        dot(ax, at(x.ai), y + (8 if near else 0), AI, 14, zorder=6)
-        if loud:
-            note = f"{x.gap} lower with experts, thin evidence" if not x.firm_rank else f"{x.gap} lower with experts" if x.gap > 0 else f"{-x.gap} higher with experts"
-            left = not x.firm_rank
-            text(ax, at(x.rank_low) - 10 if left else max(at(x.rank_high), at(x.ai)) + 12, y, note, SMALL,
-                 ha="right" if left else "left", zorder=3, bbox=dict(fc=band, ec="none", pad=1))
-        for k, _, xx, _ in cols:
-            text(ax, xx, y, str(getattr(x, k)), SMALL, INK if loud else SOFT, bold=loud, ha="center")
-    text(ax, MARGIN, end + 26, "Human ranks are uncertain. The pale bar covers the ranks a character could have (95% interval).", SMALL, SOFT)
-    text(ax, MARGIN, end + 48, "A \"?\", gray name, hollow dot and dashed line mean not enough evidence for a human rank.", SMALL, SOFT)
-    text(ax, MARGIN, end + 70, f"Orange lines: experts are {far} or more places from human results. A mark drops where a portrait would hide it.", SMALL, SOFT)
+    for k, x0, y0, h in ((HIGHER, MARGIN, top, first), (LOWER, MARGIN + wide + gap, top, first), (CLOSE, MARGIN, top + first + gap, second), (OTHER, MARGIN + wide + gap, top + first + gap, second)):
+        box(x0, y0, wide, h, PANEL)
+        text(ax, x0 + 14, y0 + 21, k, 17, bold=True)
+        text(ax, x0 + 14, y0 + 43, notes[k], SMALL, SOFT)
+        cols = [x0 + wide - 14 - 26 - 60 * i for i in (2, 1, 0)]
+        for xm, t in zip(cols, ("Results", "Experts", "AI")):
+            text(ax, xm, y0 + 74, t, SMALL, SOFT, ha="center")
+        for i, (c, *ranks) in enumerate(g[k]):
+            ym = y0 + head + (i + .5) * step - 4
+            face(ax, c, x0 + 28, ym, 28)
+            text(ax, x0 + 52, ym, c, BODY)
+            for j, (xm, v) in enumerate(zip(cols, ranks)):
+                rank(xm, ym, v, sure=j > 0 or firm[c])
+    y0 = top + first + gap + second + 26
+    for (fill, _), x0, t in zip(BAND, (MARGIN, MARGIN + 116, MARGIN + 240), ("Rank 1-8", "Rank 9-17", "Rank 18-26")):
+        box(x0, y0 - 9, 24, 18, fill)
+        text(ax, x0 + 33, y0, t, SMALL, SOFT)
+    box(MARGIN + wide + gap, y0 - 11, 34, 22)
+    text(ax, MARGIN + wide + gap + 17, y0, "4?", SMALL, SOFT, ha="center")
+    text(ax, MARGIN + wide + gap + 44, y0, "Results say 4th, but on too little evidence", SMALL, SOFT)
     save(fig, "tierlists_compared.png")
 
 

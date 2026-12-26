@@ -9,7 +9,7 @@ Start with these:
 | [ai_combined_ranks.csv](ai_combined_ranks.csv) | How do the AI agents rank the characters? | one character |
 | [matchups.csv](matchups.csv) | How often does one character beat another between equal players? | one character. Each column is an opponent, and each value is the chance from 0 to 1 that the row's character wins |
 
-The three tier lists are `tierlist_human.png`, `tierlist_experts.png` and `tierlist_ai.png`. They answer different questions, so don't average them. To see where they disagree, open `tierlists_compared.png`, which shows how far experts and AI play are from each character's human rank.
+The three tier lists are `tierlist_human.png`, `tierlist_experts.png` and `tierlist_ai.png`. They answer different questions, so don't average them. To see where they disagree, open `tierlists_compared.png`. It puts the three ranks of each character side by side, starting with the characters that experts and AI both rank well above or below their results.
 
 Places and ranks run from 1 (best) to 26.
 
