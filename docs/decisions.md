@@ -169,3 +169,18 @@ A reviewer who had seen none of the work compared code, outputs and claims with 
 ## D29. What the clean clone caught
 - `scripts/fetch.sh` did not download Codsi and Vetta's file, so the new side check stopped the build. Added, at a pinned version.
 - The rebuilt ranking has the same 26 ranks and strengths. Interval ends move by at most one place. One pair of 325 crosses the 95% line (Sheik over Samus, 94.96% and 95.04%). The README test now allows for that.
+
+## D30. The expert panel: rules fixed before any list was collected
+The six-expert average stays in `out/experts.csv`, because the recorded tests used it. A larger panel gets its own files. These rules were committed before any new list was read and before any average was computed.
+
+**Who counts.** A person who was ranked 1st to 100th in a published global ranking, SSBMRank or MPGR, in any year. Honorable mentions, regional ranks, online ladder ranks and a player's own claim do not count. A ranking of past years made by others, such as RetroSSBMRank, does not count by itself. People are matched by tag and main character.
+
+**Which lists count.** The person's own list, all 26 NTSC characters once, made in 2021 or later, public, with a link. One vote per person: the newest complete list. Community votes, site rankings and AI-written lists do not count. A partial list is left out and nothing is filled in. In a list with tiers but no order inside them, tied characters share the average of the places they cover, and the list is marked as unordered. If the source does not say whether the order inside a tier is meant, the list is marked as ordered only when the author, the article or the tool's printed numbers say so.
+
+**How they are combined.** Everyone has equal weight. For each character the k highest and k lowest places are dropped and the rest are averaged, where k is 5% of the number of voters, rounded to the nearest whole vote, with halves rounded up. The 13th official list also dropped 5% at each end. Under ten voters k is 0. Characters are ordered by this average. Equal averages share a rank.
+
+**What is reported beside it.** The ranks from a plain average, from 2025-26 lists only, and from people whose best global rank is 1 to 50. The spread between experts for each character, and how many voters main it.
+
+**Fewer than 50.** Fifty is a target. If the sources run out first, the real number is used everywhere.
+
+To undo: delete `mot/expert_panel.py`, the `expert_panel` files in `data/` and `out/`, and point the charts back at `out/experts.csv`.
