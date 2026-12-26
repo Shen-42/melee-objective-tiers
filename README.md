@@ -1,59 +1,73 @@
 # Melee characters, ranked from evidence
 
-**Which Melee characters win when both players are equally good?** This project estimates the answer for all 26 from 456,589 games up to June 2024, and sets it beside expert opinion and AI play.
+**Which Melee characters win when both players are equally good?** This project estimates it from 456,589 tournament games up to June 2024, then compares the answer with two others: what top players think, and what happens when AI plays every character.
+
+The three lists don't agree on who is best. Tournament results point to Ice Climbers, Jigglypuff and Peach, while experts and AI both put Fox first. Falco is near the top for experts and AI but only 15th in results. All three have Sheik near the top and Bowser at the bottom.
 
 **[Read the findings](docs/findings.md)**
 
-> The human ranking is uncertain, and its tiers failed this project's own checks. It is an estimate, not proof that one character is better than another.
+> The ranking from results is uncertain, and its tiers failed this project's own checks. It is an estimate, not proof that one character is better than another.
 
 ## The tier lists
 
-**Human play.** The number is the estimated win rate when both players are as good as a top-64 finisher at a large offline tournament. Most are below 50% because common opponents are stronger than average. A `?` means not enough evidence.
+**Human play.** The number is how often a character should win, in percent, when both players are as good as a top-64 finisher at a large offline tournament. Ice Climbers have 67.1, so out of 100 games against equally good opponents they would be expected to win about 67. The opponents play the usual tournament mix of characters. That mix leans toward strong ones, which is why most numbers are below 50. A `?` means not enough evidence.
 
 ![Tier list from human results](out/tierlist_human.png)
 
-**Experts.** The number is the average place given by 24 players, each ranked in the world top 100 at some point, so lower is better. This is opinion.
+**Experts.** The number is the average place given by 24 players, each ranked in the world top 100 at some point, so lower is better. Fox has 1.25, close to a perfect 1, because most of them put Fox 1st. This is opinion.
 
 ![Tier list from 24 experts](out/tierlist_experts.png)
 
-**AI play.** The number is the average place across three AI programs, so lower is better. The two Faynt programs are related and share one vote.
+**AI play.** The number is again an average place, this time across three AI programs that each played against itself. Two of the programs, both called Faynt, are related, so together they count as one. They placed Sheik 3rd and 1st, which averages to 2nd, and the third program also had Sheik 2nd. That gives Sheik 2.00.
 
 ![Tier list from AI play](out/tierlist_ai.png)
 
-**All three compared.** The blue line is each character's human rank. Marks to its left are higher ranks from experts or AI, and marks to its right are lower.
+The letters are a way to draw each list, so an A on one list doesn't mean the same as an A on another.
 
-![The three lists compared, character by character](out/tierlists_compared.png)
+**All three compared.** This chart puts each character's three ranks side by side. It starts with the characters that experts and AI both rank well above or below their results.
 
-All three lists put Sheik in the top six and Bowser in the bottom two. They differ most on Zelda, who is 4th in human results on thin evidence, 23rd with experts and 21st in AI play. Falco is 15th in human results, 3rd with experts and 4th in AI play.
+![The ranks from results, experts and AI for all 26 characters](out/tierlists_compared.png)
+
+**Falco** is 15th in results, 3rd with experts and 4th in AI play. Even at the top of the likely range, results put Falco no higher than 11th. One possible reason is that experts judge what a character can do in the best hands, while results show what it wins at the skill people reach. Another is popularity. Falco is one of the most played characters, and both experts and AI tend to rate popular characters highly. Neither reason is proven.
+
+**Zelda** is 4th in results, 23rd with experts and 21st in AI play. This is the biggest gap of all, but Zelda's 4th place shouldn't be trusted. Few people play Zelda at a high level, and one player supplies 29% of the games from people who also play someone else, which are the games this method learns the most from. Even the likely range is wide, anywhere from 1st to 14th.
+
+**Sheik** is 6th in results, 5th with experts and 2nd in AI play. Here the lists nearly agree. That makes a high rank for Sheik easier to believe, though the AI learned from human games and is not a fully separate opinion.
 
 ## Why this exists
 
-Most tier lists are votes, and a vote can't separate a strong character from one that strong players happen to pick.
+Most tier lists are votes, and a vote can't separate a strong character from one that strong players happen to pick. If the best players all love Fox, Fox wins a lot either way. This project tries to pull the two apart using match results.
 
 ## What you can see
 
-- **How sure each rank is.** [Ice Climbers, Jigglypuff and Peach are near the top](out/rank_intervals.png), but most in the middle have a range over ten places wide.
-- **Who beats whom.** The model expects [the higher-ranked character to win most matchups](out/matchups.png). Peach over Ice Climbers is the biggest exception, and rare matchups are part guesswork.
-- **How opinion has changed.** [Every official list from 2002 to 2021](out/tier_history.png), with the 24 experts and this project beside it.
-- **Where the three lists disagree.** [AI play agrees with experts more than with human results](out/tierlists_compared.png). That does not prove the experts right, since the AIs learned from human games.
+- **How sure each rank is.** [This chart](out/rank_intervals.png) shows the range of ranks each character could really have. Ice Climbers, Jigglypuff and Peach are near the top, but most in the middle have a range more than ten places wide.
+- **Who beats whom.** [The matchup chart](out/matchups.png) shows how often each character is expected to beat each other one. The higher-ranked character usually wins, and Peach beating Ice Climbers is the biggest exception. Rare matchups are part guesswork.
+- **How opinion has changed.** [This chart](out/tier_history.png) follows every official community tier list from 2002 to 2021, with the 24 experts and this project's ranks beside it.
+- **Where the three lists disagree.** [The comparison](out/tierlists_compared.png) shows that AI agrees with experts more than with results. That doesn't prove the experts right, because the AI learned from human games.
 
 ## How the research was done
 
-**Human play.** The games come from a public database of tournament sets played since 2015. 88% of the games were online, so these offline estimates lean on online play. A win can come from the player or the character, so the model compares people with themselves. A made-up example: Sam wins 60% of games with Fox and 50% with Roy against equal opponents. Sam is the same person in both, so the gap points to the characters. The model also allows for uneven practice.
+**Setting the rules first.** The rules for ranking characters, and for what would count as a failure, were written down before anyone saw the results. Otherwise it would be easy to keep changing the method until the list looked right.
 
-**Experts.** Anyone who had been in a published world top 100 qualified. The target was 50, but a search for 271 players by name found only 24 with a complete, readable list from 2021 or later. Each list was read twice. The average leaves out each character's highest and lowest placement.
+**Human play.** The games come from a public database of tournament sets played since 2015. A win can come from the player or from the character, so counting wins isn't enough. The method looks at people who play more than one character. Here is a made-up example: Sam wins 60% of games with Fox and 50% with Roy, against equally good opponents. Sam is the same person in both, so the gap says something about Fox and Roy. Sam may also have practiced Fox more, so the method allows for that. Putting many such comparisons together gives each character an estimated strength.
 
-**AI play.** Faynt Arena, Faynt Expert and slippi-ai each played against itself with every character, 21,102 games in all. An AI plays some characters better than others, so its results mix character strength with its own skill.
+Only the first game of each set is used, because switching characters in the middle of a set skewed the results in testing. The list is meant for offline play, but 88% of the games were online. The method lets a character be stronger or weaker online. For rare characters there are so few offline games that their rank comes mostly from online play.
 
-**Checks.** The rules were fixed before the results were seen. The model was tested on made-up data with known answers, and the ranking was redone 48 times with different data or assumptions. Ice Climbers, Jigglypuff and Peach stayed in the top four each time, but other tests failed, as "What failed" shows. Details: [findings](docs/findings.md), [design](docs/designs/design.md).
+**Testing the method.** To see whether the method can find the right answer, it was also run on made-up tournaments where the true strength of each character was known. The real ranking was then checked 48 more ways, for example by leaving out one top player or using only offline games. This shows whether the list depends on one choice or one person. Ice Climbers, Jigglypuff and Peach stayed in the top four every time, but the method did not pass every test, as "What failed" explains.
+
+**AI play.** Faynt Arena, Faynt Expert and slippi-ai each played against itself with every character, 21,102 games in all. This takes individual human players out of the question but adds a new problem. An AI plays some characters better than others, so a high rank can mean a strong character or one the AI plays well.
+
+**Experts.** Anyone who had been in a published world top 100 qualified. The target was 50 people, but a search for 271 ranked players by name found only 24 with a complete, readable list from 2021 or later. Each list was read twice to catch mistakes. For each character, the highest and lowest votes were dropped so that one unusual vote can't move the average much.
+
+The [findings](docs/findings.md) and the [design](docs/designs/design.md) have the full details.
 
 ## What failed
 
-- **Tests on made-up data.** In small data sets, the model missed the known order too often, so the tiers are not supported.
-- **Too few clear pairs.** Only 40% of the character pairs with enough evidence could be put in order, short of the target of half.
-- **Forecasts.** On games from 2024, a general-purpose prediction method and a model that ignores characters both beat this one.
-- **Later tier lists.** The ranks did not help predict later lists.
-- **Players choose their characters.** If people pick up Ice Climbers only when it suits them, Ice Climbers look too strong. The model tries to correct for this but can't prove it did.
+- **Finding a known order.** On small sets of made-up tournaments, the method did not recover the true order well enough. That is why the letters on the human tier list are not supported: treat them as decoration.
+- **Too few clear pairs.** Only 40% of the character pairs with enough evidence could be put in order, and the target was half. If two characters are close on the human list, don't assume the higher one is better.
+- **Predicting games.** On games from 2024, a general-purpose prediction program did better than this method, and so did one that ignores characters and looks only at the players. The list is not a good tool for guessing who wins a set.
+- **Predicting later tier lists.** Adding these ranks to an older tier list did not help predict a newer one. Don't read the list as a sign of where opinion is heading.
+- **Ruling out player choice.** People choose their characters. If players pick up Ice Climbers only when it suits them, Ice Climbers look too strong. The method tries to correct for this but can't prove that it did, so even the top of the list could be wrong.
 
 ## Run it locally
 

@@ -35,7 +35,7 @@ def test_numbers_and_length():
     r = pd.read_csv(OUT / "ranks.csv").set_index("character")
     assert r.loc[["Ice Climbers", "Jigglypuff", "Peach"], "rank_worst_in_checks"].max() == 4 and (r.rank_best_in_checks["Roy"], r.rank_worst_in_checks["Roy"]) == (23, 25)
     assert (r.rank_best_in_checks["Fox"], r.rank_worst_in_checks["Fox"]) == (7, 11)
-    assert len(T.split()) <= 1000
+    assert len(T.split()) <= 2000
 
 
 def test_experts():
@@ -53,8 +53,15 @@ def test_experts():
     assert f"two experts are {e['mean_gap_between_two_experts']:.2f} places apart" in F
     h, x, a = (pd.read_csv(OUT / f).set_index("character")[k] for f, k in
                (("ranks.csv", "rank"), ("expert_panel.csv", "expert_rank"), ("ai_combined_ranks.csv", "ai_rank")))
-    assert f"Zelda, who is {h['Zelda']}th in human results on thin evidence, {x['Zelda']}rd with experts and {a['Zelda']}st in AI play" in T
-    assert f"Falco is {h['Falco']}th in human results, {x['Falco']}rd with experts and {a['Falco']}th in AI play" in T
+    assert f"**Zelda** is {h['Zelda']}th in results, {x['Zelda']}rd with experts and {a['Zelda']}st in AI play" in T and "Zelda's 4th place shouldn't be trusted" in T
+    assert f"**Falco** is {h['Falco']}th in results, {x['Falco']}rd with experts and {a['Falco']}th in AI play" in T
+    assert f"**Sheik** is {h['Sheik']}th in results, {x['Sheik']}th with experts and {a['Sheik']}nd in AI play" in T
+    r = pd.read_csv(OUT / "ranks.csv").set_index("character")
+    assert f"no higher than {r.rank_low['Falco']}th" in T and f"anywhere from {r.rank_low['Zelda']}st to {r.rank_high['Zelda']}th" in T
+    assert f"Ice Climbers have {100 * r.strength['Ice Climbers']:.1f}," in T
+    average = lambda f: pd.read_csv(OUT / f).set_index("character").average_place
+    assert f"Fox has {average('expert_panel.csv')['Fox']:.2f}" in T and f"gives Sheik {average('ai_combined_ranks.csv')['Sheik']:.2f}" in T
+    assert f"supplies {100 * pd.read_csv(OUT / 'switchers.csv').set_index('character').top1_share['Zelda']:.0f}% of the games" in T
     assert max(h["Sheik"], x["Sheik"], a["Sheik"]) == 6 and min(h["Bowser"], x["Bowser"], a["Bowser"]) == 25
 
 
