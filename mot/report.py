@@ -210,9 +210,9 @@ def compared(r, e, a):
     assert (first.character, last.character) == ("Falco", "Zelda") and ((s.expert - s.ai).abs() <= 3).mean() > .7
     assert s.ai_gap.idxmin() == 0 and s.ai_gap.idxmax() == len(s) - 1
     top, step, far = 288, 30, 8
-    fig, ax = canvas(top + 26 * step + 80)
+    fig, ax = canvas(top + 26 * step + 102)
     header(ax, ["Experts and AI mostly agree with each other.", "Both clash with human results on Falco and Zelda."],
-           ["Each row starts from the character's rank in human results, the blue line.", f"On average, experts are {apart('expert', 'human'):.1f} places from it, AI {apart('ai', 'human'):.1f}, and experts and AI {apart('expert', 'ai'):.1f} from each other."])
+           ["The blue line is each character's rank in human results. Rows run from rated higher by experts to rated lower.", f"On average, experts are {apart('expert', 'human'):.1f} places from that line, AI {apart('ai', 'human'):.1f}, and the two are {apart('expert', 'ai'):.1f} from each other."])
     X = lambda k: 364 + k * 15.6
 
     def expert(name_, x, y, side):
@@ -246,16 +246,16 @@ def compared(r, e, a):
         y, loud, at = top + (i + .5) * step, abs(x.gap) >= far, lambda v: X(v - x.human)
         band = "#272727" if i % 2 == 0 else PAPER
         ax.add_patch(plt.Rectangle((MARGIN - 8, y - step / 2), WIDTH - 2 * MARGIN + 16, step, color=band, lw=0, zorder=-1))
-        ax.plot([at(x.rank_low), at(x.rank_high)], [y, y], color=HUMAN, alpha=.24, lw=7, solid_capstyle="butt", zorder=.5)
+        ax.plot([at(x.rank_low), at(x.rank_high)], [y, y], color=HUMAN, alpha=.3, lw=7, ls="-" if x.firm_rank else (0, (.7, .35)), solid_capstyle="butt", zorder=.5)
         name(ax, MARGIN, y, x, bold=loud)
-        near = abs(x.expert - x.ai) <= 1                         # the diamond drops below a portrait it would cover
+        near, hidden = abs(x.expert - x.ai) <= 1, x.expert == x.human      # a mark drops below a portrait that would hide it
         v = (x.human, x.expert) if near else (x.human, x.expert, x.ai)
         ax.plot([at(min(v)), at(max(v))], [y, y], color=EXPERT if loud else LINE, lw=2.4 if loud else 1.1, ls="-" if x.firm_rank else (0, (3, 1.6)), zorder=2)
-        dot(ax, X(0), y, HUMAN, 11, hollow=not x.firm_rank, zorder=3)
-        expert(x.character, at(x.expert), y - (3 if near else 0), 20)
+        dot(ax, X(0), y + (8 if hidden else 0), HUMAN, 11, hollow=not x.firm_rank, zorder=6 if hidden else 3)
+        expert(x.character, at(x.expert), y - (3 if near or hidden else 0), 20)
         dot(ax, at(x.ai), y + (8 if near else 0), AI, 14, zorder=6)
         if loud:
-            note = f"{x.gap} places lower, on thin evidence" if not x.firm_rank else f"{x.gap} places lower" if x.gap > 0 else f"{-x.gap} places higher with experts"
+            note = f"{x.gap} lower with experts, thin evidence" if not x.firm_rank else f"{x.gap} lower with experts" if x.gap > 0 else f"{-x.gap} higher with experts"
             left = not x.firm_rank
             text(ax, at(x.rank_low) - 10 if left else max(at(x.rank_high), at(x.ai)) + 12, y, note, SMALL,
                  ha="right" if left else "left", zorder=3, bbox=dict(fc=band, ec="none", pad=1))
@@ -263,6 +263,7 @@ def compared(r, e, a):
             text(ax, xx, y, str(getattr(x, k)), SMALL, INK if loud else SOFT, bold=loud, ha="center")
     text(ax, MARGIN, end + 26, "Human ranks are uncertain. The pale bar covers the ranks a character could have (95% interval).", SMALL, SOFT)
     text(ax, MARGIN, end + 48, "A \"?\", gray name, hollow dot and dashed line mean not enough evidence for a human rank.", SMALL, SOFT)
+    text(ax, MARGIN, end + 70, f"Orange lines: experts are {far} or more places from human results. A mark drops where a portrait would hide it.", SMALL, SOFT)
     save(fig, "tierlists_compared.png")
 
 

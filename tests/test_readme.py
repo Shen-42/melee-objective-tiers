@@ -54,7 +54,7 @@ def test_experts():
     h, x, a = (pd.read_csv(OUT / f).set_index("character")[k] for f, k in
                (("ranks.csv", "rank"), ("expert_panel.csv", "expert_rank"), ("ai_combined_ranks.csv", "ai_rank")))
     assert f"Zelda, who is {h['Zelda']}th in human results on thin evidence, {x['Zelda']}rd with experts and {a['Zelda']}st in AI play" in T
-    assert f"Falco is {h['Falco']}th, {x['Falco']}rd and {a['Falco']}th" in T
+    assert f"Falco is {h['Falco']}th in human results, {x['Falco']}rd with experts and {a['Falco']}th in AI play" in T
     assert max(h["Sheik"], x["Sheik"], a["Sheik"]) == 6 and min(h["Bowser"], x["Bowser"], a["Bowser"]) == 25
 
 
