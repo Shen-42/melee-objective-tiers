@@ -9,20 +9,20 @@ Start with these:
 | [ai_combined_ranks.csv](ai_combined_ranks.csv) | How do the AI agents rank the characters? | one character |
 | [matchups.csv](matchups.csv) | How often does one character beat another between equal players? | one character. Each column is an opponent, and each value is the chance from 0 to 1 that the row's character wins |
 
-The three tier lists are `tierlist_human.png`, `tierlist_experts.png` and `tierlist_ai.png`. They answer different questions, so don't average them. `tierlists_compared.png` shows how far experts and AI play are from each character's human rank.
+The three tier lists are `tierlist_human.png`, `tierlist_experts.png` and `tierlist_ai.png`. They answer different questions, so don't average them. To see where they disagree, open `tierlists_compared.png`, which shows how far experts and AI play are from each character's human rank.
 
 Places and ranks run from 1 (best) to 26.
 
 ## ranks.csv
 
-**Use `rank` and `strength` for the main result.** `strength` and `log_odds` do not sort the characters in the same order, because only `strength` counts matchups.
+**Use `rank` and `strength` for the main result.** `log_odds` sorts the characters in a slightly different order, because only `strength` counts matchups. A 95% interval is the range that the true value should fall in about 95 times out of 100.
 
 | Column | Unit | Meaning |
 | --- | --- | --- |
 | `rank` | place | Order by `strength`. |
 | `character` | name | |
-| `unsupported_tier` | 1 to 4, or empty | The group the tier rule would have given. The tiers failed the project's checks. Empty means not enough evidence. |
-| `strength` | chance, 0 to 1 | Expected share of games won by a player on this character against an equally good player, at top-64 level, offline. The opponents' characters are weighted by `mix_share`. Matchups count. This is the number on the human tier list, times 100. |
+| `unsupported_tier` | 1 to 4, or empty | The group that the tier rule would have given. The tiers failed the project's checks, so don't rely on them. Empty means not enough evidence. |
+| `strength` | chance, 0 to 1 | Expected share of games won on this character against an equally good player, offline, when both are as good as a top-64 finisher at a large tournament. Matchups count, and common opponents count more, by `mix_share`. The human tier list shows this number times 100. |
 | `log_odds` | log-odds, average character = 0 | The character's general strength before matchups are added. A gap of 1 between two characters means odds of about 2.7 to 1 for the higher one. |
 | `rank_low`, `rank_high` | place | Best and worst end of the 95% interval of the rank. |
 | `rank_best_in_checks`, `rank_worst_in_checks` | place | Best and worst rank over the 48 checks, which change the data or the assumptions. |
@@ -43,7 +43,7 @@ Places and ranks run from 1 (best) to 26.
 
 ## expert_panel.csv
 
-The voters are in [../data/expert_panel_people.csv](../data/expert_panel_people.csv), with their world rankings and links. Their lists are in [../data/expert_panel_lists.csv](../data/expert_panel_lists.csv).
+This file averages the lists of 24 voters. The voters are in [../data/expert_panel_people.csv](../data/expert_panel_people.csv), with their world rankings and links, and their lists are in [../data/expert_panel_lists.csv](../data/expert_panel_lists.csv).
 
 | Column | Unit | Meaning |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ The voters are in [../data/expert_panel_people.csv](../data/expert_panel_people.
 
 ## ai_combined_ranks.csv
 
-Each agent played against itself with every character. The result mixes a character's strength with how well the agent plays it.
+An agent is a program that plays the game. Each one played against itself with every character, so the result mixes a character's strength with how well the agent plays it.
 
 | Column | Unit | Meaning |
 | --- | --- | --- |

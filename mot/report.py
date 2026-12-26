@@ -21,8 +21,8 @@ def human_list(r, c):
     s = r.set_index("character")
     names = [*zip(("S", "A", "B", "C"), ("S", "A", "B+", "C+"), c["tiers"]), ("?", "F", c["unplaced"])]
     tiers = [(label, style, [(str(s["rank"][x]), x, f"{100 * s.strength[x]:.1f}") for x in sorted(members, key=lambda x: s["rank"][x])]) for label, style, members in names]
-    caption = ("Human play. The number is the estimated win rate (%) between equal players at top-64 level. The letters are a visual grouping that failed "
-               "this project's own checks, so they do not show that one character is better than another. ? means not enough evidence.")
+    caption = ("Human play. The number is the estimated win rate (%) when both players are as good as a top-64 finisher at a large tournament. The letters are a visual "
+               "grouping that failed this project's own checks, so they do not show that one character is better than another. ? means not enough evidence.")
     tierlist.draw(tiers, caption).save(OUT / "tierlist_human.png", optimize=True)
 
 
@@ -35,13 +35,13 @@ def grouped(t, rank, value):
 
 
 def expert_list(e, p):
-    caption = (f"Experts. The number is the average place, so lower is better, given by {p['voters']} players who have each been ranked in the world top 100. "
+    caption = (f"Experts. The number is the average place given by {p['voters']} players who have each been ranked in the world top 100, so lower is better. "
                f"Their lists date from {p['first_year']} to {p['last_year']}. This is opinion.")
     tierlist.draw(grouped(e, "expert_rank", "average_place"), caption).save(OUT / "tierlist_experts.png", optimize=True)
 
 
 def ai_list(a):
-    caption = ("AI play. The number is the average place, so lower is better, across three AI agents playing themselves. Two are related and share one vote. It mixes a character's strength with how well "
+    caption = ("AI play. The number is the average place across three AI agents playing themselves, so lower is better. Two are related and share one vote. The result mixes a character's strength with how well "
                "the AI plays it, and the AIs learned from human games.")
     tierlist.draw(grouped(a, "ai_rank", "average_place"), caption).save(OUT / "tierlist_ai.png", optimize=True)
 
@@ -57,7 +57,7 @@ def intervals(r):
     top, step = 178, 31
     fig, ax = canvas(top + 26 * step + 62)
     header(ax, ["Three characters are near the top.", "The order of the middle is mostly unknown."],
-           ["Each bar covers the ranks a character could have: the 95% interval from human results.", "The dot is the best estimate. A short bar means a surer rank."])
+           ["Each bar covers the ranks a character could have (the 95% interval from human results),", "and the dot is the best estimate. The shorter the bar, the surer the rank."])
     X = lambda k: 262 + (k - 1) * 18.4
     end = top + 26 * step
     for k in (1, 5, 10, 15, 20, 26):
@@ -78,7 +78,7 @@ def intervals(r):
     y = end + 20
     ax.plot([MARGIN, MARGIN + 36], [y, y], color=LINE, lw=2 * .72, ls=(0, (3, 2)))
     dot(ax, MARGIN + 18, y, HUMAN, 14, hollow=True)
-    text(ax, MARGIN + 46, y, "Gray name, dashed line and \"?\": not enough evidence to place this character.", SMALL, SOFT)
+    text(ax, MARGIN + 46, y, "A gray name, dashed line and \"?\" mean not enough evidence to place this character.", SMALL, SOFT)
     save(fig, "rank_intervals.png")
 
 
@@ -94,7 +94,7 @@ def matchups(r):
     best = max(upsets, key=lambda q: m[q])
     assert (order[best[0]], order[best[1]]) == ("Peach", "Ice Climbers")
     header(ax, ["The higher-ranked character usually wins.", "Peach beating Ice Climbers is the biggest exception."],
-           ["Read along a row: green means that character is favored, pink means it is not.", f"Numbered boxes are upsets: the lower-ranked character wins {low}% or more of games."])
+           ["Read along a row: green means the character on the left is favored, pink the one on top.", f"Numbered boxes are upsets: the lower-ranked character wins {low}% or more of games."])
     cm = LinearSegmentedColormap.from_list("d", ["#e0609f", "#8d4a6c", "#383838", "#5f7f36", "#a3cf4e"])
     lim = 38
     for i in range(26):
@@ -114,7 +114,7 @@ def matchups(r):
     text(ax, left + 108, y, f"wins {50 - lim}%", SMALL, SOFT, ha="right")
     text(ax, left + 118 + 250, y, f"wins {50 + lim}%", SMALL, SOFT)
     text(ax, left + 118 + 120, y + 18, "50%, even", SMALL, SOFT, ha="center")
-    text(ax, MARGIN, y + 44, "Rows and columns are in rank order. Gray portraits: not enough evidence. Rare matchups are partly guesses.", SMALL, SOFT)
+    text(ax, MARGIN, y + 44, "Rows and columns are in rank order. Gray portraits mean not enough evidence. Rare matchups are partly guesses.", SMALL, SOFT)
     save(fig, "matchups.png")
 
 
@@ -131,7 +131,7 @@ def history(r, e, p):
     worst = big.iloc[0]
     fig, ax = canvas(1286)
     header(ax, [f"Players have rated {worst.character} low since 2003.", f"This project puts {worst.character} {worst['rank']}th, but on thin evidence."] if worst.character == "Zelda" else ["", ""],
-           [f"Light line: rank on the {o.list.nunique()} official lists, 2002 to 2021. 1st is at the top.", f"First come the characters that experts and this project place {far} or more places apart."])
+           [f"The light line is the rank on the {o.list.nunique()} official lists from 2002 to 2021, with 1st at the top.", f"Characters that experts and this project place {far} or more places apart come first."])
     y = 164
     for x, c, t in ((MARGIN + 6, EXPERT, f"Average of {p['voters']} experts"), (MARGIN + 220, HUMAN, "This project (bar: possible ranks)"), (MARGIN + 486, None, "This project, not enough evidence")):
         dot(ax, x, y, c or HUMAN, 13, hollow=c is None)
@@ -178,7 +178,7 @@ def three_views(r, e, a, p):
     apart = lambda x: (ranks.AI - ranks[x]).abs().mean()
     assert apart("Experts") < apart("Human")
     header(ax, ["AI play agrees with experts more than", "it agrees with human results."],
-           ["Each line follows one character through the three lists. Flat lines mean agreement.", f"On average AI is {apart('Experts'):.1f} places from experts and {apart('Human'):.1f} from human results."])
+           ["Each line follows one character through the three lists, so a flat line means agreement.", f"On average, AI is {apart('Experts'):.1f} places from experts and {apart('Human'):.1f} from human results."])
     xs = dict(AI=196, Experts=415, Human=634)
     Y = lambda k: top + (k - .5) * step
     for k, col, t in (("AI", AI, "AI play"), ("Experts", EXPERT, f"{p['voters']} experts"), ("Human", HUMAN, "Human results")):
@@ -193,8 +193,8 @@ def three_views(r, e, a, p):
             face(ax, ch, x, Y(v[k]), side, faded=k == "Human" and not s.firm_rank[ch])
         text(ax, xs["AI"] - 22, Y(v.AI), f"{ch}  {v.AI}", SMALL, INK, ha="right")
         text(ax, xs["Human"] + 22, Y(v.Human), f"{v.Human}  {ch}" + ("" if s.firm_rank[ch] else " ?"), SMALL, INK if s.firm_rank[ch] else SOFT)
-    text(ax, MARGIN, top + 26 * step + 18, "Bold lines: experts and human results are 8 or more places apart.", SMALL, SOFT)
-    text(ax, MARGIN, top + 26 * step + 40, "Blue: higher in human results. Orange: higher with experts. \"?\" and dashes: not enough evidence.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 18, "Bold lines mark characters that experts and human results place 8 or more places apart.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 40, "Blue is higher in human results, orange higher with experts. \"?\" and dashes mean not enough evidence.", SMALL, SOFT)
     text(ax, MARGIN, top + 26 * step + 62, "Human ranks are uncertain, often by five places or more in either direction.", SMALL, SOFT)
     save(fig, "ai_human_expert.png")
 
@@ -248,9 +248,9 @@ def compared(r, e, a):
         ax.add_patch(plt.Rectangle((MARGIN - 8, y - step / 2), WIDTH - 2 * MARGIN + 16, step, color=band, lw=0, zorder=-1))
         ax.plot([at(x.rank_low), at(x.rank_high)], [y, y], color=HUMAN, alpha=.24, lw=7, solid_capstyle="butt", zorder=.5)
         name(ax, MARGIN, y, x, bold=loud)
-        v = (x.human, x.expert, x.ai)
-        ax.plot([at(min(v)), at(max(v))], [y, y], color=EXPERT if loud else LINE, lw=2.4 if loud else 1.1, ls="-" if x.firm_rank else (0, (3, 1.6)), zorder=2)
         near = abs(x.expert - x.ai) <= 1                         # the diamond drops below a portrait it would cover
+        v = (x.human, x.expert) if near else (x.human, x.expert, x.ai)
+        ax.plot([at(min(v)), at(max(v))], [y, y], color=EXPERT if loud else LINE, lw=2.4 if loud else 1.1, ls="-" if x.firm_rank else (0, (3, 1.6)), zorder=2)
         dot(ax, X(0), y, HUMAN, 11, hollow=not x.firm_rank, zorder=3)
         expert(x.character, at(x.expert), y - (3 if near else 0), 20)
         dot(ax, at(x.ai), y + (8 if near else 0), AI, 14, zorder=6)
@@ -262,7 +262,7 @@ def compared(r, e, a):
         for k, _, xx, _ in cols:
             text(ax, xx, y, str(getattr(x, k)), SMALL, INK if loud else SOFT, bold=loud, ha="center")
     text(ax, MARGIN, end + 26, "Human ranks are uncertain. The pale bar covers the ranks a character could have (95% interval).", SMALL, SOFT)
-    text(ax, MARGIN, end + 48, "\"?\", gray name, hollow dot and dashes: not enough evidence for a human rank.", SMALL, SOFT)
+    text(ax, MARGIN, end + 48, "A \"?\", gray name, hollow dot and dashed line mean not enough evidence for a human rank.", SMALL, SOFT)
     save(fig, "tierlists_compared.png")
 
 
