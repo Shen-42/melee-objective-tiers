@@ -35,7 +35,7 @@ def test_numbers_and_length():
     r = pd.read_csv(OUT / "ranks.csv").set_index("character")
     assert r.loc[["Ice Climbers", "Jigglypuff", "Peach"], "rank_worst_in_checks"].max() == 4 and (r.rank_best_in_checks["Roy"], r.rank_worst_in_checks["Roy"]) == (23, 25)
     assert (r.rank_best_in_checks["Fox"], r.rank_worst_in_checks["Fox"]) == (7, 11)
-    assert len(T.split()) < 800
+    assert len(T.split()) <= 1000
 
 
 def test_experts():

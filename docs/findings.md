@@ -223,6 +223,10 @@ A plain ridge regression from scikit-learn, sharing no fitting code, has a rank 
 
 The three agents played 21,102 games in all. Averaged into one order (decision D31, `out/ai_combined_ranks.csv`), they have a rank correlation of 0.92 with the experts and 0.67 with human results.
 
+![Each character's rank in AI play, with experts and in human results](../out/ai_human_expert.png)
+
+The same comparison, measured from each character's human rank, is in [tierlists_compared.png](../out/tierlists_compared.png).
+
 Popularity is the effect of one unit of log popularity on an agent's strength with a character, beyond what human results explain. All three are above zero.
 
 An agent's result with a character is the character's strength plus the agent's skill with it. Self-play cannot separate them. The assumption made is that the leftover has mean zero after popularity is removed, with a size learned per agent. Changing that assumption moves characters by up to 7 places (no popularity term).

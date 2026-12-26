@@ -20,6 +20,10 @@
 
 ![Tier list from AI play](out/tierlist_ai.png)
 
+**All three compared.** Each row starts at a character's human rank. Marks to the left are higher, marks to the right lower.
+
+![The three lists compared, character by character](out/tierlists_compared.png)
+
 All three put Sheik in the top six and Bowser in the bottom two. They differ most on Zelda, who is 4th in human results on thin evidence, 23rd with experts and 21st in AI play. Falco is 15th, 3rd and 4th.
 
 ## Why this exists
@@ -31,7 +35,7 @@ Tier lists are votes. A vote can't separate a strong character from one that str
 - **How sure each rank is.** [Ice Climbers, Jigglypuff and Peach are near the top](out/rank_intervals.png). Most in the middle have a range more than ten places wide.
 - **Who beats whom.** [The higher-ranked character usually wins](out/matchups.png). Peach beating Ice Climbers is the biggest exception. Rare matchups are part guesswork.
 - **How opinion has changed.** [Every official list from 2002 to 2021](out/tier_history.png), with the 24 experts and this project beside it.
-- **Where the three lists disagree.** [AI play agrees with experts more than with human results](out/ai_human_expert.png). The AIs learned from human games, so this does not prove the experts right.
+- **Where the three lists disagree.** [AI play agrees with experts more than with human results](out/tierlists_compared.png). The AIs learned from human games, so this does not prove the experts right.
 
 ## How it works
 
@@ -52,7 +56,7 @@ The full story is in the [findings](docs/findings.md) and the [design](docs/desi
 You need Python 3.12.
 
 ```bash
-# Redraw all seven images from out/ (under a minute)
+# Redraw all eight images from out/ (under a minute)
 make setup
 make report
 

@@ -224,3 +224,14 @@ The expert and AI lists have eight tiers, cut where the squared distance to each
 **Changes of form.** `rank_intervals.png` has one bar per character in place of two overlaid ranges; the range over checks is in the findings table. `matchups.png` prints only the matchups that the lower-ranked character wins, in place of 650 numbers. `tier_history.png` shows the nine characters that experts and this project place seven or more places apart large, and the other 17 small, in place of 26 equal panels. `ai_human_expert.png` is one set of linked columns in place of three dot plots, one per agent.
 
 To undo: `git revert` the commit. `mot/report.py` only draws; no CSV or JSON depends on it.
+
+## D34. One chart that compares the three lists
+`out/tierlists_compared.png` has one row per character. The row starts at the character's rank in human results, a straight blue line, and shows how many places higher or lower experts and AI put them. The exact ranks stand at the right.
+
+Two forms were built and compared at 830 px. The first had ranks 1 to 26 across and the human rank as a diagonal. The second, used here, measures from the human rank. It was kept because the largest clashes sort to the top and bottom, distance from a straight line is easier to judge than distance from a diagonal, and there is room for the ranks. The cost is that a mark's position no longer gives the rank itself, so the ranks are printed.
+
+The pale bar shows each human rank's 95% interval. When experts and AI are at most one place apart, the diamond drops below the portrait so that it stays visible.
+
+The idea of a shared zero line comes from "How Americans have shifted" (New York Times), found via dataviz-inspiration.com. The chart replaces `ai_human_expert.png` in the README, and that chart moves to section 8 of the findings.
+
+To undo: remove `compared` from `mot/report.py` and the image, and put `ai_human_expert.png` back in the README.

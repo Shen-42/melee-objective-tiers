@@ -199,6 +199,73 @@ def three_views(r, e, a, p):
     save(fig, "ai_human_expert.png")
 
 
+def compared(r, e, a):
+    """Where do human results, experts and AI play agree, and where do they clash?"""
+    s = r[["character", "rank", "rank_low", "rank_high", "firm_rank"]].rename(columns={"rank": "human"})
+    s["expert"], s["ai"] = (s.character.map(t.set_index("character")[k]).astype(int) for t, k in ((e, "expert_rank"), (a, "ai_rank")))
+    s["gap"] = s.expert - s.human
+    s = s.assign(ai_gap=s.ai - s.human).sort_values(["gap", "ai_gap"]).reset_index(drop=True)
+    apart = lambda x, y: (s[x] - s[y]).abs().mean()
+    first, last = s.iloc[0], s.iloc[-1]
+    assert (first.character, last.character) == ("Falco", "Zelda") and ((s.expert - s.ai).abs() <= 3).mean() > .7
+    assert s.ai_gap.idxmin() == 0 and s.ai_gap.idxmax() == len(s) - 1
+    top, step, far = 288, 30, 8
+    fig, ax = canvas(top + 26 * step + 80)
+    header(ax, ["Experts and AI mostly agree with each other.", "Both clash with human results on Falco and Zelda."],
+           ["Each row starts from the character's rank in human results, the blue line.", f"On average, experts are {apart('expert', 'human'):.1f} places from it, AI {apart('ai', 'human'):.1f}, and experts and AI {apart('expert', 'ai'):.1f} from each other."])
+    X = lambda k: 364 + k * 15.6
+
+    def expert(name_, x, y, side):
+        ax.add_patch(plt.Rectangle((x - side / 2 - 1.6, y - side / 2 - 1.6), side + 3.2, side + 3.2, color=EXPERT, lw=0, zorder=4))
+        face(ax, name_, x, y, side, zorder=5)
+
+    # A worked example, which is also the key.
+    ax.add_patch(plt.Rectangle((MARGIN - 8, 144), WIDTH - 2 * MARGIN + 16, 62, color=PANEL, lw=0))
+    text(ax, MARGIN, 165, "Example:", SMALL, SOFT)
+    text(ax, MARGIN, 185, first.character, SMALL, bold=True)
+    dot(ax, 120, 175, HUMAN, 14)
+    expert(first.character, 350, 175, 26)
+    dot(ax, 592, 175, AI, 17)
+    for x, one, two in ((136, f"Human results: {first.human}th", "Pale bar: possible ranks"), (374, f"Experts: {first.expert}rd", f"{-first.gap} higher: left of the line"),
+                        (608, f"AI play: {first.ai}th", f"{-first.ai_gap} higher: left of the line")):
+        text(ax, x, 165, one, SMALL)
+        text(ax, x, 185, two, SMALL, SOFT)
+
+    end = top + 26 * step
+    text(ax, X(0) - 12, top - 48, "places higher", SMALL, ha="right")
+    text(ax, X(0) + 12, top - 48, "places lower", SMALL)
+    for k in (-10, -5, 5, 10, 15):
+        ax.plot([X(k)] * 2, [top - 12, end], color=GRID, lw=.8, zorder=0)
+        text(ax, X(k), top - 24, str(abs(k)), SMALL, SOFT, ha="center")
+    ax.plot([X(0)] * 2, [top - 36, end], color=HUMAN, lw=2.2, zorder=1)
+    cols = (("human", HUMAN, 708, "Human"), ("expert", EXPERT, 758, "Expert"), ("ai", AI, 800, "AI"))
+    for _, c, x, t in cols:
+        dot(ax, x, top - 45, c, 12)
+        text(ax, x, top - 24, t, SMALL, SOFT, ha="center")
+    for i, x in enumerate(s.itertuples()):
+        y, loud, at = top + (i + .5) * step, abs(x.gap) >= far, lambda v: X(v - x.human)
+        band = "#272727" if i % 2 == 0 else PAPER
+        ax.add_patch(plt.Rectangle((MARGIN - 8, y - step / 2), WIDTH - 2 * MARGIN + 16, step, color=band, lw=0, zorder=-1))
+        ax.plot([at(x.rank_low), at(x.rank_high)], [y, y], color=HUMAN, alpha=.24, lw=7, solid_capstyle="butt", zorder=.5)
+        name(ax, MARGIN, y, x, bold=loud)
+        v = (x.human, x.expert, x.ai)
+        ax.plot([at(min(v)), at(max(v))], [y, y], color=EXPERT if loud else LINE, lw=2.4 if loud else 1.1, ls="-" if x.firm_rank else (0, (3, 1.6)), zorder=2)
+        near = abs(x.expert - x.ai) <= 1                         # the diamond drops below a portrait it would cover
+        dot(ax, X(0), y, HUMAN, 11, hollow=not x.firm_rank, zorder=3)
+        expert(x.character, at(x.expert), y - (3 if near else 0), 20)
+        dot(ax, at(x.ai), y + (8 if near else 0), AI, 14, zorder=6)
+        if loud:
+            note = f"{x.gap} places lower, on thin evidence" if not x.firm_rank else f"{x.gap} places lower" if x.gap > 0 else f"{-x.gap} places higher with experts"
+            left = not x.firm_rank
+            text(ax, at(x.rank_low) - 10 if left else max(at(x.rank_high), at(x.ai)) + 12, y, note, SMALL,
+                 ha="right" if left else "left", zorder=3, bbox=dict(fc=band, ec="none", pad=1))
+        for k, _, xx, _ in cols:
+            text(ax, xx, y, str(getattr(x, k)), SMALL, INK if loud else SOFT, bold=loud, ha="center")
+    text(ax, MARGIN, end + 26, "Human ranks are uncertain. The pale bar covers the ranks a character could have (95% interval).", SMALL, SOFT)
+    text(ax, MARGIN, end + 48, "\"?\", gray name, hollow dot and dashes: not enough evidence for a human rank.", SMALL, SOFT)
+    save(fig, "tierlists_compared.png")
+
+
 def complete():
     """ranks.csv with the answers to the other two questions beside each rank. Its expert column is the average of six used by the recorded tests."""
     r = pd.read_csv(OUT / "ranks.csv")
@@ -217,7 +284,7 @@ def main():
     e, a = pd.read_csv(OUT / "expert_panel.csv"), pd.read_csv(OUT / "ai_combined_ranks.csv")
     assert set(r.character) == set(e.character) == set(a.character) == set(CHARS)
     human_list(r, c), expert_list(e, p), ai_list(a)
-    intervals(r), matchups(r), history(r, e, p), three_views(r, e, a, p)
+    intervals(r), matchups(r), history(r, e, p), three_views(r, e, a, p), compared(r, e, a)
     print("images drawn in", OUT)
 
 
