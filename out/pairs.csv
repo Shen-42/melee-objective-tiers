@@ -1,0 +1,326 @@
+a,b,probability,veto_checks,other_checks,above
+Ice Climbers,Jigglypuff,0.5566,False,0.714,False
+Ice Climbers,Peach,0.9711,False,0.929,False
+Ice Climbers,Zelda,0.8907,True,1.0,False
+Ice Climbers,Luigi,0.9761,True,1.0,True
+Ice Climbers,Sheik,0.9992,True,1.0,True
+Ice Climbers,Donkey Kong,0.9952,True,1.0,True
+Ice Climbers,Fox,1.0,True,1.0,True
+Ice Climbers,Pikachu,0.9954,True,1.0,True
+Ice Climbers,Marth,1.0,True,1.0,True
+Ice Climbers,Mr. Game & Watch,0.9992,True,1.0,True
+Ice Climbers,Samus,0.9997,True,1.0,True
+Ice Climbers,Captain Falcon,1.0,True,1.0,True
+Ice Climbers,Ganondorf,0.9996,True,1.0,True
+Ice Climbers,Falco,1.0,True,1.0,True
+Ice Climbers,Dr. Mario,0.9993,True,1.0,True
+Ice Climbers,Yoshi,0.9998,True,1.0,True
+Ice Climbers,Link,0.9999,True,1.0,True
+Ice Climbers,Mario,1.0,True,1.0,True
+Ice Climbers,Young Link,1.0,True,1.0,True
+Ice Climbers,Kirby,0.9992,True,1.0,False
+Ice Climbers,Pichu,1.0,True,1.0,False
+Ice Climbers,Mewtwo,1.0,True,1.0,False
+Ice Climbers,Ness,1.0,True,1.0,False
+Ice Climbers,Roy,1.0,True,1.0,True
+Ice Climbers,Bowser,1.0,True,1.0,False
+Jigglypuff,Peach,0.9545,True,0.857,False
+Jigglypuff,Zelda,0.8866,True,1.0,False
+Jigglypuff,Luigi,0.9764,True,0.929,True
+Jigglypuff,Sheik,0.9993,True,1.0,True
+Jigglypuff,Donkey Kong,0.9923,True,1.0,True
+Jigglypuff,Fox,1.0,True,1.0,True
+Jigglypuff,Pikachu,0.9992,True,1.0,True
+Jigglypuff,Marth,1.0,True,1.0,True
+Jigglypuff,Mr. Game & Watch,0.9995,True,1.0,True
+Jigglypuff,Samus,1.0,True,1.0,True
+Jigglypuff,Captain Falcon,1.0,True,1.0,True
+Jigglypuff,Ganondorf,1.0,True,1.0,True
+Jigglypuff,Falco,1.0,True,1.0,True
+Jigglypuff,Dr. Mario,0.9995,True,1.0,True
+Jigglypuff,Yoshi,1.0,True,1.0,True
+Jigglypuff,Link,0.9999,True,1.0,True
+Jigglypuff,Mario,1.0,True,1.0,True
+Jigglypuff,Young Link,1.0,True,1.0,True
+Jigglypuff,Kirby,0.9997,True,1.0,False
+Jigglypuff,Pichu,1.0,True,1.0,False
+Jigglypuff,Mewtwo,1.0,True,1.0,False
+Jigglypuff,Ness,1.0,True,1.0,False
+Jigglypuff,Roy,1.0,True,1.0,True
+Jigglypuff,Bowser,1.0,True,1.0,False
+Peach,Zelda,0.569,True,0.857,False
+Peach,Luigi,0.7062,True,1.0,False
+Peach,Sheik,0.8825,True,1.0,False
+Peach,Donkey Kong,0.8863,True,1.0,False
+Peach,Fox,0.994,True,1.0,True
+Peach,Pikachu,0.9436,True,1.0,False
+Peach,Marth,0.9976,True,1.0,True
+Peach,Mr. Game & Watch,0.9836,True,1.0,True
+Peach,Samus,0.9896,True,1.0,True
+Peach,Captain Falcon,0.9995,True,1.0,True
+Peach,Ganondorf,0.9901,True,1.0,True
+Peach,Falco,1.0,True,1.0,True
+Peach,Dr. Mario,0.98,True,1.0,True
+Peach,Yoshi,0.9935,True,1.0,True
+Peach,Link,0.996,True,1.0,True
+Peach,Mario,0.9983,True,1.0,True
+Peach,Young Link,0.997,True,1.0,True
+Peach,Kirby,0.9932,True,1.0,False
+Peach,Pichu,0.9996,True,1.0,False
+Peach,Mewtwo,0.9997,True,1.0,False
+Peach,Ness,1.0,True,1.0,False
+Peach,Roy,1.0,True,1.0,True
+Peach,Bowser,1.0,True,1.0,False
+Zelda,Luigi,0.5735,False,0.643,False
+Zelda,Sheik,0.6558,False,0.714,False
+Zelda,Donkey Kong,0.7414,False,1.0,False
+Zelda,Fox,0.8486,False,0.929,False
+Zelda,Pikachu,0.8257,False,1.0,False
+Zelda,Marth,0.8885,False,0.929,False
+Zelda,Mr. Game & Watch,0.8907,True,1.0,False
+Zelda,Samus,0.9418,True,0.857,False
+Zelda,Captain Falcon,0.9422,False,0.929,False
+Zelda,Ganondorf,0.9357,True,0.929,False
+Zelda,Falco,0.9659,True,0.929,False
+Zelda,Dr. Mario,0.9412,True,1.0,False
+Zelda,Yoshi,0.9371,True,1.0,False
+Zelda,Link,0.9541,True,1.0,False
+Zelda,Mario,0.9496,True,1.0,False
+Zelda,Young Link,0.975,True,1.0,False
+Zelda,Kirby,0.9526,True,1.0,False
+Zelda,Pichu,0.9957,True,1.0,False
+Zelda,Mewtwo,0.9973,True,1.0,False
+Zelda,Ness,0.9988,True,1.0,False
+Zelda,Roy,0.9999,True,1.0,False
+Zelda,Bowser,1.0,True,1.0,False
+Luigi,Sheik,0.602,False,0.786,False
+Luigi,Donkey Kong,0.774,False,1.0,False
+Luigi,Fox,0.8978,False,1.0,False
+Luigi,Pikachu,0.8416,False,1.0,False
+Luigi,Marth,0.9331,False,1.0,False
+Luigi,Mr. Game & Watch,0.9156,True,1.0,False
+Luigi,Samus,0.9477,True,1.0,False
+Luigi,Captain Falcon,0.9784,True,1.0,True
+Luigi,Ganondorf,0.9522,False,1.0,False
+Luigi,Falco,0.9824,True,1.0,True
+Luigi,Dr. Mario,0.942,True,1.0,False
+Luigi,Yoshi,0.9682,True,1.0,True
+Luigi,Link,0.9679,True,1.0,True
+Luigi,Mario,0.9843,True,1.0,True
+Luigi,Young Link,0.9748,True,1.0,True
+Luigi,Kirby,0.9715,True,1.0,False
+Luigi,Pichu,0.9972,True,1.0,False
+Luigi,Mewtwo,0.9979,True,1.0,False
+Luigi,Ness,0.9998,True,1.0,False
+Luigi,Roy,1.0,True,1.0,True
+Luigi,Bowser,1.0,True,1.0,False
+Sheik,Donkey Kong,0.7168,True,1.0,False
+Sheik,Fox,0.9457,True,1.0,False
+Sheik,Pikachu,0.8162,True,1.0,False
+Sheik,Marth,0.9411,True,1.0,False
+Sheik,Mr. Game & Watch,0.916,True,1.0,False
+Sheik,Samus,0.9496,True,1.0,False
+Sheik,Captain Falcon,0.993,True,1.0,True
+Sheik,Ganondorf,0.9637,True,1.0,True
+Sheik,Falco,0.9989,True,1.0,True
+Sheik,Dr. Mario,0.9293,True,1.0,False
+Sheik,Yoshi,0.9766,True,1.0,True
+Sheik,Link,0.9737,True,1.0,True
+Sheik,Mario,0.9877,True,1.0,True
+Sheik,Young Link,0.9852,True,1.0,True
+Sheik,Kirby,0.9632,True,1.0,False
+Sheik,Pichu,0.9975,True,1.0,False
+Sheik,Mewtwo,0.9981,True,1.0,False
+Sheik,Ness,1.0,True,1.0,False
+Sheik,Roy,1.0,True,1.0,True
+Sheik,Bowser,1.0,True,1.0,False
+Donkey Kong,Fox,0.5838,False,0.643,False
+Donkey Kong,Pikachu,0.6026,False,0.714,False
+Donkey Kong,Marth,0.6883,False,0.786,False
+Donkey Kong,Mr. Game & Watch,0.7838,True,0.929,False
+Donkey Kong,Samus,0.7751,False,0.786,False
+Donkey Kong,Captain Falcon,0.8206,True,0.929,False
+Donkey Kong,Ganondorf,0.7756,True,0.929,False
+Donkey Kong,Falco,0.8773,True,0.929,False
+Donkey Kong,Dr. Mario,0.7922,True,0.929,False
+Donkey Kong,Yoshi,0.8659,True,1.0,False
+Donkey Kong,Link,0.8823,True,1.0,False
+Donkey Kong,Mario,0.8936,True,1.0,False
+Donkey Kong,Young Link,0.9131,True,1.0,False
+Donkey Kong,Kirby,0.9125,True,1.0,False
+Donkey Kong,Pichu,0.9773,True,1.0,False
+Donkey Kong,Mewtwo,0.9832,True,1.0,False
+Donkey Kong,Ness,0.9976,True,1.0,False
+Donkey Kong,Roy,0.9994,True,1.0,True
+Donkey Kong,Bowser,0.9998,True,1.0,False
+Fox,Pikachu,0.5537,False,0.786,False
+Fox,Marth,0.6869,False,0.786,False
+Fox,Mr. Game & Watch,0.771,True,0.929,False
+Fox,Samus,0.8282,True,0.857,False
+Fox,Captain Falcon,0.9199,False,1.0,False
+Fox,Ganondorf,0.8453,False,0.929,False
+Fox,Falco,0.977,True,1.0,True
+Fox,Dr. Mario,0.8289,True,1.0,False
+Fox,Yoshi,0.9159,True,1.0,False
+Fox,Link,0.9071,True,1.0,False
+Fox,Mario,0.9272,True,1.0,False
+Fox,Young Link,0.938,True,1.0,False
+Fox,Kirby,0.9224,True,1.0,False
+Fox,Pichu,0.986,True,1.0,False
+Fox,Mewtwo,0.989,True,1.0,False
+Fox,Ness,0.9995,True,1.0,False
+Fox,Roy,1.0,True,1.0,True
+Fox,Bowser,1.0,True,1.0,False
+Pikachu,Marth,0.5562,False,0.571,False
+Pikachu,Mr. Game & Watch,0.6843,True,0.929,False
+Pikachu,Samus,0.706,False,0.786,False
+Pikachu,Captain Falcon,0.7589,True,0.857,False
+Pikachu,Ganondorf,0.7557,True,0.929,False
+Pikachu,Falco,0.8399,True,0.929,False
+Pikachu,Dr. Mario,0.7467,True,1.0,False
+Pikachu,Yoshi,0.824,True,1.0,False
+Pikachu,Link,0.8271,True,1.0,False
+Pikachu,Mario,0.8588,True,1.0,False
+Pikachu,Young Link,0.8805,True,1.0,False
+Pikachu,Kirby,0.8794,True,1.0,False
+Pikachu,Pichu,0.967,True,1.0,False
+Pikachu,Mewtwo,0.9711,True,1.0,False
+Pikachu,Ness,0.9948,True,1.0,False
+Pikachu,Roy,0.9994,True,1.0,True
+Pikachu,Bowser,0.9999,True,1.0,False
+Marth,Mr. Game & Watch,0.695,True,0.857,False
+Marth,Samus,0.7291,True,0.786,False
+Marth,Captain Falcon,0.8183,True,0.929,False
+Marth,Ganondorf,0.7295,False,0.857,False
+Marth,Falco,0.9007,True,1.0,False
+Marth,Dr. Mario,0.7573,True,1.0,False
+Marth,Yoshi,0.826,True,1.0,False
+Marth,Link,0.8549,True,1.0,False
+Marth,Mario,0.886,True,1.0,False
+Marth,Young Link,0.8999,True,1.0,False
+Marth,Kirby,0.8866,True,1.0,False
+Marth,Pichu,0.9759,True,1.0,False
+Marth,Mewtwo,0.9826,True,1.0,False
+Marth,Ness,0.9992,True,1.0,False
+Marth,Roy,1.0,True,1.0,True
+Marth,Bowser,1.0,True,1.0,False
+Mr. Game & Watch,Samus,0.5,False,0.571,False
+Mr. Game & Watch,Captain Falcon,0.5174,False,0.571,False
+Mr. Game & Watch,Ganondorf,0.531,False,0.714,False
+Mr. Game & Watch,Falco,0.5821,False,0.786,False
+Mr. Game & Watch,Dr. Mario,0.5692,False,0.643,False
+Mr. Game & Watch,Yoshi,0.6368,True,0.786,False
+Mr. Game & Watch,Link,0.6676,True,0.857,False
+Mr. Game & Watch,Mario,0.686,False,0.929,False
+Mr. Game & Watch,Young Link,0.7439,False,0.929,False
+Mr. Game & Watch,Kirby,0.7556,True,1.0,False
+Mr. Game & Watch,Pichu,0.8957,True,1.0,False
+Mr. Game & Watch,Mewtwo,0.9067,True,1.0,False
+Mr. Game & Watch,Ness,0.9782,True,1.0,False
+Mr. Game & Watch,Roy,0.9915,True,1.0,True
+Mr. Game & Watch,Bowser,0.997,True,1.0,False
+Samus,Captain Falcon,0.5212,False,0.571,False
+Samus,Ganondorf,0.5398,False,0.643,False
+Samus,Falco,0.5932,False,0.857,False
+Samus,Dr. Mario,0.5709,False,0.786,False
+Samus,Yoshi,0.6342,True,0.929,False
+Samus,Link,0.6654,True,0.929,False
+Samus,Mario,0.6879,True,1.0,False
+Samus,Young Link,0.7692,True,0.929,False
+Samus,Kirby,0.7586,True,0.929,False
+Samus,Pichu,0.9044,True,1.0,False
+Samus,Mewtwo,0.925,True,1.0,False
+Samus,Ness,0.9817,True,1.0,False
+Samus,Roy,0.9955,True,1.0,True
+Samus,Bowser,0.9993,True,1.0,False
+Captain Falcon,Ganondorf,0.5235,False,0.643,False
+Captain Falcon,Falco,0.6062,False,0.857,False
+Captain Falcon,Dr. Mario,0.5643,True,0.857,False
+Captain Falcon,Yoshi,0.6565,True,0.857,False
+Captain Falcon,Link,0.6767,True,1.0,False
+Captain Falcon,Mario,0.7252,True,1.0,False
+Captain Falcon,Young Link,0.7794,True,1.0,False
+Captain Falcon,Kirby,0.7781,True,1.0,False
+Captain Falcon,Pichu,0.9294,True,1.0,False
+Captain Falcon,Mewtwo,0.9465,True,1.0,False
+Captain Falcon,Ness,0.9934,True,1.0,False
+Captain Falcon,Roy,0.9997,True,1.0,True
+Captain Falcon,Bowser,0.9998,True,1.0,False
+Ganondorf,Falco,0.5458,False,0.643,False
+Ganondorf,Dr. Mario,0.5415,False,0.786,False
+Ganondorf,Yoshi,0.6047,True,0.857,False
+Ganondorf,Link,0.6251,False,0.929,False
+Ganondorf,Mario,0.6801,False,0.786,False
+Ganondorf,Young Link,0.7349,False,1.0,False
+Ganondorf,Kirby,0.7399,True,1.0,False
+Ganondorf,Pichu,0.9028,True,1.0,False
+Ganondorf,Mewtwo,0.9166,True,1.0,False
+Ganondorf,Ness,0.9782,True,1.0,False
+Ganondorf,Roy,0.9978,True,1.0,True
+Ganondorf,Bowser,0.9987,True,1.0,False
+Falco,Dr. Mario,0.5101,False,0.429,False
+Falco,Yoshi,0.6024,True,0.786,False
+Falco,Link,0.6257,True,1.0,False
+Falco,Mario,0.668,False,0.857,False
+Falco,Young Link,0.732,True,1.0,False
+Falco,Kirby,0.7513,True,1.0,False
+Falco,Pichu,0.9141,True,1.0,False
+Falco,Mewtwo,0.9255,True,1.0,False
+Falco,Ness,0.9926,True,1.0,False
+Falco,Roy,0.9997,True,1.0,True
+Falco,Bowser,0.9998,True,1.0,False
+Dr. Mario,Yoshi,0.5577,True,0.929,False
+Dr. Mario,Link,0.5833,False,0.929,False
+Dr. Mario,Mario,0.6216,False,0.929,False
+Dr. Mario,Young Link,0.6925,False,1.0,False
+Dr. Mario,Kirby,0.688,True,1.0,False
+Dr. Mario,Pichu,0.8658,True,1.0,False
+Dr. Mario,Mewtwo,0.889,True,1.0,False
+Dr. Mario,Ness,0.9725,True,1.0,False
+Dr. Mario,Roy,0.9889,True,1.0,True
+Dr. Mario,Bowser,0.9958,True,1.0,False
+Yoshi,Link,0.5278,False,0.714,False
+Yoshi,Mario,0.5537,False,0.786,False
+Yoshi,Young Link,0.6317,False,0.857,False
+Yoshi,Kirby,0.6714,False,0.857,False
+Yoshi,Pichu,0.8357,True,1.0,False
+Yoshi,Mewtwo,0.8576,True,1.0,False
+Yoshi,Ness,0.9655,True,1.0,False
+Yoshi,Roy,0.9853,True,1.0,True
+Yoshi,Bowser,0.9962,False,1.0,False
+Link,Mario,0.5259,False,0.643,False
+Link,Young Link,0.6027,False,0.857,False
+Link,Kirby,0.6518,False,0.929,False
+Link,Pichu,0.8133,True,1.0,False
+Link,Mewtwo,0.8345,True,1.0,False
+Link,Ness,0.9537,True,1.0,False
+Link,Roy,0.9779,True,1.0,True
+Link,Bowser,0.9901,False,1.0,False
+Mario,Young Link,0.5874,False,0.786,False
+Mario,Kirby,0.6311,True,0.857,False
+Mario,Pichu,0.7928,True,1.0,False
+Mario,Mewtwo,0.8286,True,1.0,False
+Mario,Ness,0.9446,True,1.0,False
+Mario,Roy,0.9797,True,1.0,True
+Mario,Bowser,0.9916,True,1.0,False
+Young Link,Kirby,0.541,False,0.857,False
+Young Link,Pichu,0.7168,True,1.0,False
+Young Link,Mewtwo,0.7607,True,1.0,False
+Young Link,Ness,0.9031,True,1.0,False
+Young Link,Roy,0.9439,True,1.0,False
+Young Link,Bowser,0.9761,True,1.0,False
+Kirby,Pichu,0.6583,False,0.929,False
+Kirby,Mewtwo,0.7083,False,0.929,False
+Kirby,Ness,0.8721,True,1.0,False
+Kirby,Roy,0.905,True,1.0,False
+Kirby,Bowser,0.9572,True,1.0,False
+Pichu,Mewtwo,0.5379,False,0.714,False
+Pichu,Ness,0.744,True,0.929,False
+Pichu,Roy,0.8057,True,0.929,False
+Pichu,Bowser,0.8836,False,1.0,False
+Mewtwo,Ness,0.7103,True,0.929,False
+Mewtwo,Roy,0.7693,True,0.929,False
+Mewtwo,Bowser,0.8653,False,1.0,False
+Ness,Roy,0.5747,False,0.857,False
+Ness,Bowser,0.7258,False,0.857,False
+Roy,Bowser,0.678,False,0.929,False

@@ -139,3 +139,8 @@ Set S finished: 6,192 games, 36 for each of 172 matchups, none invalid. All game
 For 22 identified characters, the human estimate was hidden and predicted (`out/ai.json`). Mean squared error was 0.165 with AI and 0.146 with popularity alone. The difference is +0.019 (95% interval -0.071 to 0.103). The rule needed a fall whose interval excludes zero, so AI is not used. World E had passed. Committed before any character estimate was read.
 
 How strong each AI agent finds a character goes up with how much people play that character, beyond what the human estimate explains: 0.51, 0.49 and 0.32 per unit of log popularity, all with intervals above zero.
+
+## D26. The final ranking, and a look for bugs before committing it
+The headline differs a lot from expert opinion: Ice Climbers, Jigglypuff and Peach lead, Fox is 8th and Falco 15th. The rank correlation with the expert average is 0.64. Before committing it I looked for a bug, not for a better answer.
+
+`checks/simple_model.py` fits a plain ridge regression from scikit-learn that shares no fitting code. With player-in-year and character effects only, its rank correlation with the headline is 0.87. Its top three are Peach, Ice Climbers and Jigglypuff, with Fox 7th and Falco 9th. So the order comes from the data and from comparing players with themselves. Nothing in the model was changed.

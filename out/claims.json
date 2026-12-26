@@ -1,0 +1,302 @@
+{
+ "factor": 1.354,
+ "mix": {
+  "appearances": 2247,
+  "without_games": 80,
+  "tournaments": 35
+ },
+ "levels": {
+  "r64": 9.880124281160308e-16,
+  "r8": 2.160362138308172,
+  "q64": -1.0749216962038448,
+  "q8": 1.7749510404179403,
+  "percentile": 0.9958976749606666
+ },
+ "firm": 20,
+ "not_identified": [
+  "Kirby",
+  "Bowser",
+  "Ness",
+  "Zelda"
+ ],
+ "extrapolated": [
+  "Kirby",
+  "Mewtwo",
+  "Zelda",
+  "Pichu"
+ ],
+ "zelda_moves": 1,
+ "pairs_firm": 190,
+ "pairs_ordered": 0.4,
+ "fixed_effects_correlation": 0.9699248120300751,
+ "checks": 48,
+ "ai": false,
+ "tiers_supported": false,
+ "tiers": [
+  [
+   "Ice Climbers",
+   "Jigglypuff",
+   "Peach"
+  ],
+  [
+   "Luigi",
+   "Sheik",
+   "Donkey Kong",
+   "Fox",
+   "Pikachu",
+   "Marth",
+   "Mr. Game & Watch",
+   "Samus"
+  ],
+  [
+   "Captain Falcon",
+   "Ganondorf",
+   "Falco",
+   "Dr. Mario",
+   "Yoshi",
+   "Link",
+   "Mario",
+   "Young Link"
+  ],
+  [
+   "Roy"
+  ]
+ ],
+ "unplaced": [
+  "Zelda",
+  "Kirby",
+  "Pichu",
+  "Mewtwo",
+  "Ness",
+  "Bowser"
+ ],
+ "sds": {
+  "char": 0.5422391848928932,
+  "level": 0.05642920115949586,
+  "online": 0.08071462073369691,
+  "matchup": 0.2596822042726749,
+  "cost": 0.19062885661899812,
+  "mu": 0.37313252177226836,
+  "first": 2.444677385231941,
+  "step": 0.45736246250283824,
+  "pc": 0.5037031300623377
+ },
+ "games": 456589,
+ "players": 9260,
+ "dropped_players": 24140,
+ "rows": 456589,
+ "equal_neighbours": [
+  [
+   "Ice Climbers",
+   "Jigglypuff"
+  ],
+  [
+   "Jigglypuff",
+   "Peach"
+  ],
+  [
+   "Peach",
+   "Zelda"
+  ],
+  [
+   "Zelda",
+   "Luigi"
+  ],
+  [
+   "Luigi",
+   "Sheik"
+  ],
+  [
+   "Sheik",
+   "Donkey Kong"
+  ],
+  [
+   "Donkey Kong",
+   "Fox"
+  ],
+  [
+   "Fox",
+   "Pikachu"
+  ],
+  [
+   "Pikachu",
+   "Marth"
+  ],
+  [
+   "Marth",
+   "Mr. Game & Watch"
+  ],
+  [
+   "Mr. Game & Watch",
+   "Samus"
+  ],
+  [
+   "Samus",
+   "Captain Falcon"
+  ],
+  [
+   "Captain Falcon",
+   "Ganondorf"
+  ],
+  [
+   "Ganondorf",
+   "Falco"
+  ],
+  [
+   "Falco",
+   "Dr. Mario"
+  ],
+  [
+   "Dr. Mario",
+   "Yoshi"
+  ],
+  [
+   "Yoshi",
+   "Link"
+  ],
+  [
+   "Link",
+   "Mario"
+  ],
+  [
+   "Mario",
+   "Young Link"
+  ],
+  [
+   "Young Link",
+   "Kirby"
+  ],
+  [
+   "Kirby",
+   "Pichu"
+  ],
+  [
+   "Pichu",
+   "Mewtwo"
+  ],
+  [
+   "Mewtwo",
+   "Ness"
+  ],
+  [
+   "Ness",
+   "Roy"
+  ],
+  [
+   "Roy",
+   "Bowser"
+  ]
+ ],
+ "blockers": {
+  "Ice Climbers > Jigglypuff": [
+   "V1 player fixed effects",
+   "V3 offline only"
+  ],
+  "Jigglypuff > Peach": [],
+  "Luigi > Sheik": [
+   "V3 offline only",
+   "V4 players with 50 games on each of two characters",
+   "V6 without the largest Luigi contributor",
+   "V7 cost by main left"
+  ],
+  "Sheik > Donkey Kong": [],
+  "Donkey Kong > Fox": [
+   "V1 player fixed effects",
+   "V6 without the largest Donkey Kong contributor"
+  ],
+  "Fox > Pikachu": [
+   "V3 offline only",
+   "V4 players with 50 games on each of two characters",
+   "V6 without the largest Fox contributor"
+  ],
+  "Pikachu > Marth": [
+   "V1 player fixed effects",
+   "V4 players with 50 games on each of two characters",
+   "V6 without the largest Pikachu contributor",
+   "V7 cost by main left"
+  ],
+  "Marth > Mr. Game & Watch": [],
+  "Mr. Game & Watch > Samus": [
+   "V1 player fixed effects",
+   "V3 offline only",
+   "V5 without Hungrybox",
+   "V5 without Zain",
+   "V6 without the largest Bowser contributor",
+   "V6 without the largest Kirby contributor",
+   "V6 without the largest Luigi contributor",
+   "V6 without the largest Mario contributor",
+   "V6 without the largest Mr. Game & Watch contributor",
+   "V6 without the largest Ness contributor",
+   "V6 without the largest Peach contributor",
+   "V6 without the largest Pichu contributor",
+   "V6 without the largest Roy contributor",
+   "V6 without the largest Sheik contributor",
+   "V6 without the largest Young Link contributor",
+   "V7 cost by main left"
+  ],
+  "Samus > Captain Falcon": [
+   "V3 offline only",
+   "V4 players with 50 games on each of two characters",
+   "V5 without Hungrybox",
+   "V5 without Zain",
+   "V5 without aMSa",
+   "V6 without the largest Bowser contributor",
+   "V6 without the largest Ice Climbers contributor",
+   "V6 without the largest Mr. Game & Watch contributor",
+   "V6 without the largest Young Link contributor",
+   "V7 cost by main left"
+  ],
+  "Captain Falcon > Ganondorf": [
+   "V3 offline only",
+   "V6 without the largest Link contributor"
+  ],
+  "Ganondorf > Falco": [
+   "V4 players with 50 games on each of two characters",
+   "V6 without the largest Donkey Kong contributor",
+   "V6 without the largest Pichu contributor",
+   "V7 cost by main left"
+  ],
+  "Falco > Dr. Mario": [
+   "V4 players with 50 games on each of two characters",
+   "V5 without Hungrybox",
+   "V5 without Zain",
+   "V5 without aMSa",
+   "V6 without the largest Bowser contributor",
+   "V6 without the largest Captain Falcon contributor",
+   "V6 without the largest Donkey Kong contributor",
+   "V6 without the largest Dr. Mario contributor",
+   "V6 without the largest Fox contributor",
+   "V6 without the largest Ice Climbers contributor",
+   "V6 without the largest Kirby contributor",
+   "V6 without the largest Marth contributor",
+   "V6 without the largest Mr. Game & Watch contributor",
+   "V6 without the largest Peach contributor",
+   "V6 without the largest Sheik contributor",
+   "V6 without the largest Yoshi contributor",
+   "V6 without the largest Young Link contributor",
+   "V6 without the largest Zelda contributor"
+  ],
+  "Dr. Mario > Yoshi": [],
+  "Yoshi > Link": [
+   "V1 player fixed effects",
+   "V3 offline only",
+   "V4 players with 50 games on each of two characters",
+   "V6 without the largest Link contributor"
+  ],
+  "Link > Mario": [
+   "V3 offline only",
+   "V4 players with 50 games on each of two characters",
+   "V5 without Axe",
+   "V6 without the largest Bowser contributor",
+   "V6 without the largest Falco contributor",
+   "V6 without the largest Mario contributor",
+   "V6 without the largest Pikachu contributor",
+   "V6 without the largest Samus contributor",
+   "V6 without the largest Young Link contributor",
+   "V7 cost by main left"
+  ],
+  "Mario > Young Link": [
+   "V3 offline only"
+  ]
+ }
+}

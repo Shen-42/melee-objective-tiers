@@ -1,0 +1,49 @@
+check,kind,rank_correlation,firm_rank_correlation,largest_move,who,Mario,Fox,Captain Falcon,Donkey Kong,Kirby,Bowser,Link,Sheik,Ness,Peach,Ice Climbers,Pikachu,Samus,Yoshi,Jigglypuff,Mewtwo,Luigi,Marth,Zelda,Young Link,Dr. Mario,Falco,Pichu,Mr. Game & Watch,Ganondorf,Roy
+O11 spreads halved,other,0.98,0.962,6,Mr. Game & Watch,19,9,12,7,21,26,18,4,24,3,1,10,11,16,2,22,5,8,6,20,15,14,23,17,13,25
+O12 spreads doubled,other,0.979,0.971,4,Kirby,19,7,13,9,17,26,18,6,24,4,2,8,16,20,1,23,5,10,3,21,14,15,22,11,12,25
+O14 online only,other,0.973,0.941,4,Samus,17,7,11,9,21,26,19,6,24,3,1,12,8,15,2,23,4,10,5,20,13,16,22,14,18,25
+O1 baseline H1,other,0.88,0.827,8,Donkey Kong,19,8,11,15,21,26,16,5,22,1,2,13,7,17,4,24,3,9,12,20,14,10,25,18,6,23
+O2 no sorting,other,0.995,0.989,3,Mr. Game & Watch,19,8,11,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,14,13,25
+O3 double sorting,other,0.999,0.997,1,Captain Falcon,19,8,12,7,21,26,18,6,24,3,1,9,13,17,2,23,5,10,4,20,15,16,22,11,14,25
+O4 games from 2022,other,0.954,0.926,8,Samus,21,8,12,7,17,26,16,6,24,4,1,10,20,19,2,22,5,9,3,18,11,14,23,13,15,25
+O5 no switches inside a set,other,0.975,0.955,4,Captain Falcon,19,11,17,8,21,25,20,5,26,3,1,9,12,15,2,22,4,10,6,18,14,16,23,7,13,24
+O6 tournaments with 80 of sets named,other,0.986,0.97,4,Mario,15,9,13,8,21,26,19,6,24,3,1,7,11,18,2,23,5,10,4,20,14,16,22,12,17,25
+O7 similar prior ratings,other,0.931,0.875,9,Mr. Game & Watch,13,10,12,9,23,24,18,4,26,2,1,11,6,17,3,22,5,8,7,19,16,14,21,20,15,25
+O8 off-main only against three or more characters,other,0.983,0.962,4,Yoshi,19,8,14,10,21,26,16,6,24,3,2,7,12,13,1,23,5,9,4,20,18,15,22,11,17,25
+V1 player fixed effects,veto,0.984,0.97,3,Donkey Kong,19,8,13,10,20,26,16,6,24,3,2,11,9,18,1,22,4,7,5,21,17,15,23,12,14,25
+V3 offline only,veto,0.918,0.883,6,Bowser,17,9,12,7,19,20,21,4,26,2,3,5,14,22,1,24,10,11,6,15,18,13,23,16,8,25
+V4 players with 50 games on each of two characters,veto,0.94,0.917,7,Zelda,15,10,9,6,22,26,18,4,24,3,1,8,13,20,2,21,7,5,11,17,14,16,23,12,19,25
+V5 without Axe,veto,0.999,0.998,1,Mario,18,8,13,7,21,26,19,6,24,3,1,9,12,17,2,22,5,10,4,20,16,15,23,11,14,25
+V5 without Hungrybox,veto,0.997,0.992,2,Captain Falcon,19,8,11,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,13,14,25
+V5 without Zain,veto,0.995,0.989,2,Captain Falcon,19,8,11,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,14,16,22,13,15,25
+V5 without aMSa,veto,0.999,0.997,1,Captain Falcon,19,8,12,7,21,26,18,6,24,3,1,9,13,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Bowser contributor,veto,0.996,0.991,2,Captain Falcon,18,8,11,7,21,26,19,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,13,14,25
+V6 without the largest Captain Falcon contributor,veto,0.999,0.998,1,Dr. Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Donkey Kong contributor,veto,0.995,0.989,2,Donkey Kong,19,7,13,9,21,26,18,6,24,3,1,8,12,17,2,23,5,10,4,20,14,15,22,11,16,25
+V6 without the largest Dr. Mario contributor,veto,0.999,0.998,1,Dr. Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Falco contributor,veto,0.997,0.995,2,Mario,17,8,13,7,21,26,19,6,24,3,1,9,12,18,2,22,5,10,4,20,16,15,23,11,14,25
+V6 without the largest Fox contributor,veto,0.999,0.997,1,Fox,19,9,13,7,21,26,18,6,24,3,1,8,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Ganondorf contributor,veto,1.0,1.0,0,Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,11,14,25
+V6 without the largest Ice Climbers contributor,veto,0.997,0.994,2,Dr. Mario,19,8,12,7,21,26,18,6,24,3,1,9,13,17,2,23,5,10,4,20,14,16,22,11,15,25
+V6 without the largest Jigglypuff contributor,veto,1.0,1.0,0,Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,11,14,25
+V6 without the largest Kirby contributor,veto,0.997,0.997,2,Kirby,19,8,13,7,23,26,18,6,24,3,1,9,11,17,2,22,5,10,4,20,15,16,21,12,14,25
+V6 without the largest Link contributor,veto,0.999,0.997,1,Captain Falcon,19,8,14,7,21,26,17,6,24,3,1,9,12,18,2,23,5,10,4,20,16,15,22,11,13,25
+V6 without the largest Luigi contributor,veto,0.997,0.994,2,Mr. Game & Watch,19,8,12,7,21,26,18,5,24,3,1,9,11,17,2,23,6,10,4,20,16,15,22,13,14,25
+V6 without the largest Mario contributor,veto,0.999,0.997,1,Mario,18,8,13,7,21,26,19,6,24,3,1,9,11,17,2,23,5,10,4,20,16,15,22,12,14,25
+V6 without the largest Marth contributor,veto,0.999,0.998,1,Dr. Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Mewtwo contributor,veto,1.0,1.0,0,Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,11,14,25
+V6 without the largest Mr. Game & Watch contributor,veto,0.988,0.974,5,Mr. Game & Watch,19,8,11,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,14,15,22,16,13,25
+V6 without the largest Ness contributor,veto,0.997,0.995,2,Mr. Game & Watch,19,8,12,7,21,26,18,6,24,3,1,9,11,17,2,22,5,10,4,20,16,15,23,13,14,25
+V6 without the largest Peach contributor,veto,0.995,0.989,3,Mr. Game & Watch,19,8,12,7,21,26,18,6,24,3,1,9,11,17,2,23,5,10,4,20,15,16,22,14,13,25
+V6 without the largest Pichu contributor,veto,0.999,0.997,1,Samus,19,8,13,7,21,26,18,6,24,3,1,9,11,17,2,23,5,10,4,20,16,14,22,12,15,25
+V6 without the largest Pikachu contributor,veto,0.998,0.997,1,Mario,18,8,13,7,21,26,19,6,24,3,1,10,12,17,2,22,5,9,4,20,16,15,23,11,14,25
+V6 without the largest Roy contributor,veto,0.996,0.991,3,Mr. Game & Watch,19,8,12,7,21,26,18,6,24,3,1,9,11,17,2,23,5,10,4,20,16,15,22,14,13,25
+V6 without the largest Samus contributor,veto,0.999,0.998,1,Mario,18,8,13,7,21,26,19,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,11,14,25
+V6 without the largest Sheik contributor,veto,0.999,0.997,1,Samus,19,8,13,7,21,26,18,6,24,3,1,9,11,17,2,23,5,10,4,20,15,16,22,12,14,25
+V6 without the largest Yoshi contributor,veto,0.999,0.998,1,Dr. Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V6 without the largest Young Link contributor,veto,0.995,0.991,2,Captain Falcon,18,8,11,7,20,26,19,6,24,3,1,9,12,17,2,23,5,10,4,21,15,16,22,13,14,25
+V6 without the largest Zelda contributor,veto,0.999,0.998,1,Dr. Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,15,16,22,11,14,25
+V7 cost by main left,veto,0.966,0.935,6,Mr. Game & Watch,16,8,12,7,20,26,21,4,25,3,1,10,15,18,2,23,6,9,5,19,14,11,22,17,13,24
+O9 equal mix,other,0.983,0.962,3,Samus,20,7,12,8,21,26,17,5,24,3,2,9,15,19,1,23,6,13,4,18,14,16,22,10,11,25
+O10 top-eight mix,other,0.993,0.985,2,Link,18,8,13,7,21,26,20,6,24,3,2,10,14,17,1,23,5,9,4,19,15,16,22,11,12,25
+O13 other wobbling rule,other,1.0,1.0,0,Mario,19,8,13,7,21,26,18,6,24,3,1,9,12,17,2,23,5,10,4,20,16,15,22,11,14,25

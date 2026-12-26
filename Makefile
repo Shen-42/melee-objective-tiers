@@ -41,6 +41,7 @@ rest:
 	$(PY) -m mot.ai
 	$(PY) -m mot.ai agents
 	$(PY) -m mot.claims $$($(PY) -c "import json; print('ai' if json.load(open('out/ai.json'))['used'] else '')")
+	$(PY) -m checks.simple_model
 	$(PY) -m mot.viability
 	$(MAKE) report
 
