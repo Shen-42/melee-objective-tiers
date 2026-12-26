@@ -29,7 +29,7 @@ def test_numbers_and_length():
     assert all(f"| {name} | {p[k]['all']['logloss']:.4f} |" in F for name, k in
                (("players only", "players only"), ("final", "final"), ("gradient boosting", "gradient boosting")))
     assert p["gradient boosting"]["all"]["logloss"] < p["players only"]["all"]["logloss"] < p["final"]["all"]["logloss"]
-    assert f"{100 - 100 * load('data_shares.json')['offline_share']:.0f}% of the games were online" in T and abs(int(re.search(r"Only (\d+)% of the character pairs", T)[1]) - 100 * c["pairs_ordered"]) < 1
+    assert f"{100 - 100 * load('data_shares.json')['offline_share']:.0f}% of those games were online" in T and abs(int(re.search(r"for only (\d+)% of such pairs", T)[1]) - 100 * c["pairs_ordered"]) < 1
     assert f"{sum(a['games'] for a in load('ai.json')['agents'].values()):,} games" in F
     assert not load("viability_check.json")["beats_usage"] and not any(b["passed"] for b in load("backtest.json").values())
     r = pd.read_csv(OUT / "ranks.csv").set_index("character")
@@ -57,11 +57,13 @@ def test_experts():
     assert f"**Falco** is {h['Falco']}th in results, {x['Falco']}rd with experts and {a['Falco']}th in AI play" in T
     assert f"**Sheik** is {h['Sheik']}th in results, {x['Sheik']}th with experts and {a['Sheik']}nd in AI play" in T
     r = pd.read_csv(OUT / "ranks.csv").set_index("character")
-    assert f"no higher than {r.rank_low['Falco']}th" in T and f"anywhere from {r.rank_low['Zelda']}st to {r.rank_high['Zelda']}th" in T
+    assert f"Falco's goes no higher than {r.rank_low['Falco']}th" in T and f"anywhere from {r.rank_low['Zelda']}st to {r.rank_high['Zelda']}th" in T
     assert f"Ice Climbers have {100 * r.strength['Ice Climbers']:.1f}," in T
     average = lambda f: pd.read_csv(OUT / f).set_index("character").average_place
-    assert f"Fox has {average('expert_panel.csv')['Fox']:.2f}" in T and f"gives Sheik {average('ai_combined_ranks.csv')['Sheik']:.2f}" in T
+    assert f"Fox has {average('expert_panel.csv')['Fox']:.2f}" in T and f"Sheik has {average('ai_combined_ranks.csv')['Sheik']:.2f}" in T
     assert f"supplies {100 * pd.read_csv(OUT / 'switchers.csv').set_index('character').top1_share['Zelda']:.0f}% of the games" in T
+    assert h["Marth"] - x["Marth"] == h["Yoshi"] - x["Yoshi"] == 8 and max(h[c] - a[c] for c in ("Marth", "Yoshi")) < 5 and "by 8 places each" in T
+    assert f"Peach could be as low as {r.rank_high['Peach']}th" in T
     assert max(h["Sheik"], x["Sheik"], a["Sheik"]) == 6 and min(h["Bowser"], x["Bowser"], a["Bowser"]) == 25
 
 
