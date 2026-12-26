@@ -210,6 +210,10 @@ The search covered the 271 names in the world rankings from 2018 to 2026, plus a
 
 **Result: 24 voters, not 50.** Each list was read twice, separately, from the image. The two readings agreed on every place.
 
+**A later audit.** Someone who had not seen the data read ten lists, drawn at random, from their sources and checked those ten players' world rankings. All 260 places and all 20 ranks were right. Two links opened at the wrong moment of the video (aMSa and moky) and one a second early (Spark). The times are corrected. The frame at the cited time was then compared with the data for these three and the other 14 lists, and all matched.
+
+Three dates are not proven by the source: Aklo, Fiction and lloD. Their posts are shown without a date in a video of 4 December 2026, so the lists are no later than that. This changes no rank, since all three count as 2025-26 either way.
+
 ## D33. Three tier lists and four redrawn charts
 **The tier lists now show tier letters.** Before this, no image drew tiers, because the tiers failed the project's own tests. The finding stands: `tiers_supported` is false in `out/claims.json`. The letters on the human list are the grouping that the tier rule would have given. The caption under the image says that it failed and does not show that one character is better than another. The six characters without enough evidence stand in a `?` group at the end and keep their own ranks.
 
