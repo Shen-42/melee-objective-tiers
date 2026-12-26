@@ -209,3 +209,14 @@ Each was made from what the source says, before any panel average was computed.
 The search covered the 271 names in the world rankings from 2018 to 2026, plus a few older ones. "No list found" means that a search on YouTube, and on Twitch where the channel was known, found none. A list posted only on X, Reddit or Discord would be missed.
 
 **Result: 24 voters, not 50.** Each list was read twice, separately, from the image. The two readings agreed on every place.
+
+## D33. Three tier lists and four redrawn charts
+**The tier lists now show tier letters.** Before this, no image drew tiers, because the tiers failed the project's own tests. The finding stands: `tiers_supported` is false in `out/claims.json`. The letters on the human list are the grouping that the tier rule would have given. The caption under the image says that it failed and does not show that one character is better than another. The six characters without enough evidence stand in a `?` group at the end and keep their own ranks.
+
+The expert and AI lists have eight tiers, cut where the squared distance to each tier's average place is smallest (exact one-dimensional k-means). Eight is the number of colors in the target image. It is a way to draw the averages, not a finding. The three lists are never combined.
+
+**Same look everywhere.** `mot/style.py` holds one font, one set of text sizes, one background and one color and marker shape each for human results, experts and AI. Dark and light versions were compared beside the tier lists on both GitHub themes. Dark was chosen: it matches the tier lists, and a white chart glares on a dark page.
+
+**Changes of form.** `rank_intervals.png` has one bar per character in place of two overlaid ranges; the range over checks is in the findings table. `matchups.png` prints only the matchups that the lower-ranked character wins, in place of 650 numbers. `tier_history.png` shows the six largest disagreements large and the other 20 small, in place of 26 equal panels. `ai_human_expert.png` is one set of linked columns in place of separate scatter plots.
+
+To undo: `git revert` the commit. `mot/report.py` only draws; no CSV or JSON depends on it.

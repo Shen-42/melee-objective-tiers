@@ -1,181 +1,201 @@
-"""Redraws every chart from the summaries in out/. No fitting.
+"""Redraws every image from the summaries in out/. No fitting.
 
     python -m mot.report
 """
 import json
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
-from .common import CHARS, DATA, OUT  # noqa: E402
+from . import tierlist
+from .common import CHARS, DATA, OUT
+from .style import (AI, BODY, EXPERT, GRID, HUMAN, INK, LINE, MARGIN, PANEL, PAPER, SMALL, SOFT, WIDTH, canvas, dot, face, header, save, text)
 
-INK, SOFT, GRID, PAPER = "#191919", "#666666", "#e4e4e4", "#ffffff"
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-TIERS = ["#1757ac", "#2370cd", "#338ced", "#6aabf1", "#84b9f3", "#9dc8f7", "#b6d5f8", "#cce3fd"]
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT,
-                     "ytick.color": INK, "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
-                     "xtick.bottom": False, "ytick.left": False, "grid.color": GRID, "grid.linewidth": .8, "axes.axisbelow": True,
-                     "figure.facecolor": PAPER, "axes.facecolor": PAPER, "savefig.dpi": 150})
+LETTERS = ["S", "A", "B+", "B-", "C+", "C-", "D", "F"]
 
 
-def title(fig, head, sub, x=.02, top=.98, gap=.045):
-    fig.text(x, top, head, size=15, weight="bold", va="top")
-    fig.text(x, top - gap, sub, size=9.5, color=SOFT, va="top", linespacing=1.4)
+# ---------------------------------------------------------------- tier lists
+def human_list(r, c):
+    s = r.set_index("character")
+    names = [*zip(("S", "A", "B", "C"), ("S", "A", "B+", "C+"), c["tiers"]), ("?", "F", c["unplaced"])]
+    tiers = [(label, style, [(str(s["rank"][x]), x, f"{100 * s.strength[x]:.1f}") for x in sorted(members, key=lambda x: s["rank"][x])]) for label, style, members in names]
+    caption = ("Human play. The number is the estimated win rate (%) between equal players at top-64 level. The letters are a visual grouping that failed "
+               "this project's own checks, so they do not show that one character is better than another. ? means not enough evidence.")
+    tierlist.draw(tiers, caption).save(OUT / "tierlist_human.png", optimize=True)
 
 
-def save(fig, name):
-    fig.savefig(OUT / name, facecolor=PAPER)
-    plt.close(fig)
+def grouped(t, rank, value):
+    """Eight tiers from average places."""
+    rows, tiers = iter(t.to_dict("records")), []
+    for name, n in zip(LETTERS, tierlist.split(t[value], len(LETTERS))):
+        tiers.append((name, name, [(str(x[rank]), x["character"], f"{x[value]:.2f}") for x in (next(rows) for _ in range(n))]))
+    return tiers
 
 
-def tierlist(r, c):
-    """One row per tier; without supported tiers, one row of ranks."""
-    placed = r[r.firm_rank]
-    if c["tiers_supported"]:
-        rows = [(str(i + 1), [r[r.character == x].iloc[0] for x in t]) for i, t in enumerate(c["tiers"])]
-    else:
-        rows = [("", [x for _, x in placed.iterrows()])]
-    rows.append(("?", [r[r.character == x].iloc[0] for x in c["unplaced"]]))
-    per, W, H = 6, 1.72, .82
-    lines = [max(1, -(-len(x) // per)) for _, x in rows]
-    h = sum(n * H + .16 for n in lines) + 2.35
-    fig = plt.figure(figsize=(12, h))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(0, 12), ylim=(0, h))
-    ax.axis("off")
-    ax.text(.3, h - .3, "Super Smash Bros. Melee: which characters win between equal players", size=17, weight="bold", va="top")
-    sub = (f"Expected offline win rate at top-64 level, from {c['games'] / 1e6:.2f} million games to June 2024, 88% of them online. "
-           + ("A new tier starts only where the evidence\nputs the tier's first character above the next one. " if c["tiers_supported"]
-              else "The checks do not support\n\"A is above B\" claims, so no tier lines are drawn. ")
-           + "Small print: win rate, then the 95% rank interval.")
-    ax.text(.3, h - .72, sub, size=9.5, color=SOFT, va="top", linespacing=1.45)
-    y = h - 1.5
-    for k, ((name, chars), n) in enumerate(zip(rows, lines)):
-        top, height = y, n * H
-        last = name == "?"
-        col = "#d9d9d9" if last else TIERS[min(k, len(TIERS) - 1)]
-        ax.add_patch(plt.Rectangle((.3, top - height), .95, height, color=col, lw=0))
-        ax.text(.775, top - height / 2, name or "All", size=20 if not last else 18, weight="bold", ha="center", va="center",
-                color=PAPER if not last and k < 3 else INK)
-        for j, x in enumerate(chars):
-            a, b = 1.35 + (j % per) * W, top - (j // per) * H
-            ax.add_patch(plt.Rectangle((a, b - H + .05), W - .07, H - .05, color="#f3f3f3", lw=0))
-            ax.text(a + .09, b - .27, f"{x['rank']}. {x.character}" + ("†" if x.carried_over_from_online else ""), size=8.2 if len(x.character) > 14 else 9.5, weight="bold", va="center")
-            ax.text(a + .09, b - .56, f"{100 * x.strength:.1f}%   {x.rank_low} to {x.rank_high}", size=8.5, color=SOFT, va="center")
-        y -= height + .16
-    ax.text(.3, y - .12, "\"?\" means not enough evidence to place: one player supplies too much of it, or too few play the character at this level.\n"
-            "The order is the estimate, not a claim that one is above the next. † Too few offline games: carried over from online play.", size=9, color=SOFT, va="top", linespacing=1.6)
-    save(fig, "tierlist.png")
+def expert_list(e, p):
+    caption = (f"Experts. The number is the average place given by {p['voters']} players who have each been ranked in the world top 100. "
+               f"Their lists date from {p['first_year']} to {p['last_year']}. This is opinion.")
+    tierlist.draw(grouped(e, "expert_rank", "average_place"), caption).save(OUT / "tierlist_experts.png", optimize=True)
+
+
+def ai_list(a):
+    caption = ("AI play. The number is the average place across three AI agents playing themselves. It mixes a character's strength with how well "
+               "the AI plays it, and the AIs learned from human games.")
+    tierlist.draw(grouped(a, "ai_rank", "average_place"), caption).save(OUT / "tierlist_ai.png", optimize=True)
+
+
+# ---------------------------------------------------------------- charts
+def name(ax, x, y, row, size=BODY, **k):
+    """A character's name. Those without enough evidence are gray and carry a question mark."""
+    text(ax, x, y, row.character + ("" if row.firm_rank else " ?"), size, INK if row.firm_rank else SOFT, **k)
 
 
 def intervals(r):
-    r = r.sort_values("rank", ascending=False)
-    y = np.arange(len(r))
-    fig = plt.figure(figsize=(9, 9.6))
-    ax = fig.add_axes([.2, .07, .76, .8])
-    ax.hlines(y, r.rank_best_in_checks, r.rank_worst_in_checks, color="#cfcfcf", lw=7, label="Range over all check refits")
-    ax.hlines(y, r.rank_low, r.rank_high, color=BLUE, lw=2, label="95% interval")
-    f = r.firm_rank.to_numpy()
-    ax.scatter(r["rank"][f], y[f], s=60, color=BLUE, edgecolor=PAPER, lw=1.5, zorder=3, label="Estimate, firm rank")
-    ax.scatter(r["rank"][~f], y[~f], s=48, facecolor=PAPER, edgecolor=BLUE, lw=1.8, zorder=3, label="Estimate, not enough evidence")
-    ax.set_yticks(y, r.character)
-    ax.set(xlim=(.3, 26.7), ylim=(-.7, len(r) - .3), xlabel="Rank (1 is best)")
-    ax.set_xticks([1, 5, 10, 15, 20, 26])
-    ax.grid(axis="x")
-    ax.legend(loc="upper right", frameon=False, fontsize=9)
-    title(fig, "How sure each rank is", "Strength at top-64 level, offline. Wide bars mean the data cannot tell.", gap=.035)
+    """How sure is each rank?"""
+    top, step = 178, 31
+    fig, ax = canvas(top + 26 * step + 62)
+    header(ax, ["Three characters are near the top.", "The order of the middle is mostly unknown."],
+           ["Each bar covers the ranks a character could have: the 95% interval from human results.", "The dot is the best estimate. A short bar means a surer rank."])
+    X = lambda k: 262 + (k - 1) * 18.4
+    end = top + 26 * step
+    for k in (1, 5, 10, 15, 20, 26):
+        ax.plot([X(k)] * 2, [top - 8, end - 8], color=GRID, lw=.8, zorder=0)
+        text(ax, X(k), top - 20, str(k), SMALL, SOFT, ha="center")
+    text(ax, X(1) - 14, top - 20, "Rank", SMALL, SOFT, ha="right")
+    text(ax, 806, top - 20, "Range", SMALL, SOFT, ha="right")
+    for i, x in enumerate(r.sort_values("rank").itertuples()):
+        y = top + (i + .3) * step
+        face(ax, x.character, MARGIN + 13, y, 26, faded=not x.firm_rank)
+        name(ax, MARGIN + 36, y, x)
+        if x.firm_rank:
+            ax.plot([X(x.rank_low), X(x.rank_high)], [y, y], color=HUMAN, alpha=.5, lw=8 * .72, solid_capstyle="butt", zorder=2)
+        else:
+            ax.plot([X(x.rank_low), X(x.rank_high)], [y, y], color=LINE, lw=2 * .72, ls=(0, (3, 2)), zorder=2)
+        dot(ax, X(x.rank), y, HUMAN, 14, hollow=not x.firm_rank)
+        text(ax, 806, y, f"{x.rank_low} to {x.rank_high}", SMALL, SOFT, ha="right")
+    y = end + 20
+    ax.plot([MARGIN, MARGIN + 36], [y, y], color=LINE, lw=2 * .72, ls=(0, (3, 2)))
+    dot(ax, MARGIN + 18, y, HUMAN, 14, hollow=True)
+    text(ax, MARGIN + 46, y, "Gray name, dashed line and \"?\": not enough evidence to place this character.", SMALL, SOFT)
     save(fig, "rank_intervals.png")
 
 
 def matchups(r):
-    order = r.sort_values("rank").character.tolist()
+    """Who beats whom?"""
+    s = r.sort_values("rank").reset_index(drop=True)
+    order = s.character.tolist()
     m = pd.read_csv(OUT / "matchups.csv", index_col=0).loc[order, order].to_numpy() * 100
-    np.fill_diagonal(m, np.nan)
-    cm = LinearSegmentedColormap.from_list("d", ["#dc3c3d", "#f3a9a4", "#efefef", "#9dc8f7", "#1757ac"])
-    cm.set_bad(PAPER)
-    fig = plt.figure(figsize=(12, 12.2))
-    ax = fig.add_axes([.125, .02, .845, .775])
-    lim = max(10, np.ceil(np.nanmax(abs(m - 50))))
-    im = ax.pcolormesh(m, cmap=cm, vmin=50 - lim, vmax=50 + lim, edgecolor=PAPER, lw=1.2)
+    low, side = 55, 24.6
+    left, top = 184, 178
+    fig, ax = canvas(top + 26 * side + 84)
+    upsets = [(i, j) for i in range(26) for j in range(i) if m[i, j] >= low]
+    best = max(upsets, key=lambda q: m[q])
+    assert (order[best[0]], order[best[1]]) == ("Peach", "Ice Climbers")
+    header(ax, ["The higher-ranked character usually wins.", "Peach beating Ice Climbers is the biggest exception."],
+           ["Read along a row: green means that character is favored, pink means it is not.", f"Numbered boxes are upsets: the lower-ranked character wins {low}% or more of games."])
+    cm = LinearSegmentedColormap.from_list("d", ["#e0609f", "#8d4a6c", "#383838", "#5f7f36", "#a3cf4e"])
+    lim = 38
     for i in range(26):
+        y = top + (i + .5) * side
+        face(ax, order[i], left - 16, y, 22, faded=not s.firm_rank[i])
+        name(ax, left - 32, y, s.loc[i], SMALL, ha="right")
+        face(ax, order[i], left + (i + .5) * side, top - 15, 22, faded=not s.firm_rank[i])
         for j in range(26):
             if i != j:
-                ax.text(j + .5, i + .5, f"{m[i, j]:.0f}", ha="center", va="center", size=7.5, color=PAPER if abs(m[i, j] - 50) > .72 * lim else INK)
-    ax.set_xticks(np.arange(26) + .5, order, rotation=55, ha="left", size=9)
-    ax.set_yticks(np.arange(26) + .5, order, size=9)
-    ax.xaxis.tick_top()
-    ax.invert_yaxis()
-    ax.spines[:].set_visible(False)
-    c = fig.add_axes([.71, .955, .26, .012])
-    b = fig.colorbar(im, cax=c, orientation="horizontal")
-    b.outline.set_visible(False)
-    b.ax.tick_params(labelsize=8)
-    title(fig, "Estimated matchups between equal players", "The row character's chance to win a game, in percent. Offline, on mains. Rare matchups are pulled\n"
-          "towards what the two characters' overall strengths predict.", gap=.03)
+                ax.add_patch(plt.Rectangle((left + j * side + .7, top + i * side + .7), side - 1.4, side - 1.4, color=cm((m[i, j] - 50 + lim) / (2 * lim)), lw=0))
+    for i, j in upsets:
+        ax.add_patch(plt.Rectangle((left + j * side + 1.2, top + i * side + 1.2), side - 2.4, side - 2.4, fc="none", ec=INK, lw=1.2, zorder=4))
+        text(ax, left + (j + .5) * side, top + (i + .5) * side + .5, f"{m[i, j]:.0f}", SMALL, INK, bold=True, ha="center", zorder=5)
+    y = top + 26 * side + 26
+    for k in range(120):
+        ax.add_patch(plt.Rectangle((left + 118 + k * 2, y - 6), 2.2, 12, color=cm(k / 119), lw=0))
+    text(ax, left + 108, y, f"wins {50 - lim}%", SMALL, SOFT, ha="right")
+    text(ax, left + 118 + 250, y, f"wins {50 + lim}%", SMALL, SOFT)
+    text(ax, MARGIN, y + 30, "Rows and columns are in rank order. Gray portraits: not enough evidence. Rare matchups are partly guesses.", SMALL, SOFT)
     save(fig, "matchups.png")
 
 
-def history(r):
+def history(r, e, p):
+    """How has opinion of each character changed, and where does this project disagree?"""
     o = pd.read_csv(DATA / "official_lists.csv", parse_dates=["date"])
-    e = pd.read_csv(OUT / "experts.csv").set_index("character")
-    now = pd.read_csv(DATA / "expert_lists.csv", parse_dates=["date"]).date.max()
-    order = r.sort_values("rank").character.tolist()
-    fig, axes = plt.subplots(5, 6, figsize=(12, 10.4), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.05, right=.985, top=.86, bottom=.05, hspace=.38, wspace=.12)
-    for ax, c in zip(axes.ravel(), order + [None] * 4):
-        if c is None:
-            ax.axis("off")
-            continue
-        t = o[o.character == c].sort_values("date")
-        ax.plot(t.date, t["rank"], color=BLUE, lw=2, solid_capstyle="round", label="Official list")
-        ax.scatter([now], [e.expert_rank[c]], s=46, color=ORANGE, edgecolor=PAPER, lw=1.2, zorder=3, label="Average of six experts, 2025-26")
-        ax.scatter([pd.Timestamp("2024-06-23")], [r.set_index("character")["rank"][c]], s=46, color=AQUA, marker="D", edgecolor=PAPER, lw=1.2, zorder=3,
-                   label="This project's strength rank")
-        ax.set_title(c, size=9.5, loc="left", pad=3, color=INK)
-        ax.set(ylim=(27, 0), xlim=(pd.Timestamp("2002-01-01"), pd.Timestamp("2028-01-01")))
-        ax.set_yticks([1, 13, 26])
-        ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in (2005, 2015, 2025)], ["2005", "2015", "2025"])
-        ax.tick_params(labelsize=8, labelcolor=SOFT)
-        ax.grid(axis="y")
-    h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower right", bbox_to_anchor=(.985, .06), frameon=False, fontsize=9.5)
-    title(fig, "Where each character has been ranked since 2002", f"Rank on the {o.list.nunique()} official community lists, with today's expert average and this project's estimate. 1 is best.", gap=.032)
+    s = r.set_index("character")
+    s["expert"] = e.set_index("character").expert_rank
+    s["gap"] = (s["rank"] - s.expert).abs()
+    s = s.sort_values(["gap", "rank"], ascending=[False, True]).reset_index()
+    big, small = s[:6], s[6:]
+    worst = big.iloc[0]
+    fig, ax = canvas(1210)
+    header(ax, [f"Players have rated {worst.character} low since 2003.", f"This project puts {worst.character} {worst['rank']}th, but on thin evidence."] if worst.character == "Zelda" else ["", ""],
+           [f"Gray line: rank on the {o.list.nunique()} official lists, 2002 to 2021. 1st is at the top.", "The six largest disagreements come first."])
+    y = 164
+    for x, c, t in ((MARGIN + 6, EXPERT, f"Average of {p['voters']} experts"), (MARGIN + 220, HUMAN, "This project (bar: possible ranks)"), (MARGIN + 486, None, "This project, not enough evidence")):
+        dot(ax, x, y, c or HUMAN, 13, hollow=c is None)
+        text(ax, x + 14, y, t, SMALL, INK)
+    year = lambda d: d.year + d.day_of_year / 366
+    def panel(x, x0, y0, w, h, large):
+        ax.add_patch(plt.Rectangle((x0, y0), w, h, color=PANEL, lw=0))
+        side = 32 if large else 24
+        face(ax, x.character, x0 + 8 + side / 2, y0 + 8 + side / 2, side, faded=not x.firm_rank)
+        name(ax, x0 + side + 16, y0 + 8 + side / 2 + .5, x, (17 if len(x.character) < 15 else BODY) if large else SMALL if len(x.character) < 13 else 13, bold=large)
+        a, b = x0 + (30 if large else 12), x0 + w - (52 if large else 38)
+        t0, t1 = y0 + side + 24, y0 + h - (28 if large else 12)
+        X, Y = (lambda v: a + (v - 2002) / 19.3 * (b - a)), (lambda v: t0 + (v - 1) / 25 * (t1 - t0))
+        for k in (1, 26):
+            ax.plot([a, x0 + w - 8], [Y(k)] * 2, color="#454545", lw=.7, zorder=1)
+            if large:
+                text(ax, a - 7, Y(k), str(k), SMALL, SOFT, ha="right")
+        t = o[o.character == x.character].sort_values("date")
+        ax.plot([X(year(d)) for d in t.date], [Y(v) for v in t["rank"]], color="#d0d0d0", lw=1.6 if large else 1.3, zorder=2, solid_joinstyle="round")
+        q = b + (16 if large else 12)
+        dot(ax, q - 6, Y(x.expert), EXPERT, 13 if large else 11)
+        ax.plot([q + 9] * 2, [Y(x.rank_low), Y(x.rank_high)], color=HUMAN, alpha=.45, lw=4 if x.firm_rank else 1.6, ls="-" if x.firm_rank else (0, (2, 1.2)), solid_capstyle="butt", zorder=3)
+        dot(ax, q + 9, Y(x["rank"]), HUMAN, 13 if large else 11, hollow=not x.firm_rank)
+        if large:
+            for v, z in ((2002, "2002"), (2021, "2021")):
+                text(ax, X(v), t1 + 16, z, SMALL, SOFT, ha="left" if v == 2002 else "right")
+            text(ax, x0 + w - 10, y0 + 8 + side / 2, f"{x.gap:.0f} apart", SMALL, SOFT, ha="right")
+    w, h, g = 250, 200, 16
+    for i, x in big.iterrows():
+        panel(x, MARGIN + i % 3 * (w + g), 190 + i // 3 * (h + 12), w, h, True)
+    text(ax, MARGIN, 190 + 2 * (h + 12) + 14, "The other 20, from most to least disagreement", BODY, INK, bold=True)
+    w2, h2, g2 = 147.6, 128, 11
+    for i, (_, x) in enumerate(small.iterrows()):
+        panel(x, MARGIN + i % 5 * (w2 + g2), 190 + 2 * (h + 12) + 34 + i // 5 * (h2 + 9), w2, h2, False)
     save(fig, "tier_history.png")
 
 
-def three_views(r):
-    """Each agent, the human estimate and the experts, one row per character."""
-    e = pd.read_csv(OUT / "experts.csv").set_index("character").expert_rank
-    a = pd.read_csv(OUT / "ai_ranks.csv").set_index("character")
-    r = r.sort_values("rank", ascending=False)
-    y = np.arange(len(r))
-    fig, axes = plt.subplots(1, len(a.columns), figsize=(4.1 * len(a.columns) + 1, 9.6), sharey=True)
-    axes = np.atleast_1d(axes)
-    fig.subplots_adjust(left=.145, right=.985, top=.83, bottom=.06, wspace=.08)
-    for ax, k in zip(axes, a.columns):
-        v = np.c_[r.rank_without_ai, e[r.character], a[k][r.character]]
-        ax.hlines(y, v.min(1), v.max(1), color="#d4d4d4", lw=2)
-        for i, col, mk, lab in ((2, AQUA, "D", "AI self-play"), (1, ORANGE, "s", "Average of six experts"), (0, BLUE, "o", "Human results")):
-            near = (np.abs(v - v[:, [i]]) < .6).sum(1) > 1    # markers that would hide each other sit above and below the line
-            x, off = v[:, i], np.where(near, (i - 1) * .24, 0)
-            ax.scatter(x, y + off, s=50, color=col, marker=mk, edgecolor=PAPER, lw=1.2, zorder=3, label=lab)
-        ax.set_title(k, size=11, loc="left", color=INK)
-        ax.set(xlim=(.2, 26.8), ylim=(-.7, len(r) - .3), xlabel="Rank (1 is best)")
-        ax.set_xticks([1, 10, 20, 26])
-        ax.grid(axis="x")
-    axes[0].set_yticks(y, r.character)
-    h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper left", bbox_to_anchor=(.01, .915), ncol=3, frameon=False, fontsize=9.5)
-    title(fig, "AI, human results and experts", "AI ranks come from an agent playing itself, so they mix a character's strength with the agent's skill at it.", gap=.033)
+def three_views(r, e, a, p):
+    """Where do the three tier lists agree and disagree?"""
+    s = r.set_index("character")
+    ranks = pd.DataFrame(dict(AI=a.set_index("character").ai_rank, Experts=e.set_index("character").expert_rank.rank(method="first").astype(int), Human=s["rank"])).loc[s.index]
+    top, step, side = 196, 30, 27
+    fig, ax = canvas(top + 26 * step + 64)
+    c = p["rank_correlation"]
+    header(ax, ["AI play agrees with experts more than", "it agrees with human results."],
+           ["Each line follows one character through the three lists. Flat lines mean agreement.", "Bold lines move 8 places or more between experts and human results."])
+    xs = dict(AI=196, Experts=415, Human=634)
+    Y = lambda k: top + (k - .5) * step
+    for k, col, t in (("AI", AI, "AI play"), ("Experts", EXPERT, f"{p['voters']} experts"), ("Human", HUMAN, "Human results")):
+        dot(ax, xs[k] - 44, top - 22, col, 13)
+        text(ax, xs[k] - 32, top - 22, t, BODY, bold=True)
+    for ch, v in ranks.iterrows():
+        loud = abs(v.Experts - v.Human) >= 8
+        for u, w in (("AI", "Experts"), ("Experts", "Human")):
+            ax.plot([xs[u] + side / 2 + 2, xs[w] - side / 2 - 2], [Y(v[u]), Y(v[w])], color=(HUMAN if v.Human < v.Experts else EXPERT) if loud else "#5a5a5a",
+                    lw=2.6 if loud else 1.1, zorder=2 if loud else 1, ls="-" if s.firm_rank[ch] or not loud else (0, (3, 1.6)), solid_capstyle="round")
+        for k, x in xs.items():
+            face(ax, ch, x, Y(v[k]), side, faded=k == "Human" and not s.firm_rank[ch])
+        text(ax, xs["AI"] - 22, Y(v.AI), f"{ch}  {v.AI}", SMALL, INK, ha="right")
+        text(ax, xs["Human"] + 22, Y(v.Human), f"{v.Human}  {ch}" + ("" if s.firm_rank[ch] else " ?"), SMALL, INK if s.firm_rank[ch] else SOFT)
+    text(ax, MARGIN, top + 26 * step + 18, "Blue: higher in human results. Orange: higher with experts. \"?\" and dashes: not enough evidence.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 40, "Human ranks are uncertain, often by five places or more in either direction.", SMALL, SOFT)
     save(fig, "ai_human_expert.png")
 
 
 def complete():
-    """ranks.csv with the answers to the other two questions beside each rank."""
+    """ranks.csv with the answers to the other two questions beside each rank. Its expert column is the average of six used by the recorded tests."""
     r = pd.read_csv(OUT / "ranks.csv")
     e = pd.read_csv(OUT / "experts.csv").set_index("character")
     r["expert_average_position"] = r.character.map(e.average_position)
@@ -188,12 +208,12 @@ def complete():
 
 def main():
     r = complete()
-    c = json.loads((OUT / "claims.json").read_text())
-    assert set(r.character) == set(CHARS)
-    tierlist(r, c), intervals(r), matchups(r), history(r)
-    if (OUT / "ai_ranks.csv").exists():
-        three_views(r)
-    print("charts drawn in", OUT)
+    c, p = (json.loads((OUT / f).read_text()) for f in ("claims.json", "expert_panel.json"))
+    e, a = pd.read_csv(OUT / "expert_panel.csv"), pd.read_csv(OUT / "ai_combined_ranks.csv")
+    assert set(r.character) == set(e.character) == set(a.character) == set(CHARS)
+    human_list(r, c), expert_list(e, p), ai_list(a)
+    intervals(r), matchups(r), history(r, e, p), three_views(r, e, a, p)
+    print("images drawn in", OUT)
 
 
 if __name__ == "__main__":

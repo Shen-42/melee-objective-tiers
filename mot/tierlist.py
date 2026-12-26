@@ -86,6 +86,20 @@ def wrap(text, width, size):
     return lines
 
 
+def split(values, k):
+    """Cuts sorted values into the k runs with the least squared distance to their own means: exact k-means on a line. Returns run lengths."""
+    v = np.asarray(values, float)
+    n, cost = len(v), lambda a, b: ((v[a:b] - v[a:b].mean()) ** 2).sum()
+    best = {(0, 0): (0., None)}
+    for j in range(1, k + 1):
+        for b in range(j, n + 1):
+            best[j, b] = min((best[j - 1, a][0] + cost(a, b), a) for a in range(j - 1, b) if (j - 1, a) in best)
+    ends = [n]
+    for j in range(k, 0, -1):
+        ends.append(best[j, ends[-1]][1])
+    return np.diff(ends[::-1]).tolist()
+
+
 def draw(tiers, caption=None):
     """tiers: (label, style, [(rank, character, value), ...]) from best to worst, all as text. Returns a picture."""
     places = [(label, style, *x) for label, style, members in tiers for x in members]
