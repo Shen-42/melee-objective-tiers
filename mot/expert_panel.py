@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from .common import CHARS, DATA, OUT
 
@@ -49,7 +50,7 @@ def main():
     t["rank_2025_26_lists"] = rank(trimmed(groups["recent"]))
     t["rank_top_50_voters"] = rank(trimmed(groups["top50"]))
     t = t.sort_values(["expert_rank", "plain_average"])
-    t.round(3).to_csv(OUT / "expert_panel.csv", index=False)
+    t.round(4).to_csv(OUT / "expert_panel.csv", index=False)
 
     s = t.set_index("character")
     ours = pd.read_csv(OUT / "ranks.csv").set_index("character")
@@ -63,11 +64,14 @@ def main():
     corr = lambda x: float(s.average_place.corr(x[s.index], method="spearman"))
     order = sorted(votes.index)
     gaps = [float(np.abs(votes.loc[a] - votes.loc[b]).mean()) for i, a in enumerate(order) for b in order[:i]]
+    own = np.array([np.mean([votes.loc[n, c] - votes.drop(n)[c].mean() for c in people.mains[n].split("/")]) for n in votes.index])
+    margin = float(stats.t.ppf(.975, len(own) - 1) * own.std(ddof=1) / len(own) ** .5)
     years = lists.date.dt.year
     loose = lists.ordered_within_tier.eq("no").groupby(lists.expert).mean()
     out = dict(voters=len(votes), voters_2025_26=len(groups["recent"]), voters_top_50=len(groups["top50"]), dropped_at_each_end=math.floor(TRIM * len(votes) + .5),
                first_year=int(years.min()), last_year=int(years.max()), unordered_lists=int((loose == 1).sum()), partly_ordered_lists=int(loose.between(0, 1, inclusive="neither").sum()),
                mean_gap_between_two_experts=float(np.mean(gaps)),
+               own_main_against_other_voters=dict(places=float(own.mean()), low=float(own.mean() - margin), high=float(own.mean() + margin)),
                rank_correlation=dict(human_results=corr(ours["rank"]), human_results_top8=corr(ours.rank_top8_level), six_experts=corr(six), official_list_13=corr(last),
                                      popularity=corr(-popularity), codsi=corr(codsi), **{f"ai {k}": corr(ai[k]) for k in ai}),
                largest_move={k: int((s[f"rank_{k}"] - s.expert_rank).abs().max()) for k in ("plain_average", "2025_26_lists", "top_50_voters")})

@@ -8,6 +8,11 @@
  "unordered_lists": 3,
  "partly_ordered_lists": 1,
  "mean_gap_between_two_experts": 1.7789855072463767,
+ "own_main_against_other_voters": {
+  "places": -1.971467391304348,
+  "low": -3.203544969497103,
+  "high": -0.7393898131115926
+ },
  "rank_correlation": {
   "human_results": 0.6492307692307692,
   "human_results_top8": 0.5835897435897436,

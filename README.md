@@ -1,53 +1,95 @@
 # Melee characters, ranked from evidence
 
-Which Super Smash Bros. Melee characters win when the two players are equally good? This estimates it for all 26 NTSC characters by comparing players with themselves on different characters, in 456,589 first games of sets up to June 2024. The estimates are for offline play, but 88% of the games were online.
+**Which Melee characters win when both players are equally good?** This project estimates it for all 26 characters by comparing players with themselves on different characters, in 456,589 games up to June 2024. It sets that answer beside expert opinion and AI play.
 
-![Strength list](out/tierlist.png)
+**[Read the findings](docs/findings.md)**
 
-Each rank is followed by its 95% interval: 1 Ice Climbers (1-3), 2 Jigglypuff (1-3), 3 Peach (2-6), 4 Zelda* (1-14), 5 Luigi (3-11), 6 Sheik (3-10), 7 Donkey Kong (3-18), 8 Fox (6-13), 9 Pikachu (4-20), 10 Marth (6-16), 11 Mr. Game & Watch† (5-22), 12 Samus (6-21), 13 Captain Falcon (9-20), 14 Ganondorf (6-21), 15 Falco (11-20), 16 Dr. Mario (6-22), 17 Yoshi† (7-23), 18 Link (6-23), 19 Mario (7-23), 20 Young Link† (7-24), 21 Kirby* (6-25), 22 Pichu* (11-26), 23 Mewtwo* (11-26), 24 Ness* (18-26), 25 Roy† (20-26), 26 Bowser* (21-26).
+> The human ranking is uncertain, and its tiers failed this project's own checks. Use the order as an estimate. It is not proof that one character is better than another.
 
-\* Not enough evidence to place. † Offline evidence is too thin, so the rank is carried over from online play.
+## The tier lists
 
-**Main finding: the data do not support a tier list.** The method failed some of its own tests, so claims that one character is above another are not supported and no tier lines are drawn. The order also differs a lot from expert opinion.
+**Human play.** The estimated win rate between equal players at the level of a top-64 finisher at a large tournament. A `?` means there is not enough evidence.
+
+![Tier list from human results](out/tierlist_human.png)
+
+**Experts.** The average place given by 24 players, each ranked in the world top 100 at some point. This is opinion.
+
+![Tier list from 24 experts](out/tierlist_experts.png)
+
+**AI play.** The average place across three AI agents that each played against themselves. It mixes a character's strength with how well the AI plays it.
+
+![Tier list from AI play](out/tierlist_ai.png)
+
+All three put Sheik in the top six and Bowser in the bottom two. They differ most on Zelda, who is 4th in human results on thin evidence, 23rd with experts and 21st in AI play. Falco is 15th, 3rd and 4th.
+
+## Why this exists
+
+Tier lists are votes. A vote can't separate a strong character from a character that strong players happen to pick. Someone who plays two characters gives a fairer test, because the player stays the same.
+
+## What you can see
+
+- **How sure each rank is.** [Ice Climbers, Jigglypuff and Peach are near the top](out/rank_intervals.png). Most of the middle could be in almost any order.
+- **Who beats whom.** [The higher-ranked character usually wins](out/matchups.png). Peach beating Ice Climbers is the biggest exception.
+- **How opinion has changed.** [Every official list since 2002](out/tier_history.png), with today's experts and this project beside it.
+- **Where the three lists disagree.** [AI play agrees with experts more than with human results](out/ai_human_expert.png). The AIs learned from human games, so this does not show that the experts are right.
+
+## How it works
+
+A statistical model gives every player a skill that changes over time and every character a strength. It also allows for matchups, for playing online, and for being less practiced on a second character. 88% of the games were online, so the offline estimates lean on online play. The rules were written down before the results were seen.
+
+The full story is in the [findings](docs/findings.md) and the [design](docs/designs/design.md).
 
 ## What failed
 
-- **Simulated data with known answers.** In the first run, three of nine tests failed. After the one allowed revision, intervals held the truth often enough in small data sets. Two failures stayed: the order was too loose (rank correlation 0.84, needed 0.90), and players who switch during a set biased the result. The fallback, first games only, fixed the second. It then failed another test narrowly.
-- **Ordering.** Only 40% of the pairs with enough evidence could be ordered. The design wanted half.
-- **Forecasts.** On January to June 2024, adding characters to the model helped. Gradient boosting (log loss 0.547) and a model of players alone (0.594) still beat it (0.623), mostly on players it had little data for.
-- **Backtests.** The ranks did not help predict later tier lists.
-- **Viability.** Simulated majors predicted winners' characters no better than usage shares. Treat that column as a guess.
-- **The 14th official list.** Kept sealed for a final comparison. No public release was found on 26 December 2026, so that test was not run.
+- **Tests on made-up data.** On small simulated data sets with known answers, the model did not recover the order well enough.
+- **Too few clear pairs.** Only 40% of the pairs with enough evidence could be put in order. The target was half.
+- **Forecasts.** A general-purpose prediction method beat this model on games from 2024, and so did a model that ignores characters.
+- **Later tier lists.** The ranks did not help predict them.
+- **Players choose their characters.** If people pick up Ice Climbers only when it suits them, Ice Climbers look too strong. The model tries to correct for this and can't prove that it did.
 
-## What stays stable
+## Run it locally
 
-This is not a claim of order. Ice Climbers, Jigglypuff and Peach stay in the top four in all 48 checks, Roy stays 23rd to 25th, and Fox 7th to 11th. Most characters from 7th to 20th have intervals more than ten places wide.
+You need Python 3.12.
 
-## Where this disagrees with top players
+```bash
+# Redraw all seven images from the results in out/ (under a minute)
+make setup
+make report
 
-Six experts' lists average to Fox 1st, Marth 2nd, Falco 3rd. Here they are 8th, 10th and 15th. A simpler model puts them 7th to 10th. On a separate set of online games it puts Fox 10th and Peach and Ice Climbers on top. So a coding error is an unlikely cause. Possible reasons, none proven:
+# Rebuild everything from the raw games
+# (about 10 hours, a graphics card and 12 GB of memory)
+make fetch test analysis
+```
 
-- Experts judge what a character can do at its best. This measures what it wins at the skill people reach.
-- Players choose their characters. If people pick up Ice Climbers only when it suits them, Ice Climbers look too strong. The model tries to correct for this and cannot prove it did.
-- Expert rank follows popularity closely (correlation 0.92). This ranking follows it less (0.58).
+On a Mac, NVIDIA's packages don't install. Replace `make setup` with:
 
-## What AI adds
+```bash
+python3.12 -m venv .venv
+grep -vE "cuda|cupy|nvidia|nvmath" requirements.lock > /tmp/mac.txt
+.venv/bin/pip install -r /tmp/mac.txt
+```
 
-Three AI agents played themselves with every character, 21,102 games in all. Their rankings agree with experts (0.89 to 0.93) far more than the human results do (0.64). They learned from human games and rate popular characters higher than human results explain. They predicted human results no better than popularity did, so they are left out.
+## Links
 
-![AI, humans and experts](out/ai_human_expert.png)
+| | |
+| --- | --- |
+| Findings | [docs/findings.md](docs/findings.md) |
+| Guide to the data files | [out/README.md](out/README.md) |
+| All 26 ranks | [out/ranks.csv](out/ranks.csv) |
+| The 24 experts and their rankings | [data/expert_panel_people.csv](data/expert_panel_people.csv) |
+| Design | [docs/designs/design.md](docs/designs/design.md) |
+| Decisions, research | [decisions](docs/decisions.md), [research](docs/research.md) |
 
-## What was known, and what is new
+## Built with
 
-[Kasumovic](https://www.ijesports.org/publication/152/galley/download/157) separated player from character on Australian and New Zealand matches. That result is reproduced here. This adds far more games, a count of players who switch, skill that may depend on character choice, simulated tests, held-out forecasts and AI games.
+Python, NumPy, SciPy, pandas, CuPy, Matplotlib and Pillow, with Dolphin for the AI games.
 
-## What would change the answer
+## Data and credits
 
-More players using two characters seriously, above all for the starred ones. Ordinary players assigned characters at random would settle more than any model. Neither exists yet.
-
-## More
-
-- [Findings](docs/findings.md), [design](docs/designs/design.md), [decisions](docs/decisions.md), [research](docs/research.md)
-- [Ranks, viability and expert average](out/ranks.csv), [matchups](out/matchups.png), [intervals](out/rank_intervals.png), [history since 2002](out/tier_history.png)
-
-To rebuild: `make setup fetch test analysis`. It takes about 10 hours with a graphics card and 12 GB of memory. The emulator games are included as results and need not be replayed.
+- Match results from [The Player Database](https://github.com/smashdata/ThePlayerDatabase), release v2024.06.23.
+- AI agents: [Faynt Arena](https://huggingface.co/frisson-labs/Faynt-10M-Arena), [Faynt Expert](https://huggingface.co/frisson-labs/Faynt-10M-Expert) and [slippi-ai](https://github.com/vladfi1/slippi-ai).
+- Expert lists by the 24 players in [this table](data/expert_panel_people.csv), each with a link. Many were read from videos by [Zain](https://www.youtube.com/watch?v=YhqihLLUDcE) and [The Wild Chicken](https://www.youtube.com/watch?v=7F--eEbb77Y).
+- World rankings and official tier lists from [SmashWiki](https://www.ssbwiki.com/).
+- Character portraits are Nintendo's and come from SmashWiki.
+- The method builds on [Kasumovic](https://www.ijesports.org/publication/152/galley/download/157), who separated player from character in Australian and New Zealand matches.
+- Text in the images is set in [Arimo](https://github.com/googlefonts/arimo), under the [SIL Open Font License](assets/fonts/OFL.txt).

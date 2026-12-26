@@ -10,34 +10,34 @@ Strength is the expected win rate at top-64 level, offline, on a main, against t
 
 Top-64 level is the average rating of top-64 finishers at large offline tournaments. It is higher than 99.6% of rated players.
 
-"Checks" is the lowest and highest rank over 48 refits. "Switchers" counts players with at least 10 named games on the character and 10 on another one.
+"Checks" is the lowest and highest rank over all 48 checks. Ice Climbers, Jigglypuff and Peach stay in the top four in all 48 checks, Roy stays 23rd to 25th, and Fox 7th to 11th. "Experts" is the rank from the average of 24 top players (section 7). "Switchers" counts players with at least 10 named games on the character and 10 on another one.
 
 | Rank | Character | Win rate | 95% interval | Checks | Switchers | Experts | AI: Arena | AI: Expert | AI: slippi-ai | Simulated major win |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Ice Climbers | 67.1% | 1 to 3 | 1 to 3 | 295 | 8 | 4 | 3 | 3 | 42% |
 | 2 | Jigglypuff | 66.3% | 1 to 3 | 1 to 4 | 785 | 4 | 5 | 9 | 7 | 44% |
 | 3 | Peach | 58.2% | 2 to 6 | 1 to 4 | 615 | 7 | 10 | 7 | 9 | 24% |
-| 4 | Zelda*† | 56.8% | 1 to 14 | 3 to 12 | 133 | 24 | 21 | 20 | 20 | 31% |
+| 4 | Zelda*† | 56.8% | 1 to 14 | 3 to 12 | 133 | 23 | 21 | 20 | 20 | 31% |
 | 5 | Luigi | 54.9% | 3 to 11 | 3 to 10 | 343 | 11 | 8 | 11 | 10 | 24% |
 | 6 | Sheik | 53.5% | 3 to 10 | 4 to 6 | 1547 | 5 | 3 | 1 | 2 | 23% |
-| 7 | Donkey Kong | 50.0% | 3 to 18 | 6 to 15 | 245 | 12 | 12 | 12 | 13 | 26% |
+| 7 | Donkey Kong | 50.0% | 3 to 18 | 6 to 15 | 245 | 14 | 12 | 12 | 13 | 26% |
 | 8 | Fox | 48.7% | 6 to 13 | 7 to 11 | 3143 | 1 | 1 | 2 | 1 | 17% |
 | 9 | Pikachu | 48.0% | 4 to 20 | 5 to 13 | 247 | 10 | 15 | 13 | 15 | 20% |
 | 10 | Marth | 47.1% | 6 to 16 | 5 to 13 | 1706 | 2 | 7 | 6 | 6 | 15% |
 | 11 | Mr. Game & Watch† | 43.8% | 5 to 22 | 7 to 20 | 178 | 19 | 20 | 16 | 22 | 17% |
-| 12 | Samus | 43.8% | 6 to 21 | 6 to 20 | 265 | 14 | 13 | 14 | 14 | 10% |
+| 12 | Samus | 43.8% | 6 to 21 | 6 to 20 | 265 | 13 | 13 | 14 | 14 | 10% |
 | 13 | Captain Falcon | 43.5% | 9 to 20 | 9 to 17 | 1279 | 6 | 6 | 4 | 4 | 13% |
 | 14 | Ganondorf | 43.1% | 6 to 21 | 6 to 19 | 416 | 15 | 14 | 8 | 16 | 10% |
 | 15 | Falco | 42.4% | 11 to 20 | 10 to 16 | 2399 | 3 | 2 | 5 | 5 | 11% |
-| 16 | Dr. Mario | 42.2% | 6 to 22 | 11 to 18 | 326 | 13 | 9 | 10 | 8 | 12% |
+| 16 | Dr. Mario | 42.2% | 6 to 22 | 11 to 18 | 326 | 12 | 9 | 10 | 8 | 12% |
 | 17 | Yoshi† | 40.9% | 7 to 23 | 13 to 22 | 186 | 9 | 16 | 15 | 12 | 12% |
-| 18 | Link | 40.4% | 6 to 23 | 16 to 21 | 155 | 17 | 23 | 17 | 18 | 10% |
-| 19 | Mario | 39.8% | 7 to 23 | 13 to 21 | 236 | 16 | 11 | 19 | 11 | 11% |
+| 18 | Link | 40.4% | 6 to 23 | 16 to 21 | 155 | 16 | 23 | 17 | 18 | 10% |
+| 19 | Mario | 39.8% | 7 to 23 | 13 to 21 | 236 | 17 | 11 | 19 | 11 | 11% |
 | 20 | Young Link† | 38.0% | 7 to 24 | 15 to 21 | 147 | 18 | 18 | 21 | 17 | 10% |
 | 21 | Kirby*† | 36.9% | 6 to 25 | 17 to 23 | 133 | 25 | 17 | 23 | 23 | 10% |
 | 22 | Pichu*† | 32.1% | 11 to 26 | 21 to 25 | 92 | 22 | 19 | 26 | 24 | 8% |
 | 23 | Mewtwo*† | 31.2% | 11 to 26 | 21 to 24 | 94 | 21 | 26 | 25 | 25 | 7% |
-| 24 | Ness*† | 26.1% | 18 to 26 | 22 to 26 | 126 | 23 | 24 | 24 | 21 | 3% |
+| 24 | Ness*† | 26.1% | 18 to 26 | 22 to 26 | 126 | 24 | 24 | 24 | 21 | 3% |
 | 25 | Roy† | 24.6% | 20 to 26 | 23 to 25 | 216 | 20 | 22 | 18 | 19 | 3% |
 | 26 | Bowser*† | 21.2% | 21 to 26 | 20 to 26 | 111 | 26 | 25 | 22 | 26 | 2% |
 
@@ -47,7 +47,7 @@ Top-64 level is the average rating of top-64 finishers at large offline tourname
 
 **Failure: too few pairs can be ordered.** The design counts fewer than half as a failure. The result is 40% (76 of 190). One of these pairs sits on the line: in a rebuild Sheik over Samus came out at 95.04% and not 94.96%, which makes 77.
 
-**What the tier rule would have given.** The simulated worlds failed, so this is not a supported claim. The rule asks for 95% probability, agreement of every veto check and agreement of 90% of the other checks. Of the 190 pairs of firmly ranked characters it orders 76 (40%).
+**What the tier rule would have given.** The simulated worlds failed, so this is not a supported claim. `out/tierlist_human.png` shows this grouping with letters S to C, and its caption says that it failed (decision D33). The rule asks for 95% probability, agreement of every veto check and agreement of 90% of the other checks. Of the 190 pairs of firmly ranked characters it orders 76 (40%).
 
 1. Ice Climbers, Jigglypuff, Peach
 2. Luigi, Sheik, Donkey Kong, Fox, Pikachu, Marth, Mr. Game & Watch, Samus
@@ -103,7 +103,7 @@ Second and last run, on new random seeds:
 | large | F | all games | 0.974 | 0.991 | 1.215 | pass |
 | large | F | first games | 0.962 | 0.967 | 1.811 | pass |
 
-- Small A fails on rank correlation. So no tier lines are drawn.
+- Small A fails on rank correlation. So the tiers are not supported.
 - Large D fails on all games and passes on first games. So first games became the headline data.
 - Large B then fails narrowly on first games.
 - In the large worlds, which have the size of the real data, rank correlation is 0.97 to 0.98 on first games.
@@ -164,8 +164,8 @@ Each asks whether adding the model's rank to the old rank predicts the new list 
 | Test | Old rank only | With the model | Result |
 |---|---|---|---|
 | 12th to 13th list | 1.10 | 1.18 | FAIL |
-| 13th list to 2025-26 experts | 0.79 | 0.82 | FAIL |
-| 13th list to 2025-26 experts, no Ice Climbers | 0.82 | 0.86 | FAIL |
+| 13th list to 2025-26 experts (the older six) | 0.79 | 0.82 | FAIL |
+| 13th list to 2025-26 experts (the older six), no Ice Climbers | 0.82 | 0.86 | FAIL |
 
 Lists change little, so the old rank is hard to beat. The power is low with 26 characters.
 
@@ -175,13 +175,21 @@ The simulation gives a character to a top-ten player at a large major and counts
 
 ## 7. Experts
 
-Thirteen lists from six top players, 2025 and 2026. Each expert counts once. On average two experts are 1.37 places apart on a character. Experts put their own main 0.87 places higher than others do (95% interval from 1.94 higher to 0.19 lower), so own-main bias is not shown. The human results have a rank correlation of 0.64 with the average.
+The lists come from 24 players. Each has been ranked in the world top 100 by SSBMRank or MPGR, and each counts once, with their newest complete list. Twenty-one lists are from 2025 or 2026, one from each of 2021, 2022 and 2024. For each character the highest and the lowest place are dropped and the rest averaged. The target was 50 players. A search for 271 ranked players by name found no more complete lists that could be opened (`data/expert_panel_search.csv`, decisions D30 and D32).
+
+- **The order is steady.** With 2025-26 lists only, no character moves more than two places. With only the 22 voters who reached the top 50, or with a plain average, none moves more than one.
+- **How far experts differ.** On average two experts are 1.78 places apart on a character. They differ most on Donkey Kong (1st to 16th) and least on Bowser (24th to 26th).
+- **Own mains.** Experts place their own main 2.0 places higher than the other voters do (95% interval 0.7 to 3.2). Six voters main Fox and four main Sheik. Fourteen characters have no main on the panel.
+- **Against human results.** The rank correlation is 0.65, where 1 means the same order and 0 means no relation.
+- **Not independent.** Most of these ballots were made in the same weeks of November 2026 and shown on streams, so voters could see each other's lists.
+
+**From six experts to 24.** The older average used thirteen lists from six of these players. It stays in `out/experts.csv`, because the recorded tests in section 5 used it. The two orders have a rank correlation of 0.997. Donkey Kong falls from 12th to 14th; Zelda, Dr. Mario, Link and Samus rise one place; Mario and Ness fall one. The other nineteen stay where they were. With the six, own-main bias was not shown (0.87 places, 95% interval from 1.94 higher to 0.19 lower).
 
 Biggest gaps:
 
 | Character | Experts | Here |
 |---|---|---|
-| Zelda | 24 | 4 |
+| Zelda | 23 | 4 |
 | Falco | 3 | 15 |
 | Marth | 2 | 10 |
 | Mr. Game & Watch | 19 | 11 |
@@ -189,28 +197,31 @@ Biggest gaps:
 | Ice Climbers | 8 | 1 |
 | Captain Falcon | 6 | 13 |
 | Fox | 1 | 8 |
+| Donkey Kong | 14 | 7 |
 
 What could explain them, none of it proven:
 
 - **Typical against best.** Experts rate what a character can do in the best hands. The model measures what it wins at the skill people reach.
 - **Choice.** Players are not assigned characters. Whoever takes up a rare character may suit it. The model lets skill depend on the character, and its answer hardly moves when that link is removed or doubled (O2, O3) or when each player gets a free skill (V1, rank correlation 0.98). None of these checks can rule out a kind of choice they all share.
 - **The opponents.** Fox and Falco are 41% of the opponent mix. The model gives Ice Climbers 71% and 79% against them, Jigglypuff 65% and 79%.
-- **Popularity.** Rank correlation with popularity is 0.92 for experts and 0.58 for this ranking. Popularity may follow strength, or opinion may follow popularity.
+- **Popularity.** Rank correlation with popularity is 0.93 for experts and 0.58 for this ranking. Popularity may follow strength, or opinion may follow popularity.
 
 A plain ridge regression from scikit-learn, sharing no fitting code, has a rank correlation of 0.87 with this ranking, or 0.83 with a term for playing off the main. It puts Peach, Ice Climbers and Jigglypuff on top, Fox 7th and Falco 9th (`checks/simple_model.py`). It uses the same loaded data, so it cannot catch a loading error.
 
-**Side check on other data.** The same kind of model on 707,068 online games published by Codsi and Vetta, loaded by separate code, gives Peach, Ice Climbers, Sheik, Samus and Jigglypuff on top, Fox 10th and Falco 11th. Its rank correlation is 0.81 with this ranking (0.67 for firm ranks) and 0.63 with the experts (`checks/codsi.py`, `out/codsi.csv`). The largest gap is Donkey Kong, 20th there and 7th here. It counts in no rule.
+**Side check on other data.** The same kind of model on 707,068 online games published by Codsi and Vetta, loaded by separate code, gives Peach, Ice Climbers, Sheik, Samus and Jigglypuff on top, Fox 10th and Falco 11th. Its rank correlation is 0.81 with this ranking (0.67 for firm ranks) and 0.66 with the experts (`checks/codsi.py`, `out/codsi.csv`). The largest gap is Donkey Kong, 20th there and 7th here. It counts in no rule.
 
-**At top-eight level** the rank correlation with experts is 0.59, no closer than at top-64 level (0.64).
+**At top-eight level** the rank correlation with experts is 0.58, no closer than at top-64 level (0.65).
 
 ## 8. AI
 
 
 | Agent | Games | With experts | With human results | Effect of popularity (95% interval) |
 |---|---|---|---|---|
-| Faynt Arena | 9,750 | 0.89 | 0.66 | 0.51 (0.26 to 0.74) |
+| Faynt Arena | 9,750 | 0.88 | 0.66 | 0.51 (0.26 to 0.74) |
 | Faynt Expert | 5,160 | 0.90 | 0.71 | 0.49 (0.36 to 0.63) |
 | slippi-ai | 6,192 | 0.93 | 0.65 | 0.32 (0.15 to 0.48) |
+
+The three agents played 21,102 games in all. Averaged into one order (decision D31, `out/ai_combined_ranks.csv`), they have a rank correlation of 0.92 with the experts and 0.67 with human results.
 
 Popularity is the effect of one unit of log popularity on an agent's strength with a character, beyond what human results explain. All three are above zero.
 

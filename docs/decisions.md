@@ -217,6 +217,6 @@ The expert and AI lists have eight tiers, cut where the squared distance to each
 
 **Same look everywhere.** `mot/style.py` holds one font, one set of text sizes, one background and one color and marker shape each for human results, experts and AI. Dark and light versions were compared beside the tier lists on both GitHub themes. Dark was chosen: it matches the tier lists, and a white chart glares on a dark page.
 
-**Changes of form.** `rank_intervals.png` has one bar per character in place of two overlaid ranges; the range over checks is in the findings table. `matchups.png` prints only the matchups that the lower-ranked character wins, in place of 650 numbers. `tier_history.png` shows the six largest disagreements large and the other 20 small, in place of 26 equal panels. `ai_human_expert.png` is one set of linked columns in place of separate scatter plots.
+**Changes of form.** `rank_intervals.png` has one bar per character in place of two overlaid ranges; the range over checks is in the findings table. `matchups.png` prints only the matchups that the lower-ranked character wins, in place of 650 numbers. `tier_history.png` shows the six largest disagreements large and the other 20 small, in place of 26 equal panels. `ai_human_expert.png` is one set of linked columns in place of three dot plots, one per agent.
 
 To undo: `git revert` the commit. `mot/report.py` only draws; no CSV or JSON depends on it.
