@@ -45,7 +45,7 @@ Top-64 level is the average rating of top-64 finishers at large offline tourname
 
 **Labels on first games only.** The evidence tests were fixed on all named games, and that favours more firm ranks. On the headline's own first games 16 characters would have a firm rank and not 20. Link, Mario, Young Link and Mr. Game & Watch would lose it. On offline first games alone only 7 characters pass the tests for switchers: Fox, Falco, Marth, Sheik, Captain Falcon, Jigglypuff and Peach (`out/first_game_labels.csv`). Of Zelda's games, 7.0% come from Sheik mains.
 
-**Failure: too few pairs can be ordered.** The design counts fewer than half as a failure. The result is 40%.
+**Failure: too few pairs can be ordered.** The design counts fewer than half as a failure. The result is 40% (76 of 190). One of these pairs sits on the line: in a rebuild Sheik over Samus came out at 95.04% and not 94.96%, which makes 77.
 
 **What the tier rule would have given.** The simulated worlds failed, so this is not a supported claim. The rule asks for 95% probability, agreement of every veto check and agreement of 90% of the other checks. Of the 190 pairs of firmly ranked characters it orders 76 (40%).
 

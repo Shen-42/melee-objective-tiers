@@ -165,3 +165,7 @@ A reviewer who had seen none of the work compared code, outputs and claims with 
 - The checks and the bootstrap refits do not record convergence. Also a limit.
 
 **Work that was missing.** Rank moves and interval widths after each step (`checks/step_moves.py`), labels on first games (`checks/first_game_labels.py`), the side check on Codsi and Vetta's games (`checks/codsi.py`), the top-eight comparison, and tests for complete lists, a balanced schedule and unique clocks. A test that resumes an interrupted game run was not written, because the runs are over. Set E was stopped and resumed once for real, with no duplicate or missing game. Of the per-game data only the 26 ranks and counts from Codsi and Vetta are kept, because their file has no licence.
+
+## D29. What the clean clone caught
+- `scripts/fetch.sh` did not download Codsi and Vetta's file, so the new side check stopped the build. Added, at a pinned version.
+- The rebuilt ranking has the same 26 ranks and strengths. Interval ends move by at most one place. One pair of 325 crosses the 95% line (Sheik over Samus, 94.96% and 95.04%). The README test now allows for that.

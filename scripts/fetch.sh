@@ -18,6 +18,10 @@ echo "f144adca343080c6987530e792047b2f19ae08101b02615236dd377b8d344bce  $D/db/me
 [ -d "$D/repos/masters-thesis-2022" ] || git clone -q https://github.com/InvisiAU/masters-thesis-2022 "$D/repos/masters-thesis-2022"
 git -C "$D/repos/masters-thesis-2022" checkout -q 56d183f4dd57d528d991781a4bf69230b32d0f17
 
+# Codsi and Vetta's online games, for the side check. No licence, so only the 26 ranks made from it are kept here.
+[ -d "$D/repos/MeleeMetagame" ] || git clone -q https://github.com/Codsilla/MeleeMetagame "$D/repos/MeleeMetagame"
+git -C "$D/repos/MeleeMetagame" checkout -q 1038b9a12cc30051c09c6a9e9ad02d72f34af636
+
 # Replay counts: metadata only, from the last revision that had it
 HF=https://huggingface.co/datasets/erickfm/melee-ranked-replays
 REV=94380d041f7d0702b6a26d1e59495349916781c3
