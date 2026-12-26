@@ -58,6 +58,8 @@ def supported():
     t = pd.read_csv(f if f.exists() else OUT / "worlds_first.csv")
     ok = t[t.fit.isin(["final", "game1"])].groupby(["size", "world", "fit"]).result.first().unstack() == "pass"
     is_d = ok.index.get_level_values("world") == "D"
+    if "game1" in ok and ok.game1.notna().all():   # the headline uses game 1, so every world is judged on it too
+        return bool(ok.game1.all() and ok.final[~is_d].all())
     return bool(np.where(is_d, ok.game1, ok.final).all())
 
 

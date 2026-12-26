@@ -1,0 +1,7 @@
+step,mean_rank_interval_width,mean_sd,mean_move,largest_move,who
+H1,2.3,0.06,,,
+H2,2.5,0.064,0.31,1.0,Mario
+H3,5.2,0.106,0.85,3.0,Zelda
+H4,9.2,0.154,2.31,9.0,Donkey Kong
+H5,10.4,0.175,1.38,6.0,Pikachu
+H6,11.4,0.185,0.69,5.0,Marth

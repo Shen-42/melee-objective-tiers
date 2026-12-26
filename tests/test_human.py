@@ -105,3 +105,17 @@ def test_strength_formula():
     u[N + human.PAIR[1, 4]] = .5     # character 1 has the lower index, so a positive value favours it
     _, S2, p2 = human.strength(u, at, w)
     assert p2[1, 4, 0] > p[1, 4, 0] and abs(p2[1, 4, 0] + p2[4, 1, 0] - 1) < 1e-12
+
+
+def test_v7_puts_the_cost_on_the_main_at_the_time(d):
+    """The cost column must be the most used character of the 12 months before, never the one being played."""
+    s = human.history(d, np.ones(len(d.games.p), bool))
+    g, day = d.games, d.tday
+    off = np.flatnonzero(s.off == 1)
+    assert len(off) and (s.top[off] >= 0).all() and (s.top[off] != s.c[off]).all()
+    for i in np.random.default_rng(1).choice(off, 40):
+        w = np.zeros(N)
+        for who, ch in ((g.p, g.c), (g.q, g.d)):
+            m = (who == s.p[i]) & (day[g.t] < s.day[i]) & (day[g.t] >= s.day[i] - 365)
+            np.add.at(w, ch[m], 1)
+        assert w[s.top[i]] == w.max()

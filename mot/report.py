@@ -48,7 +48,7 @@ def tierlist(r, c):
     ax.set(xlim=(0, 12), ylim=(0, h))
     ax.axis("off")
     ax.text(.3, h - .3, "Super Smash Bros. Melee: which characters win between equal players", size=17, weight="bold", va="top")
-    sub = (f"Expected win rate at top-64 level, offline, on a main, from {c['games'] / 1e6:.2f} million games to June 2024. "
+    sub = (f"Expected offline win rate at top-64 level, from {c['games'] / 1e6:.2f} million games to June 2024, 88% of them online. "
            + ("A new tier starts only where the evidence\nputs the tier's first character above the next one. " if c["tiers_supported"]
               else "The checks do not support\n\"A is above B\" claims, so no tier lines are drawn. ")
            + "Small print: win rate, then the 95% rank interval.")
@@ -64,11 +64,11 @@ def tierlist(r, c):
         for j, x in enumerate(chars):
             a, b = 1.35 + (j % per) * W, top - (j // per) * H
             ax.add_patch(plt.Rectangle((a, b - H + .05), W - .07, H - .05, color="#f3f3f3", lw=0))
-            ax.text(a + .09, b - .27, f"{x['rank']}. {x.character}", size=8.2 if len(x.character) > 14 else 9.5, weight="bold", va="center")
+            ax.text(a + .09, b - .27, f"{x['rank']}. {x.character}" + ("†" if x.carried_over_from_online else ""), size=8.2 if len(x.character) > 14 else 9.5, weight="bold", va="center")
             ax.text(a + .09, b - .56, f"{100 * x.strength:.1f}%   {x.rank_low} to {x.rank_high}", size=8.5, color=SOFT, va="center")
         y -= height + .16
     ax.text(.3, y - .12, "\"?\" means not enough evidence to place: one player supplies too much of it, or too few play the character at this level.\n"
-            "The order is the estimate, not a claim that one is above the next.", size=9, color=SOFT, va="top", linespacing=1.6)
+            "The order is the estimate, not a claim that one is above the next. † Too few offline games: carried over from online play.", size=9, color=SOFT, va="top", linespacing=1.6)
     save(fig, "tierlist.png")
 
 

@@ -1,0 +1,27 @@
+character,identified,top3_share,games_at_level,players_at_level,firm_on_first_games,offline_games_at_level,identified_offline,firm_now
+Mario,True,0.453,99,26,False,15,False,True
+Fox,True,0.036,16297,714,True,3383,True,True
+Captain Falcon,True,0.141,5323,223,True,873,True,True
+Donkey Kong,True,0.271,462,37,True,53,False,True
+Kirby,False,0.766,52,17,False,2,False,False
+Bowser,False,0.56,62,15,False,3,False,False
+Link,False,0.519,279,27,False,13,False,True
+Sheik,True,0.084,7904,321,True,1437,True,True
+Ness,True,0.414,75,12,False,0,False,False
+Peach,True,0.187,3542,167,True,837,True,True
+Ice Climbers,True,0.241,1360,98,True,403,False,True
+Pikachu,True,0.337,740,41,True,226,False,True
+Samus,True,0.241,1425,76,True,314,False,True
+Yoshi,True,0.337,529,35,True,187,False,True
+Jigglypuff,True,0.118,4984,134,True,894,True,True
+Mewtwo,False,0.433,12,8,False,4,False,False
+Luigi,True,0.417,1626,66,True,196,False,True
+Marth,True,0.079,6003,367,True,1681,True,True
+Zelda,False,0.657,45,14,False,0,False,False
+Young Link,True,0.435,166,20,False,18,False,True
+Dr. Mario,True,0.314,262,49,True,42,False,True
+Falco,True,0.083,9640,495,True,1246,True,True
+Pichu,False,0.452,37,11,False,0,False,False
+Mr. Game & Watch,True,0.368,86,23,False,8,False,True
+Ganondorf,True,0.326,992,68,True,70,False,True
+Roy,True,0.457,298,17,True,7,False,True

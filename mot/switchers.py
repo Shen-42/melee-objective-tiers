@@ -2,6 +2,8 @@
 
 The minimums below were committed in the design before anyone was counted.
 """
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -82,6 +84,7 @@ def main():
     print(t.sort_values("switchers", ascending=False).to_string(index=False))
     print(f"players with two or more characters at {GAMES}+ games: {((c >= GAMES).sum(1) >= 2).sum()} of {(c.sum(1) >= 20).sum()} with 20+ games")
     print(f"Zelda games by Sheik mains: {share:.3f}")
+    (OUT / "zelda.json").write_text(json.dumps(dict(share_of_games_from_sheik_mains=round(float(share), 4))))
 
 
 if __name__ == "__main__":

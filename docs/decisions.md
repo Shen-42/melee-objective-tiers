@@ -149,3 +149,19 @@ The headline differs a lot from expert opinion: Ice Climbers, Jigglypuff and Pea
 The ranking was pushed as `367f6ac` on 2026-12-26 at 14:33. The search came after. Places tried: four web searches, parry.gg, meleestats.co, Melee Stats' YouTube channel and SmashWiki's page of tier lists. All that turned up was the November announcement of a release "coming December 2026". X was not opened, because it refuses automated reading. As the design says, the test is reported as not run. The ranking stays frozen, so anyone can still run it later with `scripts/unseal.md`.
 
 Correction to D9: the video title seen on 2026-12-24 (nK72RRB34o4) belongs to a video from 29 March 2021 about the 13th list. It said nothing about the 14th.
+
+## D28. Final review by a fresh reader, and what was done
+A reviewer who had seen none of the work compared code, outputs and claims with the design. No bug was found that changes the ranking, an interval or a verdict. All 19 findings were accepted.
+
+**Claims corrected in the README, findings and chart.** The README left out the failures of the first simulated run, the 40% ordering failure, the defeat by a model of players alone, and the fact that 88% of the games are online. Characters whose offline rank is carried over from online play are now marked. Two sentences about which games are used were wrong. "A bug is unlikely" leaned on a check that uses the same loaded data.
+
+**Code corrected.**
+- V7 put the cost on the player's most used character over all time. The design means the main at that moment. Rerun: its rank correlation goes from 0.966 to 0.968, and no pair changes.
+- `supported()` now judges every world on first games as well. The answer was and is no.
+
+**Drift that had not been explained.**
+- D19 kept the evidence tests on all named games. That favours more firm ranks: 20, against 16 on first games.
+- The simulated worlds have no skill change over time, no player-with-character effects and no matchups, and each character's mains start with the same average skill. This may make coverage and the widening factor too favourable. It was not measured, and is now listed as a limit.
+- The checks and the bootstrap refits do not record convergence. Also a limit.
+
+**Work that was missing.** Rank moves and interval widths after each step (`checks/step_moves.py`), labels on first games (`checks/first_game_labels.py`), the side check on Codsi and Vetta's games (`checks/codsi.py`), the top-eight comparison, and tests for complete lists, a balanced schedule and unique clocks. A test that resumes an interrupted game run was not written, because the runs are over. Set E was stopped and resumed once for real, with no duplicate or missing game. Of the per-game data only the 26 ranks and counts from Codsi and Vetta are kept, because their file has no licence.

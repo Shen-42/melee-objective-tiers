@@ -42,6 +42,9 @@ rest:
 	$(PY) -m mot.ai agents
 	$(PY) -m mot.claims $$($(PY) -c "import json; print('ai' if json.load(open('out/ai.json'))['used'] else '')")
 	$(PY) -m checks.simple_model
+	$(PY) -m checks.step_moves
+	$(PY) -m checks.first_game_labels
+	$(PY) -m checks.codsi
 	$(PY) -m mot.viability
 	$(MAKE) report
 

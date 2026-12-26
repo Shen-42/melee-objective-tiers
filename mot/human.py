@@ -115,6 +115,7 @@ def history(d, mask):
     """Status of every (player, tournament, character) in the data being fitted, from earlier tournaments only."""
     s = sides(d, mask)
     known, off, gap = np.zeros(len(s.p), int), np.zeros(len(s.p), int), np.zeros(len(s.p))
+    top = np.full(len(s.p), -1)   # the most used character of the last 12 months
     P, C, M, DAY = s.p.tolist(), s.c.tolist(), s.n.tolist(), s.day.tolist()
     i, n = 0, len(P)
     while i < n:
@@ -131,21 +132,27 @@ def history(d, mask):
                 old += 1
             for k in range(i, j):
                 known[k], off[k], gap[k] = _status(window, total, C[k], last)
+                if window:
+                    top[k] = max(window, key=lambda x: (window[x], last[x]))
             for k in range(i, j):
                 window[C[k]] = window.get(C[k], 0) + M[k]
                 total[C[k]] = total.get(C[k], 0) + M[k]
                 last[C[k]] = DAY[k]
             i = j
         del first
-    s.known, s.off, s.gap = known, off, gap
+    s.known, s.off, s.gap, s.top = known, off, gap, top
     s.key = s.p * len(d.tday) * N + s.t * N + s.c
     s.order = np.argsort(s.key)
     s.key = s.key[s.order]
     return s
 
 
+def place(s, d, p, t, c):
+    return s.order[np.searchsorted(s.key, p * len(d.tday) * N + t * N + c)]
+
+
 def lookup(s, d, p, t, c):
-    i = s.order[np.searchsorted(s.key, p * len(d.tday) * N + t * N + c)]
+    i = place(s, d, p, t, c)
     return s.known[i], s.off[i], s.gap[i]
 
 
@@ -352,7 +359,10 @@ class Human:
                 put("shared", 0 * p, s * off), put("shared", 0 * p + 1, s * off * gap), put("shared", 0 * p + 2, s * (1 - known))
                 if f.chars:
                     who = np.where(self.overall[p] >= 0, self.overall[p], 0)
-                    put("cost", who if f.cost_on_left else c, s * off)
+                    left = c
+                    if f.cost_on_left:   # V7: the main at the time, which is known whenever off is 1
+                        left = np.maximum(self.hist.top[place(self.hist, self.d, p, r.t, c)], 0)
+                    put("cost", left, s * off)
                     if "mu" in self.at:
                         seen = self.keep[p] & (self.overall[p] >= 0)
                         put("mu", who, s * seen)

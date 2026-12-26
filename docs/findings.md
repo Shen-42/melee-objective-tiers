@@ -4,7 +4,11 @@ The numbers come from the files in `out/`. The rules were fixed in the [design](
 
 ## 1. The ranking
 
-Strength is the expected win rate at top-64 level, offline, on a main, against the mix of characters seen in large offline tournaments, when both players are equally good. It uses the first game of each set: 456,589 games and 9,260 players with at least 20 of them. 24,140 players with fewer are treated as average. Some games name both characters and some do not. Games that do not only inform the players' skill.
+Strength is the expected win rate at top-64 level, offline, on a main, against the mix of characters seen in large offline tournaments, when both players are equally good. It uses the first game of each set: 456,589 games and 9,260 players with at least 20 of them. 24,140 players with fewer are left out, and 122,990 of 579,579 named first games go with them. In forecasts such players count as average. Only games that name both characters are used.
+
+**The data are mostly online.** 53,533 of the fitted games (11.7%) were played offline. The model has a separate online effect per character, but for rare characters the offline estimate is mostly the online one. In first games at top-64 level the data hold 403 offline games with Ice Climbers, 7 with Roy, and none with Zelda, Ness or Pichu. † marks characters that fail the evidence tests on offline games alone, so their offline rank is carried over from online play.
+
+Top-64 level is the average rating of top-64 finishers at large offline tournaments. It is higher than 99.6% of rated players.
 
 "Checks" is the lowest and highest rank over 48 refits. "Switchers" counts players with at least 10 named games on the character and 10 on another one.
 
@@ -13,31 +17,35 @@ Strength is the expected win rate at top-64 level, offline, on a main, against t
 | 1 | Ice Climbers | 67.1% | 1 to 3 | 1 to 3 | 295 | 8 | 4 | 3 | 3 | 42% |
 | 2 | Jigglypuff | 66.3% | 1 to 3 | 1 to 4 | 785 | 4 | 5 | 9 | 7 | 44% |
 | 3 | Peach | 58.2% | 2 to 6 | 1 to 4 | 615 | 7 | 10 | 7 | 9 | 24% |
-| 4 | Zelda* | 56.8% | 1 to 14 | 3 to 12 | 133 | 24 | 21 | 20 | 20 | 31% |
+| 4 | Zelda*† | 56.8% | 1 to 14 | 3 to 12 | 133 | 24 | 21 | 20 | 20 | 31% |
 | 5 | Luigi | 54.9% | 3 to 11 | 3 to 10 | 343 | 11 | 8 | 11 | 10 | 24% |
 | 6 | Sheik | 53.5% | 3 to 10 | 4 to 6 | 1547 | 5 | 3 | 1 | 2 | 23% |
 | 7 | Donkey Kong | 50.0% | 3 to 18 | 6 to 15 | 245 | 12 | 12 | 12 | 13 | 26% |
 | 8 | Fox | 48.7% | 6 to 13 | 7 to 11 | 3143 | 1 | 1 | 2 | 1 | 17% |
 | 9 | Pikachu | 48.0% | 4 to 20 | 5 to 13 | 247 | 10 | 15 | 13 | 15 | 20% |
 | 10 | Marth | 47.1% | 6 to 16 | 5 to 13 | 1706 | 2 | 7 | 6 | 6 | 15% |
-| 11 | Mr. Game & Watch | 43.8% | 5 to 22 | 7 to 20 | 178 | 19 | 20 | 16 | 22 | 17% |
+| 11 | Mr. Game & Watch† | 43.8% | 5 to 22 | 7 to 20 | 178 | 19 | 20 | 16 | 22 | 17% |
 | 12 | Samus | 43.8% | 6 to 21 | 6 to 20 | 265 | 14 | 13 | 14 | 14 | 10% |
 | 13 | Captain Falcon | 43.5% | 9 to 20 | 9 to 17 | 1279 | 6 | 6 | 4 | 4 | 13% |
 | 14 | Ganondorf | 43.1% | 6 to 21 | 6 to 19 | 416 | 15 | 14 | 8 | 16 | 10% |
 | 15 | Falco | 42.4% | 11 to 20 | 10 to 16 | 2399 | 3 | 2 | 5 | 5 | 11% |
 | 16 | Dr. Mario | 42.2% | 6 to 22 | 11 to 18 | 326 | 13 | 9 | 10 | 8 | 12% |
-| 17 | Yoshi | 40.9% | 7 to 23 | 13 to 22 | 186 | 9 | 16 | 15 | 12 | 12% |
+| 17 | Yoshi† | 40.9% | 7 to 23 | 13 to 22 | 186 | 9 | 16 | 15 | 12 | 12% |
 | 18 | Link | 40.4% | 6 to 23 | 16 to 21 | 155 | 17 | 23 | 17 | 18 | 10% |
 | 19 | Mario | 39.8% | 7 to 23 | 13 to 21 | 236 | 16 | 11 | 19 | 11 | 11% |
-| 20 | Young Link | 38.0% | 7 to 24 | 15 to 21 | 147 | 18 | 18 | 21 | 17 | 10% |
-| 21 | Kirby* | 36.9% | 6 to 25 | 17 to 23 | 133 | 25 | 17 | 23 | 23 | 10% |
-| 22 | Pichu* | 32.1% | 11 to 26 | 21 to 25 | 92 | 22 | 19 | 26 | 24 | 8% |
-| 23 | Mewtwo* | 31.2% | 11 to 26 | 21 to 24 | 94 | 21 | 26 | 25 | 25 | 7% |
-| 24 | Ness* | 26.1% | 18 to 26 | 22 to 26 | 126 | 23 | 24 | 24 | 21 | 3% |
-| 25 | Roy | 24.6% | 20 to 26 | 23 to 25 | 216 | 20 | 22 | 18 | 19 | 3% |
-| 26 | Bowser* | 21.2% | 21 to 26 | 20 to 26 | 111 | 26 | 25 | 22 | 26 | 2% |
+| 20 | Young Link† | 38.0% | 7 to 24 | 15 to 21 | 147 | 18 | 18 | 21 | 17 | 10% |
+| 21 | Kirby*† | 36.9% | 6 to 25 | 17 to 23 | 133 | 25 | 17 | 23 | 23 | 10% |
+| 22 | Pichu*† | 32.1% | 11 to 26 | 21 to 25 | 92 | 22 | 19 | 26 | 24 | 8% |
+| 23 | Mewtwo*† | 31.2% | 11 to 26 | 21 to 24 | 94 | 21 | 26 | 25 | 25 | 7% |
+| 24 | Ness*† | 26.1% | 18 to 26 | 22 to 26 | 126 | 23 | 24 | 24 | 21 | 3% |
+| 25 | Roy† | 24.6% | 20 to 26 | 23 to 25 | 216 | 20 | 22 | 18 | 19 | 3% |
+| 26 | Bowser*† | 21.2% | 21 to 26 | 20 to 26 | 111 | 26 | 25 | 22 | 26 | 2% |
 
 \* Not enough evidence. For Kirby, Ness, Zelda and Bowser, one player supplies more than 25% of the games from switchers (44%, 37%, 29% and 26%), which is the limit set in the design. Zelda, Kirby, Pichu and Mewtwo also have too few games at top-64 level.
+
+**Labels on first games only.** The evidence tests were fixed on all named games, and that favours more firm ranks. On the headline's own first games 16 characters would have a firm rank and not 20. Link, Mario, Young Link and Mr. Game & Watch would lose it. On offline first games alone only 7 characters pass the tests for switchers: Fox, Falco, Marth, Sheik, Captain Falcon, Jigglypuff and Peach (`out/first_game_labels.csv`). Of Zelda's games, 7.0% come from Sheik mains.
+
+**Failure: too few pairs can be ordered.** The design counts fewer than half as a failure. The result is 40%.
 
 **What the tier rule would have given.** The simulated worlds failed, so this is not a supported claim. The rule asks for 95% probability, agreement of every veto check and agreement of 90% of the other checks. Of the 190 pairs of firmly ranked characters it orders 76 (40%).
 
@@ -118,7 +126,20 @@ Trained on first games before July 2023, tested on July to December 2023. Lower 
 | H5 | strength differs online | 0.6295 | +0.0002 (-0.0002 to +0.0006) |
 | H6 | matchups | 0.6275 | -0.0019 (-0.0026 to -0.0014) |
 
-Skill over time and matchups had a keep rule, and both passed it. H3 to H5 are part of the design whatever they score, because they answer who can be compared with whom. H4 and H5 changed almost nothing.
+Skill over time and matchups had a keep rule, and both passed it. H3 to H5 are part of the design whatever they score, because they answer who can be compared with whom. H4 changed almost nothing. H5 made offline forecasts slightly worse (+0.0011, 95% interval 0.0002 to 0.0019), and the design keeps it all the same.
+
+How each part moves the ranks, on games before July 2023 (`checks/step_moves.py`):
+
+| Step | Width of 95% rank interval | Average move | Largest move |
+|---|---|---|---|
+| H1 | 2.3 |  |  |
+| H2 | 2.5 | 0.31 | Mario, 1 |
+| H3 | 5.2 | 0.85 | Zelda, 3 |
+| H4 | 9.2 | 2.31 | Donkey Kong, 9 |
+| H5 | 10.4 | 1.38 | Pikachu, 6 |
+| H6 | 11.4 | 0.69 | Marth, 5 |
+
+The intervals grow fivefold from H1 to H6. The simple model looks sure because it leaves out most reasons for doubt. The biggest single move comes from letting strength depend on level (H4).
 
 ## 4. The one-time forecast, January to June 2024
 
@@ -176,7 +197,11 @@ What could explain them, none of it proven:
 - **The opponents.** Fox and Falco are 41% of the opponent mix. The model gives Ice Climbers 71% and 79% against them, Jigglypuff 65% and 79%.
 - **Popularity.** Rank correlation with popularity is 0.92 for experts and 0.58 for this ranking. Popularity may follow strength, or opinion may follow popularity.
 
-A plain ridge regression from scikit-learn, sharing no fitting code, has a rank correlation of 0.87 with this ranking. It puts Peach, Ice Climbers and Jigglypuff on top, Fox 7th and Falco 9th (`checks/simple_model.py`).
+A plain ridge regression from scikit-learn, sharing no fitting code, has a rank correlation of 0.87 with this ranking, or 0.83 with a term for playing off the main. It puts Peach, Ice Climbers and Jigglypuff on top, Fox 7th and Falco 9th (`checks/simple_model.py`). It uses the same loaded data, so it cannot catch a loading error.
+
+**Side check on other data.** The same kind of model on 707,068 online games published by Codsi and Vetta, loaded by separate code, gives Peach, Ice Climbers, Sheik, Samus and Jigglypuff on top, Fox 10th and Falco 11th. Its rank correlation is 0.81 with this ranking (0.67 for firm ranks) and 0.63 with the experts (`checks/codsi.py`, `out/codsi.csv`). The largest gap is Donkey Kong, 20th there and 7th here. It counts in no rule.
+
+**At top-eight level** the rank correlation with experts is 0.59, no closer than at top-64 level (0.64).
 
 ## 8. AI
 
@@ -262,5 +287,7 @@ Near misses during the project (decisions D9, D11): one video title, which turne
 - Characters were not assigned at random. The central assumptions in section 5.4 of the design cannot be proved.
 - The list describes play up to June 2024 and does not see later changes.
 - Player skill at the top is measured on few people for rare characters.
+- The simulated worlds are simpler than the real model. They hold no change of skill over time, no player-with-character effects and no matchups, and they start from equal average skill among each character's mains. The coverage and the widening factor may therefore be too favourable. By how much was not measured.
+- The checks and bootstrap refits use short chains (240 draws after 60) and their convergence was not recorded. Moves of one place in the check table may be sampling noise.
 - Wobbling is modelled as a separate effect before May 2019 and left out of the ranking.
 

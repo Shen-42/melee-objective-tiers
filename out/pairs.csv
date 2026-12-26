@@ -234,7 +234,7 @@ Samus,Ness,0.9817,True,1.0,False
 Samus,Roy,0.9955,True,1.0,True
 Samus,Bowser,0.9993,True,1.0,False
 Captain Falcon,Ganondorf,0.5235,False,0.643,False
-Captain Falcon,Falco,0.6062,False,0.857,False
+Captain Falcon,Falco,0.6062,True,0.857,False
 Captain Falcon,Dr. Mario,0.5643,True,0.857,False
 Captain Falcon,Yoshi,0.6565,True,0.857,False
 Captain Falcon,Link,0.6767,True,1.0,False

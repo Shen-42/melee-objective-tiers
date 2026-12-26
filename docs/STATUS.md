@@ -29,7 +29,7 @@ Last updated: 2026-12-26 15:00
 - [x] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
 - [x] Final ranking pushed (`367f6ac`). The 14th list was then searched for and not found, so that test was not run (decision D27)
 - [ ] **Phase 5: publish** (in progress: clean-clone `make rest`, history check, private repo confirmed)
-- [ ] Final goldfish: code and claims against the design
+- [x] Final goldfish: 19 findings, no bug that changes the ranking; all handled (decision D28)
 
 ## Rules a new session must keep
 - Character estimates stay unread until the AI decision (H7) is committed. Dry runs write to a scratch folder with `MOT_OUT`.
