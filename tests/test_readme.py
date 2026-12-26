@@ -29,7 +29,7 @@ def test_numbers_and_length():
     assert all(f"| {name} | {p[k]['all']['logloss']:.4f} |" in F for name, k in
                (("players only", "players only"), ("final", "final"), ("gradient boosting", "gradient boosting")))
     assert p["gradient boosting"]["all"]["logloss"] < p["players only"]["all"]["logloss"] < p["final"]["all"]["logloss"]
-    assert f"{100 - 100 * load('data_shares.json')['offline_share']:.0f}% of the games were online" in T and abs(int(re.search(r"Only (\d+)% of the pairs", T)[1]) - 100 * c["pairs_ordered"]) < 1
+    assert f"{100 - 100 * load('data_shares.json')['offline_share']:.0f}% of the games were online" in T and abs(int(re.search(r"Only (\d+)% of the character pairs", T)[1]) - 100 * c["pairs_ordered"]) < 1
     assert f"{sum(a['games'] for a in load('ai.json')['agents'].values()):,} games" in F
     assert not load("viability_check.json")["beats_usage"] and not any(b["passed"] for b in load("backtest.json").values())
     r = pd.read_csv(OUT / "ranks.csv").set_index("character")

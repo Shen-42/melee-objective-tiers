@@ -35,13 +35,13 @@ def grouped(t, rank, value):
 
 
 def expert_list(e, p):
-    caption = (f"Experts. The number is the average place given by {p['voters']} players who have each been ranked in the world top 100. "
+    caption = (f"Experts. The number is the average place, so lower is better, given by {p['voters']} players who have each been ranked in the world top 100. "
                f"Their lists date from {p['first_year']} to {p['last_year']}. This is opinion.")
     tierlist.draw(grouped(e, "expert_rank", "average_place"), caption).save(OUT / "tierlist_experts.png", optimize=True)
 
 
 def ai_list(a):
-    caption = ("AI play. The number is the average place across three AI agents playing themselves. It mixes a character's strength with how well "
+    caption = ("AI play. The number is the average place, so lower is better, across three AI agents playing themselves. Two are related and share one vote. It mixes a character's strength with how well "
                "the AI plays it, and the AIs learned from human games.")
     tierlist.draw(grouped(a, "ai_rank", "average_place"), caption).save(OUT / "tierlist_ai.png", optimize=True)
 
@@ -89,7 +89,7 @@ def matchups(r):
     m = pd.read_csv(OUT / "matchups.csv", index_col=0).loc[order, order].to_numpy() * 100
     low, side = 55, 24.6
     left, top = 184, 178
-    fig, ax = canvas(top + 26 * side + 84)
+    fig, ax = canvas(top + 26 * side + 98)
     upsets = [(i, j) for i in range(26) for j in range(i) if m[i, j] >= low]
     best = max(upsets, key=lambda q: m[q])
     assert (order[best[0]], order[best[1]]) == ("Peach", "Ice Climbers")
@@ -113,7 +113,8 @@ def matchups(r):
         ax.add_patch(plt.Rectangle((left + 118 + k * 2, y - 6), 2.2, 12, color=cm(k / 119), lw=0))
     text(ax, left + 108, y, f"wins {50 - lim}%", SMALL, SOFT, ha="right")
     text(ax, left + 118 + 250, y, f"wins {50 + lim}%", SMALL, SOFT)
-    text(ax, MARGIN, y + 30, "Rows and columns are in rank order. Gray portraits: not enough evidence. Rare matchups are partly guesses.", SMALL, SOFT)
+    text(ax, left + 118 + 120, y + 18, "50%, even", SMALL, SOFT, ha="center")
+    text(ax, MARGIN, y + 44, "Rows and columns are in rank order. Gray portraits: not enough evidence. Rare matchups are partly guesses.", SMALL, SOFT)
     save(fig, "matchups.png")
 
 
@@ -124,11 +125,13 @@ def history(r, e, p):
     s["expert"] = e.set_index("character").expert_rank
     s["gap"] = (s["rank"] - s.expert).abs()
     s = s.sort_values(["gap", "rank"], ascending=[False, True]).reset_index()
-    big, small = s[:6], s[6:]
+    far = 7
+    big, small = s[s.gap >= far], s[s.gap < far]
+    assert len(big) == 9
     worst = big.iloc[0]
-    fig, ax = canvas(1210)
+    fig, ax = canvas(1286)
     header(ax, [f"Players have rated {worst.character} low since 2003.", f"This project puts {worst.character} {worst['rank']}th, but on thin evidence."] if worst.character == "Zelda" else ["", ""],
-           [f"Gray line: rank on the {o.list.nunique()} official lists, 2002 to 2021. 1st is at the top.", "The six largest disagreements come first."])
+           [f"Light line: rank on the {o.list.nunique()} official lists, 2002 to 2021. 1st is at the top.", f"First come the characters that experts and this project place {far} or more places apart."])
     y = 164
     for x, c, t in ((MARGIN + 6, EXPERT, f"Average of {p['voters']} experts"), (MARGIN + 220, HUMAN, "This project (bar: possible ranks)"), (MARGIN + 486, None, "This project, not enough evidence")):
         dot(ax, x, y, c or HUMAN, 13, hollow=c is None)
@@ -159,10 +162,10 @@ def history(r, e, p):
     w, h, g = 250, 200, 16
     for i, x in big.iterrows():
         panel(x, MARGIN + i % 3 * (w + g), 190 + i // 3 * (h + 12), w, h, True)
-    text(ax, MARGIN, 190 + 2 * (h + 12) + 14, "The other 20, from most to least disagreement", BODY, INK, bold=True)
-    w2, h2, g2 = 147.6, 128, 11
+    text(ax, MARGIN, 190 + 3 * (h + 12) + 14, f"The other {len(small)}, on the same axes, from most to least disagreement", BODY, INK, bold=True)
+    w2, h2, g2 = 122, 128, 10
     for i, (_, x) in enumerate(small.iterrows()):
-        panel(x, MARGIN + i % 5 * (w2 + g2), 190 + 2 * (h + 12) + 34 + i // 5 * (h2 + 9), w2, h2, False)
+        panel(x, MARGIN + i % 6 * (w2 + g2), 190 + 3 * (h + 12) + 34 + i // 6 * (h2 + 9), w2, h2, False)
     save(fig, "tier_history.png")
 
 
@@ -171,10 +174,11 @@ def three_views(r, e, a, p):
     s = r.set_index("character")
     ranks = pd.DataFrame(dict(AI=a.set_index("character").ai_rank, Experts=e.set_index("character").expert_rank.rank(method="first").astype(int), Human=s["rank"])).loc[s.index]
     top, step, side = 196, 30, 27
-    fig, ax = canvas(top + 26 * step + 64)
-    c = p["rank_correlation"]
+    fig, ax = canvas(top + 26 * step + 86)
+    apart = lambda x: (ranks.AI - ranks[x]).abs().mean()
+    assert apart("Experts") < apart("Human")
     header(ax, ["AI play agrees with experts more than", "it agrees with human results."],
-           ["Each line follows one character through the three lists. Flat lines mean agreement.", "Bold lines move 8 places or more between experts and human results."])
+           ["Each line follows one character through the three lists. Flat lines mean agreement.", f"On average AI is {apart('Experts'):.1f} places from experts and {apart('Human'):.1f} from human results."])
     xs = dict(AI=196, Experts=415, Human=634)
     Y = lambda k: top + (k - .5) * step
     for k, col, t in (("AI", AI, "AI play"), ("Experts", EXPERT, f"{p['voters']} experts"), ("Human", HUMAN, "Human results")):
@@ -189,8 +193,9 @@ def three_views(r, e, a, p):
             face(ax, ch, x, Y(v[k]), side, faded=k == "Human" and not s.firm_rank[ch])
         text(ax, xs["AI"] - 22, Y(v.AI), f"{ch}  {v.AI}", SMALL, INK, ha="right")
         text(ax, xs["Human"] + 22, Y(v.Human), f"{v.Human}  {ch}" + ("" if s.firm_rank[ch] else " ?"), SMALL, INK if s.firm_rank[ch] else SOFT)
-    text(ax, MARGIN, top + 26 * step + 18, "Blue: higher in human results. Orange: higher with experts. \"?\" and dashes: not enough evidence.", SMALL, SOFT)
-    text(ax, MARGIN, top + 26 * step + 40, "Human ranks are uncertain, often by five places or more in either direction.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 18, "Bold lines: experts and human results are 8 or more places apart.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 40, "Blue: higher in human results. Orange: higher with experts. \"?\" and dashes: not enough evidence.", SMALL, SOFT)
+    text(ax, MARGIN, top + 26 * step + 62, "Human ranks are uncertain, often by five places or more in either direction.", SMALL, SOFT)
     save(fig, "ai_human_expert.png")
 
 
