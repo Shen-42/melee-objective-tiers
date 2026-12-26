@@ -2,16 +2,16 @@
 
 **Resume command:** `cd ~/melee-objective-tiers && claude --continue` and say "Read docs/STATUS.md and carry on".
 
-Last updated: 2026-12-25 20:00
+Last updated: 2026-12-26 15:00
 
-**Games:** playing as the user service `melee-objective` (`make games-status`, `games-stop`, `games-start`). Set E (Faynt Expert, 5,160 games) is first and takes about 27 hours. Set S (slippi-ai) then plays until 48 hours are used. Both survive a closed session, but not a shutdown: after one, run `make games-start`.
+**Games:** finished. Set E 5,160 and Set S 6,192, none invalid, 44.6 of 48 hours used.
 
 ## Tasks
 
 - [x] Start checks
 - [x] **Phase 1: research**
 - [x] **Phase 2: design**, private repo created and pushed
-- [ ] **Phase 3: build and run**
+- [x] **Phase 3: build and run**
   - [x] Reproduce Kasumovic (`out/h0_reproduction.csv`)
   - [x] Count switchers (`out/switchers.csv`): 22 characters identified; Kirby, Zelda, Ness and Bowser are not
   - [x] Steps H1 to H6 scored (`out/steps.json`): random walk and matchups kept (decision D15)
@@ -25,10 +25,10 @@ Last updated: 2026-12-25 20:00
   - [x] Backtests: all three failed. Viability check: did not beat usage shares (decision D22)
   - [x] Clean clone, empty cache: `make human` finished and every pass and fail matched. `make rest` still has to be run there once the games are in (clone and cache are in the session scratchpad and may be gone; if so, repeat `make human` with `MOT_CACHE` set to an empty folder, about 10 hours)
   - [x] Set E finished and exported (5,160 games). World E passed (decision D24). Set S is playing until the 48-hour limit, about 18:00 on 2026-12-26
-  - [ ] When Set E and Set S are done: `make games-export`, then `python -m mot.ai` (prints errors only), **commit that decision**, then `python -m mot.ai agents`, `python -m mot.claims` (add `ai` only if `out/ai.json` says `used: true`), `python -m mot.viability`, `make report`
-- [ ] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
-- [ ] Final ranking committed and pushed, then the sealed 14th list opened
-- [ ] **Phase 5: publish** (clean-clone rebuild, history check, private repo confirmed)
+  - [x] Done 2026-12-26 (decisions D25, D26): `make games-export`, then `python -m mot.ai` (prints errors only), **commit that decision**, then `python -m mot.ai agents`, `python -m mot.claims` (add `ai` only if `out/ai.json` says `used: true`), `python -m mot.viability`, `make report`
+- [x] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
+- [x] Final ranking pushed (`367f6ac`). The 14th list was then searched for and not found, so that test was not run (decision D27)
+- [ ] **Phase 5: publish** (in progress: clean-clone `make rest`, history check, private repo confirmed)
 - [ ] Final goldfish: code and claims against the design
 
 ## Rules a new session must keep

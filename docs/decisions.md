@@ -144,3 +144,8 @@ How strong each AI agent finds a character goes up with how much people play tha
 The headline differs a lot from expert opinion: Ice Climbers, Jigglypuff and Peach lead, Fox is 8th and Falco 15th. The rank correlation with the expert average is 0.64. Before committing it I looked for a bug, not for a better answer.
 
 `checks/simple_model.py` fits a plain ridge regression from scikit-learn that shares no fitting code. With player-in-year and character effects only, its rank correlation with the headline is 0.87. Its top three are Peach, Ice Climbers and Jigglypuff, with Fox 7th and Falco 9th. So the order comes from the data and from comparing players with themselves. Nothing in the model was changed.
+
+## D27. The sealed list was not found, so the test was not run
+The ranking was pushed as `367f6ac` on 2026-12-26 at 14:33. The search came after. Places tried: four web searches, parry.gg, meleestats.co, Melee Stats' YouTube channel and SmashWiki's page of tier lists. All that turned up was the November announcement of a release "coming December 2026". X was not opened, because it refuses automated reading. As the design says, the test is reported as not run. The ranking stays frozen, so anyone can still run it later with `scripts/unseal.md`.
+
+Correction to D9: the video title seen on 2026-12-24 (nK72RRB34o4) belongs to a video from 29 March 2021 about the 13th list. It said nothing about the 14th.

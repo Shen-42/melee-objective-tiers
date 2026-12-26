@@ -1,4 +1,4 @@
-rank,character,tier,strength,log_odds,rank_low,rank_high,rank_best_in_checks,rank_worst_in_checks,firm_rank,identified,extrapolated_top64,carried_over_from_online,rank_top8_level,extrapolated_top8,switchers,games_at_level,players_at_level,rank_without_ai,mix_share,expert_average_position,simulated_major_win,with_second_character
+rank,character,unsupported_tier,strength,log_odds,rank_low,rank_high,rank_best_in_checks,rank_worst_in_checks,firm_rank,identified,extrapolated_top64,carried_over_from_online,rank_top8_level,extrapolated_top8,switchers,games_at_level,players_at_level,rank_without_ai,mix_share,expert_average_position,simulated_major_win,with_second_character
 1,Ice Climbers,1.0,0.6706,0.835,1,3,1,3,True,True,False,False,1,False,295,4760,116,1,0.0273,8.78,0.42,0.4476
 2,Jigglypuff,1.0,0.6632,0.853,1,3,1,4,True,True,False,False,2,False,785,17216,168,2,0.0709,4.0,0.4366,0.4671
 3,Peach,1.0,0.5817,0.623,2,6,1,4,True,True,False,False,5,False,615,12199,194,3,0.0608,7.22,0.2407,0.2984

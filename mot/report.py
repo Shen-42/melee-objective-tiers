@@ -67,8 +67,8 @@ def tierlist(r, c):
             ax.text(a + .09, b - .27, f"{x['rank']}. {x.character}", size=8.2 if len(x.character) > 14 else 9.5, weight="bold", va="center")
             ax.text(a + .09, b - .56, f"{100 * x.strength:.1f}%   {x.rank_low} to {x.rank_high}", size=8.5, color=SOFT, va="center")
         y -= height + .16
-    ax.text(.3, y - .12, "\"?\" means not enough evidence to place: too few players switch to or from the character, or too few play it at this level. "
-            "The order is the estimate, not a claim that one is above the next.", size=9, color=SOFT, va="top")
+    ax.text(.3, y - .12, "\"?\" means not enough evidence to place: one player supplies too much of it, or too few play the character at this level.\n"
+            "The order is the estimate, not a claim that one is above the next.", size=9, color=SOFT, va="top", linespacing=1.6)
     save(fig, "tierlist.png")
 
 

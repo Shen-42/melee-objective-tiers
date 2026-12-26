@@ -134,7 +134,7 @@ def main(ai=False):
     s8 = S(mode, level=L["r8"])[:, 0]
     tier_of = {c: i + 1 for i, t in enumerate(tiers) for c in t}
     out = pd.DataFrame(dict(
-        rank=r0, character=CHARS, tier=[tier_of.get(c, "") for c in range(N)], strength=mean.round(4), log_odds=(s0 - s0.mean()).round(3),
+        rank=r0, character=CHARS, unsupported_tier=[tier_of.get(c, "") for c in range(N)], strength=mean.round(4), log_odds=(s0 - s0.mean()).round(3),
         rank_low=lo.astype(int), rank_high=hi.astype(int), rank_best_in_checks=ranks_in.min(0), rank_worst_in_checks=ranks_in.max(0),
         firm_rank=firm, identified=identified, extrapolated_top64=extra, carried_over_from_online=sw.carried_over_from_online.to_numpy(),
         rank_top8_level=rank(s8[:, None])[:, 0], extrapolated_top8=extra8, switchers=sw.switchers.to_numpy(), games_at_level=games,
