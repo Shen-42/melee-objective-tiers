@@ -1,8 +1,8 @@
 # Status
 
-**Resume command:** `cd ~/melee-objective-tiers && claude --continue` and say "Read docs/STATUS.md and carry on".
+**Finished on 2026-12-26.** Nothing is left to run. Only the comparison with the 14th official list is open: when it is published, follow `scripts/unseal.md`.
 
-Last updated: 2026-12-26 15:00
+Last updated: 2026-12-26 15:35
 
 **Games:** finished. Set E 5,160 and Set S 6,192, none invalid, 44.6 of 48 hours used.
 
@@ -28,7 +28,7 @@ Last updated: 2026-12-26 15:00
   - [x] Done 2026-12-26 (decisions D25, D26): `make games-export`, then `python -m mot.ai` (prints errors only), **commit that decision**, then `python -m mot.ai agents`, `python -m mot.claims` (add `ai` only if `out/ai.json` says `used: true`), `python -m mot.viability`, `make report`
 - [x] **Phase 4: results** (tier list, ranks.csv, charts, README, findings)
 - [x] Final ranking pushed (`367f6ac`). The 14th list was then searched for and not found, so that test was not run (decision D27)
-- [ ] **Phase 5: publish** (in progress: clean-clone `make rest`, history check, private repo confirmed)
+- [x] **Phase 5: publish**: every output rebuilt in a clean clone from an empty cache (decisions D23, D28, D29), history checked, repo private
 - [x] Final goldfish: 19 findings, no bug that changes the ranking; all handled (decision D28)
 
 ## Rules a new session must keep
