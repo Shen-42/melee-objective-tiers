@@ -132,3 +132,10 @@ After the revision, a rebuild would have used exact sampling for the first run o
 - World E passed: the combined 95% intervals covered the truth 93.5% of the time (mark 90%) with three simulated agents whose bias has a standard deviation of 0.5. So a failure of world E does not rule AI out. H7 decides, once Set S is complete.
 - The Expert set is complete: 5,160 games, 30 for each of 172 matchups, none invalid.
 - The first fit of the Expert games had an R-hat of 1.020. The chains now get longer until it is under 1.01, for every agent. No AI ranking was seen.
+
+## D25. H7: AI is left out of the headline
+Set S finished: 6,192 games, 36 for each of 172 matchups, none invalid. All games together took 44.6 of the 48 hours. The remaining 3.4 hours were not used, because every game in the schedule had been played.
+
+For 22 identified characters, the human estimate was hidden and predicted (`out/ai.json`). Mean squared error was 0.165 with AI and 0.146 with popularity alone. The difference is +0.019 (95% interval -0.071 to 0.103). The rule needed a fall whose interval excludes zero, so AI is not used. World E had passed. Committed before any character estimate was read.
+
+How strong each AI agent finds a character goes up with how much people play that character, beyond what the human estimate explains: 0.51, 0.49 and 0.32 per unit of log popularity, all with intervals above zero.
