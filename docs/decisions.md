@@ -184,3 +184,10 @@ The six-expert average stays in `out/experts.csv`, because the recorded tests us
 **Fewer than 50.** Fifty is a target. If the sources run out first, the real number is used everywhere.
 
 To undo: delete `mot/expert_panel.py`, the `expert_panel` files in `data/` and `out/`, and point the charts back at `out/experts.csv`.
+
+## D31. One AI order from three agents
+Faynt Arena and Faynt Expert come from the same project, so they are averaged first. That average and slippi-ai then count equally. A plain average of the three would give the related pair two thirds of the weight. Arena trained on Fox alone, so its Fox result is left out; the other 25 characters keep the ranks they have in `out/ai_ranks.csv`. Ties are broken by slippi-ai's rank.
+
+With equal weight for all three agents no character moves by more than one place. Both orders are in `out/ai_combined_ranks.csv`.
+
+To undo: delete `mot/ai_combined.py` and `out/ai_combined_ranks.csv`.
